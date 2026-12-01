@@ -314,7 +314,7 @@ const structuredData = {
             .phone .film { top: 0; width: calc(var(--device-w) * 1.2); transform: translate(-50%, 0) scale(.94); }
             .phone .film.on { transform: translate(-50%, 0); }
             /* Mittig im sichtbaren Teil des Streifens, auch während er schrumpft. */
-            .phone .tablet { top: calc(27vh - 11vh * var(--p) - 16px); width: min(calc(var(--device-w) * 1.75), 90vw); border-width: 6px; border-radius: 18px; }
+            .phone .tablet { top: calc(27vh - 11vh * var(--p) - 28px); width: min(calc(var(--device-w) * 1.75), 90vw, calc((54vh - 22vh * var(--p) - 48px) * 1.4)); border-width: 6px; border-radius: 18px; }
             .panel { min-height: 70vh; max-width: none; justify-content: flex-start; padding-block: 24px 40px; }
             .panel__icon { width: 52px; height: 52px; margin-bottom: 16px; }
             .panel h2 { font-size: clamp(2.4rem, 11vw, 3.4rem); }
