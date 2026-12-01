@@ -1,12 +1,14 @@
 # Blog und Newsletter
 
+Stand: 01.12.2026
+
 ## Beiträge veröffentlichen
 
 Beiträge liegen als Markdown unter `src/content/blog/`. Ein Beitrag wird nur gebaut, wenn `draft` nicht `true` ist.
 
 1. Beitrag lokal mit `npm run dev` prüfen.
 2. `npm run test` ausführen.
-3. Website veröffentlichen.
+3. Website veröffentlichen: erst PR nach `dev`, dann ein Release-Branch von `main` mit nur den betroffenen Dateien (bei neuen Übersetzungen samt `npm run gen:redirects`) und PR nach `main`.
 4. Danach mit `npm run newsletter:draft -- <slug>` einen Resend-Entwurf erzeugen.
 5. Testmail in Resend prüfen und den Broadcast dort manuell senden.
 
@@ -24,7 +26,7 @@ Ein Deploy versendet grundsätzlich keine E-Mail.
   - Zum Testen eine eigene Adresse nehmen (z. B. mit `+preview`): Resend-Kontakte gelten kontoweit, eine bereits abonnierte Adresse würde sonst verändert.
 - Versanddomain, DKIM/SPF und Absender in Resend prüfen.
 
-Für lokale Broadcast-Entwürfe lädt `npm run newsletter:draft` die Werte aus der nicht versionierten `.env.local`. Auf Vercel wird die URL für den Bestätigungslink automatisch aus der jeweiligen Preview- oder Production-URL ermittelt; `SITE_URL` ist dort nur ein optionaler Override.
+Für lokale Broadcast-Entwürfe lädt `npm run newsletter:draft` die Werte aus der nicht versionierten `.env.local`. Pflicht sind dort `RESEND_API_KEY`, `RESEND_NEWSLETTER_SEGMENT_ID` und `NEWSLETTER_FROM`, sonst bricht das Skript ab; `NEWSLETTER_REPLY_TO` und `RESEND_NEWSLETTER_TOPIC_ID` sind optional (Vorlage: `.env.example`). Auf Vercel wird die URL für den Bestätigungslink automatisch aus der jeweiligen Preview- oder Production-URL ermittelt; `SITE_URL` ist dort nur ein optionaler Override.
 
 ## Vercel einrichten
 
