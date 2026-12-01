@@ -1,12 +1,12 @@
 ---
 title: "Two households, one calendar: how FamilyManager connects separated parents"
 description: "When children live in two households, family organisation does not stop at the front door. How I built connected households, the custody schedule and event sharing in FamilyManager."
-publishedAt: 2026-12-11
+publishedAt: 2026-12-04
 tags:
   - FamilyManager
   - Behind the scenes
   - Product development
-draft: true
+draft: false
 heroImage: "/images/blog/hero-zwei-haushalte.webp"
 heroImageAlt: "Row of colourful houses along a street"
 heroImageCredit: "Photo: João Roger Goes Pereira · Unsplash"
@@ -18,11 +18,11 @@ Family organisation does not stop at the front door, least of all when children 
 
 ## The start
 
-When you create a new household, FamilyManager asks: "Who lives here?" For "We raise our children separately – two households" an assistant walks you through children, place of residence and the custody schedule. Every step can be skipped.
+When you create a new household, FamilyManager asks: "Who lives here?" For "We co-parent from two homes" an assistant walks you through children, place of residence and the custody schedule. You can skip the assistant at any time. Custody schedules are part of Premium; with your first household you can try Premium free for 14 days.
 
 ## The custody schedule in the calendar
 
-The custody schedule sits right in the calendar, each person in their own colour. A countdown shows the next handover day.
+The custody schedule sits right in the calendar, each parent in their own colour. How long it is until the next changeover you see in the iPhone app under "Next changeovers" and on the web on the start page.
 
 ## Connecting two households
 
@@ -30,7 +30,7 @@ So that both sides see the same picture, two households can be connected. You do
 
 ## What is shared
 
-- **Sharing events** with a connected household, for example with the other parent. It is a switch, and it does not need Premium.
+- **Sharing single events** with a connected household, for example with the other parent. It is a switch, and it does not need Premium. The other household can see the event but cannot change it.
 - **Handover notes** for the handover between the households. They are encrypted, and there is a second encrypted copy for the connection.
 
 ## What I am still checking
