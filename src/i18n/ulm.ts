@@ -42,7 +42,7 @@ const de: UlmCopy = {
   ],
   single: "Ich arbeite immer nur an einem Projekt gleichzeitig. Du hast also eine feste Ansprechperson, die deine App kennt.",
   appsHeading: "Meine eigenen Apps",
-  apps: "An ihnen siehst du, wie ich arbeite: <a href=\"https://familymanager.pro/landing\" rel=\"noopener\">FamilyManager</a> für Familien, <a href=\"https://gymbo.benkohler.de/\" rel=\"noopener\">GymBo</a> als Trainingstagebuch, <a href=\"https://track4kids.de/\" rel=\"noopener\">Track4Kids</a> für Kinder und <a href=\"https://startune.benkohler.de/\" rel=\"noopener\">StarTune</a> für den Mac. Was sich an ihnen ändert, schreibe ich <a href=\"{blog}\">im Blog</a> auf.",
+  apps: "An ihnen siehst du, wie ich arbeite: <a href=\"https://familymanager.pro/landing\" rel=\"noopener\">FamilyManager</a> für Familien, <a href=\"https://gymbo.benkohler.de/\" rel=\"noopener\">GymBo</a> als Trainingstagebuch, <a href=\"https://track4kids.de/\" rel=\"noopener\">Track4Kids</a> für Kinder, <a href=\"https://theraboard.de/\" rel=\"noopener\">TheraBoard</a> für Therapiepraxen und <a href=\"https://startune.benkohler.de/\" rel=\"noopener\">StarTune</a> für den Mac. Was sich an ihnen ändert, schreibe ich <a href=\"{blog}\">im Blog</a> auf.",
   cta: {
     heading: "Erzähl mir von deiner App.",
     text: "Schreib mir, was die App können soll. Ich antworte innerhalb von zwei Werktagen.",
@@ -71,7 +71,7 @@ const en: UlmCopy = {
   ],
   single: "I only ever work on one project at a time. That means you have one dedicated contact who knows your app.",
   appsHeading: "My own apps",
-  apps: "They show how I work: <a href=\"https://familymanager.pro/landing\" rel=\"noopener\">FamilyManager</a> for families, <a href=\"https://gymbo.benkohler.de/\" rel=\"noopener\">GymBo</a> as a workout log, <a href=\"https://track4kids.de/\" rel=\"noopener\">Track4Kids</a> for kids and <a href=\"https://startune.benkohler.de/\" rel=\"noopener\">StarTune</a> for the Mac. I write up what changes in them <a href=\"{blog}\">on the blog</a>.",
+  apps: "They show how I work: <a href=\"https://familymanager.pro/landing\" rel=\"noopener\">FamilyManager</a> for families, <a href=\"https://gymbo.benkohler.de/\" rel=\"noopener\">GymBo</a> as a workout log, <a href=\"https://track4kids.de/\" rel=\"noopener\">Track4Kids</a> for kids, <a href=\"https://theraboard.de/\" rel=\"noopener\">TheraBoard</a> for therapy practices and <a href=\"https://startune.benkohler.de/\" rel=\"noopener\">StarTune</a> for the Mac. I write up what changes in them <a href=\"{blog}\">on the blog</a>.",
   cta: {
     heading: "Tell me about your app.",
     text: "Write to me about what the app should do. I reply within two working days.",

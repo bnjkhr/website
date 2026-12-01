@@ -37,7 +37,7 @@ const de: CostCopy = {
   intro: "Auf diese Frage gibt es keine Pauschalantwort, und wer dir eine nennt, ohne deine App zu kennen, rät. Was du bezahlst, hängt davon ab, wie viel gebaut werden muss. Hier ist, woraus sich der Preis zusammensetzt und woran du ein gutes Angebot erkennst.",
   priceHeading: "Was den Preis bestimmt",
   priceItems: [
-    "<strong>Bildschirme und Funktionen:</strong> Eine App mit drei Bildschirmen ist weniger Arbeit als eine mit dreißig.",
+    "<strong>Screens und Funktionen:</strong> Eine App mit drei Screens ist weniger Arbeit als eine mit dreißig.",
     "<strong>Konto und Datenbank:</strong> Sobald Nutzer sich anmelden oder Daten zwischen Geräten abgleichen sollen, kommt ein Server dazu.",
     "<strong>Anbindung an andere Dienste:</strong> Bezahlung, Karten, Kalender, Gesundheitsdaten oder eine bestehende Schnittstelle.",
     "<strong>Design:</strong> Eine App im Stil von Apple ist schneller gebaut als eine mit ganz eigener Gestaltung und Animationen.",
@@ -47,7 +47,7 @@ const de: CostCopy = {
   model: "Bei Abrechnung nach Aufwand steht der Preis erst am Ende fest. Du trägst das Risiko, wenn etwas länger dauert. Beim Festpreis steht der Betrag vorher im Angebot, zusammen mit dem, was dafür gebaut wird. Dauert es länger, trage ich das. Dafür legen wir den Umfang vorher fest, und Änderungen besprechen wir, bevor ich sie baue.",
   chargeHeading: "Was ich berechne",
   charge: [
-    "Meine Festpreise für die erste Version einer App beginnen bei <strong>999&nbsp;€</strong>. Das ist das Starterpaket für klar umrissene Apps mit überschaubarem Umfang, zum Beispiel eine App ohne Anmeldung und ohne Server, mit drei Bildschirmen. <a href=\"{hire}#beispiel-title\">Hier siehst du ein Beispiel.</a> Je mehr die App können soll, desto höher das Angebot. Den genauen Betrag bekommst du nach einem ersten Gespräch schriftlich, bevor irgendetwas losgeht.",
+    "Meine Festpreise für die erste Version einer App beginnen bei <strong>999&nbsp;€</strong>. Das ist das Starterpaket für klar umrissene Apps mit überschaubarem Umfang, zum Beispiel eine App ohne Anmeldung und ohne Server, mit drei Screens. <a href=\"{hire}#beispiel-title\">Hier siehst du ein Beispiel.</a> Je mehr die App können soll, desto höher das Angebot. Den genauen Betrag bekommst du nach einem ersten Gespräch schriftlich, bevor irgendetwas losgeht.",
     "Enthalten ist, was zu einer App gehört, die du veröffentlichen kannst: die Entwicklung, jede Woche ein neuer Stand per TestFlight, der Bau der Website zur App mit Datenschutzerklärung und Support-Seite, die Veröffentlichung in deinem App-Store-Konto und die Übergabe des Quellcodes. Auf Wunsch kommt <a href=\"https://roadlight.pro\" rel=\"noopener\">Roadlight</a> dazu, mein Feedback-Board für Nutzerwünsche, ohne Aufpreis.",
   ],
   goodHeading: "Woran du ein gutes Angebot erkennst",
