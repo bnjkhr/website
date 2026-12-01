@@ -1,12 +1,12 @@
 ---
 title: "The FamilyManager advent calendar: 23 lifetimes, a chance every day"
 description: "From 1 to 24 December, one door opens each day at an unknown time. Behind doors 1 to 23 there is one lifetime each for €39. Why I built it this way and how it works."
-publishedAt: 2026-11-27
+publishedAt: 2026-12-01
 tags:
   - FamilyManager
   - Behind the scenes
   - Product development
-draft: true
+draft: false
 heroImage: "/images/blog/hero-advent.webp"
 heroImageAlt: "Advent calendar made of colourfully painted, numbered wooden houses"
 heroImageCredit: "Photo: Elena Mozhvilo · Unsplash"
@@ -51,6 +51,6 @@ From 1 December, parents can give up to three other families one month of Premiu
 
 ## Take part
 
-Visit [familymanager.pro/advent](https://www.familymanager.pro/advent) on 1 December. The page has a share button if you want to tell someone about it.
+The calendar has been running since 1 December at [familymanager.pro/advent](https://www.familymanager.pro/advent). The page has a share button if you want to tell someone about it.
 
-To be there for the first door you need an account with a confirmed email address that is older than 24 hours. If you do not have one yet, create it the week before.
+For the doors you need an account with a confirmed email address that is at least 24 hours old when you claim a door. If you do not have one yet, it is best to create it right away.
