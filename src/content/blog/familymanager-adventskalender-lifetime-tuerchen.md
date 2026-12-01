@@ -1,7 +1,7 @@
 ---
 title: "Der FamilyManager-Adventskalender: 23 Lifetimes, jeden Tag eine Chance"
 description: "Vom 1. bis 24. Dezember öffnet sich jeden Tag ein Türchen zu einer unbekannten Uhrzeit. Hinter den Türchen 1 bis 23 liegt je eine Lifetime für 39 €. Warum ich es so gebaut habe und wie es funktioniert."
-publishedAt: 2026-11-27
+publishedAt: 2026-12-01
 tags:
   - FamilyManager
   - Hinter den Kulissen
@@ -11,7 +11,7 @@ heroImage: "/images/blog/hero-advent.webp"
 heroImageAlt: "Adventskalender aus bunt bemalten, nummerierten Holzhäuschen"
 heroImageCredit: "Foto: Elena Mozhvilo · Unsplash"
 heroImageCreditUrl: "https://unsplash.com/photos/wBenc1bRgGI"
-newsletterSubject: "Der FamilyManager-Adventskalender startet am 1. Dezember"
+newsletterSubject: "Der FamilyManager-Adventskalender ist gestartet"
 newsletterPreview: "23 Lifetimes, jeden Tag eine Chance, und für alle kleine Familien-Extras."
 ---
 
@@ -52,6 +52,6 @@ Ab 1. Dezember können Eltern in der iPhone-App unter **Organisation → Familie
 
 ## Mitmachen
 
-Schau am 1. Dezember auf [familymanager.pro/advent](https://www.familymanager.pro/advent) vorbei. Auf der Seite gibt es einen Teilen-Knopf, falls du jemandem davon erzählen möchtest.
+Der Kalender läuft seit dem 1. Dezember auf [familymanager.pro/advent](https://www.familymanager.pro/advent). Auf der Seite gibt es einen Teilen-Knopf, falls du jemandem davon erzählen möchtest.
 
-Damit du beim ersten Türchen dabei sein kannst, brauchst du ein Konto mit bestätigter E-Mail-Adresse, das älter als 24 Stunden ist. Falls du noch keins hast, leg es am besten schon in der Woche vorher an.
+Für die Türchen brauchst du ein Konto mit bestätigter E-Mail-Adresse, das beim Sichern mindestens 24 Stunden alt ist. Falls du noch keins hast, leg es am besten gleich an.
