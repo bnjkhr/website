@@ -1,6 +1,6 @@
 ---
 title: "Weniger ist mehr: Was ich vor FamilyManager 3.0 gestrichen habe"
-description: "Rund 90 Schalter, 13 Bildschirme bis zur ersten Aufgabe, neun Wörter für Codes: Ich habe FamilyManager vor 3.0 auf Einfachheit geprüft. Was ich gestrichen habe, was ich bewusst behalten habe und warum."
+description: "Rund 90 Schalter, 13 Screens bis zur ersten Aufgabe, neun Wörter für Codes: Ich habe FamilyManager vor 3.0 auf Einfachheit geprüft. Was ich gestrichen habe, was ich bewusst behalten habe und warum."
 publishedAt: 2026-11-09
 tags:
   - FamilyManager
@@ -19,7 +19,7 @@ Bevor FamilyManager 3.0 erschien, habe ich mir eine unbequeme Frage gestellt: Is
 
 Die Kernhandlungen waren schon in Ordnung. Eine Aufgabe abhaken braucht einen Tipp, eine Aufgabe oder einen Termin anlegen drei. Kompliziert war alles drumherum:
 
-- **Der erste Kontakt:** Ein neuer Nutzer brauchte bis zur ersten Aufgabe 13 Bildschirme.
+- **Der erste Kontakt:** Ein neuer Nutzer brauchte bis zur ersten Aufgabe 13 Screens.
 - **Die Menge an Stellschrauben:** Rund 90 dauerhafte Schalter, drei parallele Systeme zum Ein- und Ausblenden und 22 Schalter für Benachrichtigungen.
 - **Die Sprache:** Neun verschiedene Wörter für Zugangs- und Sicherheitscodes, Credits und XP nebeneinander und fünf ähnliche „Wochen“-Begriffe.
 
@@ -59,4 +59,4 @@ Darunter steht: „Du musst nicht allein an alles denken.“ Er soll den Kern de
 
 ## Was ich daraus mitnehme
 
-Einfachheit entsteht bei mir selten durch einen schönen Entwurf. Sie entsteht durch Zählen: Bildschirme, Schalter, Wörter. Erst wenn die Zahl dasteht, fällt das Streichen leicht.
+Einfachheit entsteht bei mir selten durch einen schönen Entwurf. Sie entsteht durch Zählen: Screens, Schalter, Wörter. Erst wenn die Zahl dasteht, fällt das Streichen leicht.

@@ -17,9 +17,9 @@ Auf der Website von Neil West, der 16 Jahre bei Apple gearbeitet hat und im Okto
 
 ## Ein Ja kostet fast nichts
 
-Ich arbeite jeden Tag mit KI, und ich möchte darauf nicht mehr verzichten. Eine neue Funktion, ein zusätzlicher Schalter, ein weiterer Bildschirm: Das ist heute in Stunden erledigt, nicht in Wochen. Genau das ist die Gefahr. Je billiger ein Ja wird, desto mehr Jas sammelt man an.
+Ich arbeite jeden Tag mit KI, und ich möchte darauf nicht mehr verzichten. Eine neue Funktion, ein zusätzlicher Schalter, ein weiterer Screen: Das ist heute in Stunden erledigt, nicht in Wochen. Genau das ist die Gefahr. Je billiger ein Ja wird, desto mehr Jas sammelt man an.
 
-Vor FamilyManager 3.0 habe ich die App durchgeklickt und gezählt. Es waren 13 Bildschirme bis zur ersten Aufgabe, rund 90 dauerhafte Schalter und neun verschiedene Wörter für Zugangs- und Sicherheitscodes. Ich hatte bei jeder Frage „Soll das einstellbar sein?“ eher mit Ja geantwortet. Wie viel davon an KI liegt, kann ich nicht sagen. Die Richtung ist aber klar: Wenn Bauen leicht ist, fällt das Nein schwerer als früher, weil der Aufwand als Ausrede fehlt.
+Vor FamilyManager 3.0 habe ich die App durchgeklickt und gezählt. Es waren 13 Screens bis zur ersten Aufgabe, rund 90 dauerhafte Schalter und neun verschiedene Wörter für Zugangs- und Sicherheitscodes. Ich hatte bei jeder Frage „Soll das einstellbar sein?“ eher mit Ja geantwortet. Wie viel davon an KI liegt, kann ich nicht sagen. Die Richtung ist aber klar: Wenn Bauen leicht ist, fällt das Nein schwerer als früher, weil der Aufwand als Ausrede fehlt.
 
 Was das Audit ergab, steht in [Weniger ist mehr: Was ich vor FamilyManager 3.0 gestrichen habe](/blog/weniger-ist-mehr-was-ich-vor-3-0-gestrichen-habe/).
 
@@ -31,7 +31,7 @@ Dazu kommt ein zweites Problem. Eine Studie der Organisation METR ließ 2025 erf
 
 Ich habe KI nicht weggelegt, sondern vor das Bauen etwas gesetzt, das KI mir nicht abnimmt.
 
-- **Erst zählen, dann bauen.** Bildschirme, Schalter, Wörter. Wenn die Zahl dasteht, fällt das Streichen leicht.
+- **Erst zählen, dann bauen.** Screens, Schalter, Wörter. Wenn die Zahl dasteht, fällt das Streichen leicht.
 - **Vier Fragen vor jedem Ja.** Nutzt es vielen Haushalten? Wie groß sind Aufwand und Risiko? Passt es zu einer nativen Apple-App? Widerspricht es einer Entscheidung, die ich schon getroffen habe? Die Frage, ob KI es schnell bauen könnte, steht nicht darauf.
 - **Eine Liste für das Nein.** Was ich bewusst abgelehnt habe, steht in einer Liste „nicht erneut vorschlagen“. Das spart mir, dieselbe Debatte bei jeder neuen Idee zu führen, auch mit mir selbst.
 - **Funktionen bleiben aus, bis sie fertig sind.** Halb fertige Dinge schalte ich nicht auf, nur weil sie schon existieren.
