@@ -194,12 +194,11 @@ const structuredData = {
         .phone .device { position: absolute; inset: 0; width: 100%; opacity: 0; transform: scale(.94); transition: opacity .5s, transform .6s var(--ease); }
         .phone .device.on { opacity: 1; transform: none; }
         .show[data-active="gymbo"] .device { border-color: #1c1c1e; box-shadow: 0 0 0 1.5px #3a3a3e, 0 50px 90px -30px rgba(120, 90, 255, .35); }
-        .phone .film { position: absolute; left: 50%; top: 50%; width: min(420px, 40vw); aspect-ratio: 4 / 5; margin: 0; border-radius: var(--radius); overflow: hidden; background: #d9c8bf; box-shadow: 0 40px 80px -30px rgba(60, 35, 25, .4); opacity: 0; transform: translate(-50%, -50%) scale(.94); transition: opacity .5s, transform .6s var(--ease); }
-        .phone .film.on { opacity: 1; transform: translate(-50%, -50%); }
-        /* iPad quer: breiter als der Telefonrahmen, deshalb wie der Film mittig darübergelegt. */
-        .phone .tablet { position: absolute; left: 50%; top: 50%; width: min(520px, 44vw); border: 10px solid #131315; border-radius: 28px; overflow: hidden; background: #000; box-shadow: 0 0 0 1.5px #4a4a4f, 0 50px 90px -30px rgba(16, 26, 54, .45); opacity: 0; transform: translate(-50%, -50%) scale(.94); transition: opacity .5s, transform .6s var(--ease); }
-        .phone .tablet.on { opacity: 1; transform: translate(-50%, -50%); }
-        .tablet img { display: block; width: 100%; aspect-ratio: 2388 / 1668; object-fit: cover; }
+        /* Film und iPad (quer) sind breiter als der Telefonrahmen und liegen mittig darüber. */
+        .phone .film, .phone .tablet { position: absolute; left: 50%; top: 50%; overflow: hidden; opacity: 0; transform: translate(-50%, -50%) scale(.94); transition: opacity .5s, transform .6s var(--ease); }
+        .phone .film.on, .phone .tablet.on { opacity: 1; transform: translate(-50%, -50%); }
+        .phone .film { width: min(420px, 40vw); aspect-ratio: 4 / 5; margin: 0; border-radius: var(--radius); background: #d9c8bf; box-shadow: 0 40px 80px -30px rgba(60, 35, 25, .4); }
+        .phone .tablet { width: min(520px, 44vw); border: 10px solid #131315; border-radius: 28px; background: #000; box-shadow: 0 0 0 1.5px #4a4a4f, 0 50px 90px -30px rgba(16, 26, 54, .45); }
         .maison-video { display: block; width: 100%; height: 100%; object-fit: cover; }
         .panels { order: 1; }
         .panel { min-height: 100vh; max-width: 460px; display: flex; flex-direction: column; justify-content: center; }
