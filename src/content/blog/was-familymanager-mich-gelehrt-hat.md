@@ -41,7 +41,7 @@ Gut 20 Minuten war FamilyManager nicht erreichbar. Es war kein Programmierfehler
 
 ## Oktober: Das Einfachheits-Audit
 
-Vor Version 3.0 habe ich die App durchgeklickt und gezählt: 13 Bildschirme bis zur ersten Aufgabe, rund 90 dauerhafte Schalter, neun Wörter für Codes.
+Vor Version 3.0 habe ich die App durchgeklickt und gezählt: 13 Screens bis zur ersten Aufgabe, rund 90 dauerhafte Schalter, neun Wörter für Codes.
 
 **Einfachheit entsteht durch Zählen, nicht durch einen schönen Entwurf.** Mehr dazu in [Weniger ist mehr: Was ich vor FamilyManager 3.0 gestrichen habe](/blog/weniger-ist-mehr-was-ich-vor-3-0-gestrichen-habe/).
 

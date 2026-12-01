@@ -23,7 +23,7 @@ Ein einzelner Tester ist eine Stimme, kein Produktverantwortlicher. Wenn ich jed
 
 Ich trenne sie strikt:
 
-**Bugs** sind Fehlverhalten, Datenverlust und Widersprüche. Die behebe ich, und zwar zügig. Ein Beispiel aus dem Oktober: In der Statistik stand bei einem Kind „61 Credits in 90 Tagen“, in der Rangliste auf einem anderen Bildschirm stand für dasselbe Kind eine kleinere Zahl. Die Ursache war einfach: Die eine Rechnung zählte nur positive Buchungen, die andere rechnete netto. Das war ein Fehler, und er ist behoben. Auch ein Info-Blatt, das den ersten Absatz abschnitt, gehörte dazu.
+**Bugs** sind Fehlverhalten, Datenverlust und Widersprüche. Die behebe ich, und zwar zügig. Ein Beispiel aus dem Oktober: In der Statistik stand bei einem Kind „61 Credits in 90 Tagen“, in der Rangliste auf einem anderen Screen stand für dasselbe Kind eine kleinere Zahl. Die Ursache war einfach: Die eine Rechnung zählte nur positive Buchungen, die andere rechnete netto. Das war ein Fehler, und er ist behoben. Auch ein Info-Blatt, das den ersten Absatz abschnitt, gehörte dazu.
 
 **Wünsche** prüfe ich. Ich frage mich vier Dinge:
 
