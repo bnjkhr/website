@@ -50,7 +50,7 @@ Before version 3.0 I clicked through the app and counted: 13 screens to the firs
 
 The best feedback comes from the test team. Still, a wish does not decide what I build. I ask how many households it helps, how big the effort and risk are, whether it fits a native Apple app and whether it contradicts an earlier decision.
 
-**A tester is a customer, not a client.** More in [My best critic is a tester, and still they do not decide what I build](/en/blog/testers-are-customers-not-clients/).
+**A tester is a customer, not a client.**
 
 ## October: the child mode "Jetzt"
 

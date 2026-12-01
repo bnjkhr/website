@@ -38,7 +38,7 @@ I have not put AI away. I have put something in front of building that AI does n
 - **Features stay off until they are finished.** I do not switch on half-finished things just because they exist.
 - **No empty update for the sake of the date.** If nothing is finished, there is no update.
 
-More on how I weigh wishes in [My best critic is a tester, and still they do not decide what I build](/en/blog/testers-are-customers-not-clients/). How I work with AI is described in [My setup: how I build apps with Claude Code](/en/blog/how-i-build-apps-with-claude-code/).
+How I work with AI is described in [My setup: how I build apps with Claude Code](/en/blog/how-i-build-apps-with-claude-code/).
 
 ## Simplify first, then speed up
 

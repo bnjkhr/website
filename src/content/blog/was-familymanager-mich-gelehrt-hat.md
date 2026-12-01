@@ -49,7 +49,7 @@ Vor Version 3.0 habe ich die App durchgeklickt und gezählt: 13 Screens bis zur 
 
 Aus dem Testteam kommen die besten Rückmeldungen. Trotzdem bestimmt ein Wunsch nicht, was ich baue. Ich frage, wie vielen Haushalten es nützt, wie groß Aufwand und Risiko sind, ob es zu einer nativen Apple-App passt und ob es einer früheren Entscheidung widerspricht.
 
-**Ein Tester ist Kunde, kein Auftraggeber.** Mehr dazu in [Mein bester Kritiker ist ein Tester, und trotzdem bestimmt er nicht, was ich baue](/blog/tester-sind-kunden-keine-auftraggeber/).
+**Ein Tester ist Kunde, kein Auftraggeber.**
 
 ## Oktober: Der Kindermodus „Jetzt“
 

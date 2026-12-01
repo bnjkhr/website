@@ -37,7 +37,7 @@ Ich habe KI nicht weggelegt, sondern vor das Bauen etwas gesetzt, das KI mir nic
 - **Funktionen bleiben aus, bis sie fertig sind.** Halb fertige Dinge schalte ich nicht auf, nur weil sie schon existieren.
 - **Kein leeres Update um des Termins willen.** Gibt es nichts, das fertig ist, gibt es kein Update.
 
-Mehr dazu, wie ich Wünsche abwäge, in [Mein bester Kritiker ist ein Tester, und trotzdem bestimmt er nicht, was ich baue](/blog/tester-sind-kunden-keine-auftraggeber/). Wie ich mit KI arbeite, beschreibe ich in [Mein Setup: Wie ich Apps mit Claude Code baue](/blog/mein-setup-claude-code/).
+Wie ich mit KI arbeite, beschreibe ich in [Mein Setup: Wie ich Apps mit Claude Code baue](/blog/mein-setup-claude-code/).
 
 ## Erst vereinfachen, dann beschleunigen
 
