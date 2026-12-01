@@ -129,7 +129,7 @@ const de: HireStrings = {
       "Liste deiner Pflanzen mit Name, Foto und Gießrhythmus",
       "Erinnerung per Mitteilung, wenn eine Pflanze Wasser braucht",
       "Ein Tippen auf „gegossen“ setzt den Rhythmus neu",
-      "Drei Bildschirme: Übersicht, Pflanze, Einstellungen",
+      "Drei Screens: Übersicht, Pflanze, Einstellungen",
       "Daten bleiben auf dem Gerät, keine Anmeldung",
       "Website mit Datenschutzerklärung und Support-Seite (Domain und Webspace laufen auf deinen Namen)",
       "Auf Wunsch Roadlight für Nutzerfeedback, ohne Aufpreis",
@@ -164,7 +164,7 @@ const de: HireStrings = {
   ],
   faqSection: { title: "Fragen und Antworten." },
   faqs: [
-    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Meine Festpreise beginnen bei 999 €. Was am Ende im Angebot steht, hängt vom Umfang ab: wie viele Bildschirme, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Nach dem ersten Gespräch bekommst du den Preis schriftlich, bevor irgendetwas losgeht." },
+    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Meine Festpreise beginnen bei 999 €. Was am Ende im Angebot steht, hängt vom Umfang ab: wie viele Screens, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Nach dem ersten Gespräch bekommst du den Preis schriftlich, bevor irgendetwas losgeht." },
     { q: "Kannst du dich auch mit Anteilen bezahlen lassen?", a: "Ja, wenn mich deine Idee überzeugt. Dann bleibt mein Grundpreis niedrig, und ich werde am Erfolg beteiligt: über Anteile an der Firma, eine Umsatzbeteiligung oder einen Anteil am Verkaufserlös. Die Form legen wir im ersten Gespräch fest und halten sie schriftlich fest, bevor ich anfange." },
     { q: "Was bedeutet Festpreis?", a: "Du zahlst genau den Betrag aus dem Angebot, auch wenn die Entwicklung länger dauert als geplant. Änderungen am Umfang besprechen wir vorher und halten sie schriftlich fest." },
     { q: "Was muss ich selbst bezahlen?", a: "Die laufenden Kosten laufen auf deinen Namen: das Entwicklerkonto bei Apple sowie Domain und Webspace für die Website zur App. Ich richte das alles für dich ein und kümmere mich darum, bezahlt wird es von dir. So gehört dir später alles und du bist nicht von mir abhängig." },
