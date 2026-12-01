@@ -186,6 +186,7 @@ const structuredData = {
         .show { --sbg: var(--gray); --sink: var(--ink); --smuted: var(--muted); --saccent: #34703d; background: var(--sbg); color: var(--sink); transition: background-color .6s var(--ease), color .6s var(--ease); }
         .show[data-active="gymbo"] { --sbg: #000; --sink: #f5f5f7; --smuted: #a1a1a6; --saccent: #7fe3a0; }
         .show[data-active="track4kids"] { --sbg: #fdf6e9; --sink: #1c4a34; --smuted: #4d6b5a; --saccent: #b8730a; }
+        .show[data-active="theraboard"] { --sbg: #e9eefd; --sink: #101a36; --smuted: #4a5576; --saccent: #2449d8; }
         .show[data-active="maison"] { --sbg: #f1e7e1; --sink: #1b2a36; --smuted: #5f5a58; --saccent: #8a5b4c; }
         .show__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 100px); }
         .phone { position: sticky; top: 0; order: 2; height: 100vh; display: flex; align-items: center; justify-content: center; }
@@ -193,8 +194,11 @@ const structuredData = {
         .phone .device { position: absolute; inset: 0; width: 100%; opacity: 0; transform: scale(.94); transition: opacity .5s, transform .6s var(--ease); }
         .phone .device.on { opacity: 1; transform: none; }
         .show[data-active="gymbo"] .device { border-color: #1c1c1e; box-shadow: 0 0 0 1.5px #3a3a3e, 0 50px 90px -30px rgba(120, 90, 255, .35); }
-        .phone .film { position: absolute; left: 50%; top: 50%; width: min(420px, 40vw); aspect-ratio: 4 / 5; margin: 0; border-radius: var(--radius); overflow: hidden; background: #d9c8bf; box-shadow: 0 40px 80px -30px rgba(60, 35, 25, .4); opacity: 0; transform: translate(-50%, -50%) scale(.94); transition: opacity .5s, transform .6s var(--ease); }
-        .phone .film.on { opacity: 1; transform: translate(-50%, -50%); }
+        /* Film und iPad (quer) sind breiter als der Telefonrahmen und liegen mittig darüber. */
+        .phone .film, .phone .tablet { position: absolute; left: 50%; top: 50%; overflow: hidden; opacity: 0; transform: translate(-50%, -50%) scale(.94); transition: opacity .5s, transform .6s var(--ease); }
+        .phone .film.on, .phone .tablet.on { opacity: 1; transform: translate(-50%, -50%); }
+        .phone .film { width: min(420px, 40vw); aspect-ratio: 4 / 5; margin: 0; border-radius: var(--radius); background: #d9c8bf; box-shadow: 0 40px 80px -30px rgba(60, 35, 25, .4); }
+        .phone .tablet { width: min(520px, 44vw); border: 10px solid #131315; border-radius: 28px; background: #000; box-shadow: 0 0 0 1.5px #4a4a4f, 0 50px 90px -30px rgba(16, 26, 54, .45); }
         .maison-video { display: block; width: 100%; height: 100%; object-fit: cover; }
         .panels { order: 1; }
         .panel { min-height: 100vh; max-width: 460px; display: flex; flex-direction: column; justify-content: center; }
@@ -214,7 +218,9 @@ const structuredData = {
         .js .credo__sentence .w { color: #48484a; }
         .js .credo__sentence .w.on { color: #f5f5f7; }
         .credo__lead { max-width: 640px; margin-top: 36px; color: #a1a1a6; font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
-        .credo__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: clamp(56px, 7vw, 96px); }
+        .credo__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: clamp(56px, 7vw, 96px); }
+        .credo__item:nth-child(-n+3) { grid-column: span 2; }
+        .credo__item:nth-child(n+4) { grid-column: span 3; }
         .credo__item { padding: 32px 30px 36px; border-radius: var(--radius); background: #1d1d1f; }
         .credo__item strong { display: block; font-size: 1.5rem; letter-spacing: -.03em; }
         .credo__item p { margin-top: 10px; color: #a1a1a6; }
@@ -296,6 +302,8 @@ const structuredData = {
             .more { grid-template-columns: 1fr 1fr; }
             .card, .card:nth-child(n+4) { grid-column: auto; }
             .credo__grid { grid-template-columns: 1fr 1fr; }
+            .credo__item:nth-child(n) { grid-column: auto; }
+            .credo__item:last-child { grid-column: 1 / -1; }
             /* Mobil: Das Gerät steht als Streifen oben und schrumpft beim Scrollen (--p: 0 bis 1, per Skript). */
             .show { --p: 0; --nav: 48px; }
             .show__inner { grid-template-columns: 1fr; gap: 0; }
@@ -304,6 +312,8 @@ const structuredData = {
             .phone__frame { --device-w: calc(200px - 50px * var(--p)); }
             .phone .film { top: 0; width: calc(var(--device-w) * 1.2); transform: translate(-50%, 0) scale(.94); }
             .phone .film.on { transform: translate(-50%, 0); }
+            /* Mittig im sichtbaren Teil des Streifens, auch während er schrumpft. */
+            .phone .tablet { top: calc(27vh - 11vh * var(--p) - 28px); width: min(calc(var(--device-w) * 1.75), 90vw, calc((54vh - 22vh * var(--p) - 48px) * 1.4)); border-width: 6px; border-radius: 18px; }
             .panel { min-height: 70vh; max-width: none; justify-content: flex-start; padding-block: 24px 40px; }
             .panel__icon { width: 52px; height: 52px; margin-bottom: 16px; }
             .panel h2 { font-size: clamp(2.4rem, 11vw, 3.4rem); }
@@ -388,6 +398,7 @@ const structuredData = {
                             <div class="device on" data-k="familymanager"><img loading="lazy" decoding="async" width="1206" height="2622" src="/images/indie-preview/familymanager-heute.png" alt=""></div>
                             <div class="device" data-k="gymbo"><img loading="lazy" decoding="async" width="1206" height="2622" src="/images/indie-preview/gymbo-aktivitaet.png" alt=""></div>
                             <div class="device" data-k="track4kids"><img loading="lazy" decoding="async" width="900" height="1957" src="/images/indie-preview/track4kids-entdecken.png" alt=""></div>
+                            <div class="tablet" data-k="theraboard"><img loading="lazy" decoding="async" width="1600" height="1118" src="/images/indie-preview/theraboard-uebersicht.webp" alt=""></div>
                             <div class="film" data-k="maison"><video class="maison-video" src="https://maison-benchris.de/mbc/hero.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
                         </div>
                     </div>
@@ -415,6 +426,14 @@ const structuredData = {
                             <p class="panel__claim">{t.track4kids.claim}</p>
                             <p class="panel__desc">{t.track4kids.desc}</p>
                             <div class="actions"><a class="link" href="https://track4kids.de/" rel="noopener">{t.track4kids.link}</a></div>
+                        </article>
+                        <article class="panel" id="theraboard" data-k="theraboard" aria-labelledby="theraboard-title">
+                            <img class="panel__icon" loading="lazy" width="64" height="64" src="/images/indie-preview/theraboard-icon.svg" alt="">
+                            <span class="panel__eyebrow">{t.theraboard.eyebrow}</span>
+                            <h2 id="theraboard-title">TheraBoard</h2>
+                            <p class="panel__claim">{t.theraboard.claim}</p>
+                            <p class="panel__desc">{t.theraboard.desc}</p>
+                            <div class="actions"><a class="link" href="https://theraboard.de/" rel="noopener">{t.theraboard.link}</a></div>
                         </article>
                         <article class="panel" id="maison-benchris" data-k="maison" aria-labelledby="maison-title">
                             <span class="panel__eyebrow">{t.maison.eyebrow}</span>

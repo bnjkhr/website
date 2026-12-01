@@ -24,6 +24,7 @@ export interface HomeStrings {
   familymanager: { eyebrow: string; claim: string; desc: string; link: string; alt: string };
   gymbo: { eyebrow: string; claim: string; desc: string; link: string; alt: string };
   track4kids: { eyebrow: string; claim: string; desc: string; link: string; alt: string };
+  theraboard: { eyebrow: string; claim: string; desc: string; link: string };
   maison: { eyebrow: string; claim: string; desc: string; link: string };
   work: {
     title: string;
@@ -53,7 +54,7 @@ export interface HomeStrings {
 const de: HomeStrings = {
   seo: {
     title: "Ben Kohler · iOS-Entwickler aus Ulm",
-    description: "Ben Kohler aus Ulm entwickelt iPhone-Apps: FamilyManager, Track4Kids, GymBo und StarTune. Auf Anfrage baue ich auch Apps für andere.",
+    description: "Ben Kohler aus Ulm entwickelt Apps für iPhone und iPad: FamilyManager, Track4Kids, GymBo, TheraBoard und StarTune. Auch im Auftrag.",
     rssTitle: "Ben Kohler Blog",
   },
   jsonLd: {
@@ -63,7 +64,7 @@ const de: HomeStrings = {
   },
   hero: {
     title: "Apps für den Alltag.",
-    lede: "Ich bin Ben, iOS-Entwickler aus Ulm. Ich entwickle eigene Apps für Familie, Training und Kinder und setze auf Anfrage deine Idee um.",
+    lede: "Ich bin Ben, iOS-Entwickler aus Ulm. Ich entwickle Apps für Familie, Training, Kinder und Therapiepraxen und setze auf Anfrage deine Idee um.",
     ctaProjects: "Projekte ansehen",
     ctaIdea: "Was sie verbindet",
     portraitAlt: "Ben Kohler, Produktentwickler aus Ulm",
@@ -98,6 +99,12 @@ const de: HomeStrings = {
     link: "Track4Kids ansehen",
     alt: "Track4Kids Entdecken-Ansicht mit Kartenkatalog",
   },
+  theraboard: {
+    eyebrow: "Therapiepraxen · in Erprobung",
+    claim: "Der Monatsabschluss. Auf dem iPad.",
+    desc: "TheraBoard bringt Abrechnung, Kasse und Kontoauszug zusammen. Für Physio- und Therapiepraxen, die wissen wollen, was nach Kosten übrig bleibt.",
+    link: "TheraBoard ansehen",
+  },
   maison: {
     eyebrow: "Pflege · in Vorbereitung",
     claim: "Mein nächstes Projekt geht über Software hinaus.",
@@ -117,12 +124,13 @@ const de: HomeStrings = {
     costLink: "Was kostet eine App?",
   },
   credo: {
-    sentence: "Alle vier Projekte setzen im Alltag an.",
-    lead: "Lange habe ich vor allem gesehen, wie unterschiedlich die Projekte sind. Erst mit der Hautpflegemarke fiel mir auf, was sie gemeinsam haben: Jedes hilft bei etwas, das jeden Tag ansteht.",
+    sentence: "Alle fünf Projekte setzen im Alltag an.",
+    lead: "Lange habe ich vor allem gesehen, wie unterschiedlich die Projekte sind. Erst mit der Hautpflegemarke fiel mir auf, was sie gemeinsam haben: Jedes hilft bei etwas, das immer wieder ansteht.",
     items: [
       { title: "Zusammenleben", text: "Wie eine Familie ihren Tag organisiert. Auch dann, wenn sie in mehreren Haushalten lebt." },
       { title: "Bewegen", text: "Wie man beim Training dranbleibt, weil man sieht, was beim letzten Mal ging." },
       { title: "Lernen", text: "Wie Kinder verstehen, was Essen mit ihnen macht, ohne Zahlen und ohne Druck." },
+      { title: "Wirtschaften", text: "Wie eine Therapiepraxis am Monatsende sieht, was übrig bleibt." },
       { title: "Sich kümmern", text: "Wie Pflege in den Tag passt, ohne zur zusätzlichen Aufgabe zu werden." },
     ],
     outro: "",
@@ -160,7 +168,7 @@ const de: HomeStrings = {
 const en: HomeStrings = {
   seo: {
     title: "Ben Kohler · iOS developer from Ulm, Germany",
-    description: "Ben Kohler from Ulm, Germany, builds iPhone apps: FamilyManager, Track4Kids, GymBo and StarTune. I also build apps for other people on request.",
+    description: "Ben Kohler from Ulm, Germany, builds apps for iPhone and iPad: FamilyManager, Track4Kids, GymBo, TheraBoard and StarTune. Also for clients.",
     rssTitle: "Ben Kohler Blog",
   },
   jsonLd: {
@@ -170,7 +178,7 @@ const en: HomeStrings = {
   },
   hero: {
     title: "Apps for everyday life.",
-    lede: "I'm Ben, an iOS developer from Ulm, Germany. I build my own apps for family, training and kids, and I build yours on request.",
+    lede: "I'm Ben, an iOS developer from Ulm, Germany. I build apps for family, training, kids and therapy practices, and I build yours on request.",
     ctaProjects: "See the projects",
     ctaIdea: "What connects them",
     portraitAlt: "Ben Kohler, product developer from Ulm, Germany",
@@ -205,6 +213,12 @@ const en: HomeStrings = {
     link: "See Track4Kids",
     alt: "Track4Kids Discover view with the card catalogue",
   },
+  theraboard: {
+    eyebrow: "Therapy practices · pilot phase",
+    claim: "The monthly close. On the iPad.",
+    desc: "TheraBoard brings billing, cash register and bank statement together. For physiotherapy and therapy practices that want to know what is left after costs. The app is in German.",
+    link: "See TheraBoard (in German)",
+  },
   maison: {
     eyebrow: "Skincare · coming soon",
     claim: "My next project goes beyond software.",
@@ -224,12 +238,13 @@ const en: HomeStrings = {
     costLink: "What does an app cost?",
   },
   credo: {
-    sentence: "All four projects start from everyday life.",
-    lead: "For a long time I mostly saw how different the projects are. Only with the skincare brand did I notice what they have in common: each one helps with something that comes up every day.",
+    sentence: "All five projects start from everyday life.",
+    lead: "For a long time I mostly saw how different the projects are. Only with the skincare brand did I notice what they have in common: each one helps with something that comes up again and again.",
     items: [
       { title: "Living together", text: "How a family organises its day, even when it lives in more than one household." },
       { title: "Moving", text: "How you stick with training because you can see what worked last time." },
       { title: "Learning", text: "How kids come to understand what food does for them, without numbers and without pressure." },
+      { title: "Running a practice", text: "How a therapy practice sees at the end of the month what is left." },
       { title: "Taking care", text: "How skincare fits into the day without turning into one more chore." },
     ],
     outro: "",
