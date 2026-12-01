@@ -1,12 +1,12 @@
 ---
 title: "Zwei Haushalte, ein Kalender: Wie FamilyManager getrennt erziehende Eltern verbindet"
 description: "Wenn Kinder in zwei Haushalten leben, endet Familienorganisation nicht an der Haustür. Wie ich verbundene Haushalte, den Wechselplan und das Teilen von Terminen in FamilyManager gebaut habe."
-publishedAt: 2026-12-11
+publishedAt: 2026-12-04
 tags:
   - FamilyManager
   - Hinter den Kulissen
   - Produktentwicklung
-draft: true
+draft: false
 heroImage: "/images/blog/hero-zwei-haushalte.webp"
 heroImageAlt: "Reihe bunter Häuser an einer Straße"
 heroImageCredit: "Foto: João Roger Goes Pereira · Unsplash"
@@ -17,11 +17,11 @@ Familienorganisation hört nicht an der Haustür auf, besonders nicht, wenn Kind
 
 ## Der Einstieg
 
-Beim Anlegen eines neuen Haushalts fragt FamilyManager: „Wer wohnt hier?“ Bei „Wir erziehen getrennt – zwei Haushalte“ führt ein Assistent durch Kinder, Wohnort und Wechselplan. Jeder Schritt lässt sich überspringen.
+Beim Anlegen eines neuen Haushalts fragt FamilyManager: „Wer wohnt hier?“ Bei „Wir erziehen getrennt – zwei Haushalte“ führt ein Assistent durch Kinder, Wohnort und Wechselplan. Du kannst den Assistenten jederzeit überspringen. Wechselpläne gehören zu Premium; beim ersten Haushalt testest du Premium 14 Tage kostenlos.
 
 ## Der Wechselplan im Kalender
 
-Der Wechselplan steht direkt im Kalender, jede Person in ihrer eigenen Farbe. Ein Countdown zeigt den nächsten Übergabetag.
+Der Wechselplan steht direkt im Kalender, jeder Elternteil in seiner eigenen Farbe. Wie lange es noch bis zum nächsten Wechsel ist, siehst du in der iPhone-App unter „Nächste Wechsel“ und im Web auf der Startseite.
 
 ## Zwei Haushalte verbinden
 
@@ -29,7 +29,7 @@ Damit beide Seiten denselben Stand sehen, lassen sich zwei Haushalte verbinden. 
 
 ## Was geteilt wird
 
-- **Termine teilen** mit einem verbundenen Haushalt, zum Beispiel mit dem anderen Elternteil. Das ist ein Schalter, und er braucht kein Premium.
+- **Einzelne Termine teilen** mit einem verbundenen Haushalt, zum Beispiel mit dem anderen Elternteil. Das ist ein Schalter, und er braucht kein Premium. Dort ist der Termin sichtbar, ändern lässt er sich dort nicht.
 - **Übergabe-Notizen** für die Übergabe zwischen den Haushalten. Sie sind verschlüsselt, und für die Verbindung gibt es eine zweite verschlüsselte Kopie.
 
 ## Was ich noch prüfe
