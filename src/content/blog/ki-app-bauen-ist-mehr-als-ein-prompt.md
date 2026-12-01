@@ -24,7 +24,7 @@ Dazu passt eine Studie der Organisation METR aus dem Jahr 2025. Sie ließ 16 erf
 
 ## Architektur: Das Fundament sieht man nicht
 
-Eine App besteht nicht aus Bildschirmen, sondern aus Entscheidungen. Wo liegen die Daten? Was passiert, wenn das Netz weg ist? Wie wächst die App, ohne dass jede Änderung alles andere ins Wanken bringt? Wie spielt man ein Update ein, wenn alte Versionen noch auf Geräten laufen?
+Eine App besteht nicht aus Screens, sondern aus Entscheidungen. Wo liegen die Daten? Was passiert, wenn das Netz weg ist? Wie wächst die App, ohne dass jede Änderung alles andere ins Wanken bringt? Wie spielt man ein Update ein, wenn alte Versionen noch auf Geräten laufen?
 
 KI beantwortet solche Fragen gern, aber meist für den Fall, den du gerade beschreibst. Sie baut ohne Nachfrage ein Stück, das heute funktioniert. Ob es in einem halben Jahr noch funktioniert, wenn die App gewachsen ist, ist eine Frage an die Person, die das Ganze im Kopf hat. Wer die Struktur nicht beurteilen kann, merkt es erst, wenn jede Änderung teurer wird als die davor.
 
@@ -34,7 +34,7 @@ Hier sind die Folgen am härtesten. Der Sicherheitsanbieter Veracode hat 2025 ü
 
 Ein konkretes Beispiel: 2025 meldete ein Sicherheitsforscher, dass in mit Lovable gebauten Projekten häufig die Zugriffsregeln der Datenbank („Row Level Security“) fehlten oder falsch gesetzt waren. In seinem Scan fehlten sie bei [303 Endpunkten in 170 Projekten](https://superblocks.com/blog/lovable-vulnerabilities). Wer die Adresse kannte, konnte Daten abrufen, ohne angemeldet zu sein. Die Lücke bekam eine eigene Nummer (CVE-2025-48757). Die App sah in all diesen Fällen völlig normal aus.
 
-Und es geht um mehr als Datenbanken: Geheimnisse wie API-Schlüssel gehören nicht in die App. Eingaben von Nutzern muss man prüfen. Anmeldung und Rechte müssen auf dem Server geprüft werden, nicht nur im Bildschirm. Wer das nicht weiß, kann die Frage nicht stellen, und die KI beantwortet nur, was gefragt wird.
+Und es geht um mehr als Datenbanken: Geheimnisse wie API-Schlüssel gehören nicht in die App. Eingaben von Nutzern muss man prüfen. Anmeldung und Rechte müssen auf dem Server geprüft werden, nicht nur im Screen. Wer das nicht weiß, kann die Frage nicht stellen, und die KI beantwortet nur, was gefragt wird.
 
 ## Daten und Betrieb: Was passiert, wenn etwas schiefgeht?
 
@@ -52,7 +52,7 @@ Apple prüft jede App vor der Veröffentlichung. Seit 2022 muss eine App, die Ko
 
 Eine App ist nicht gut, weil alle Funktionen da sind. Sie ist gut, wenn Menschen sie ohne Erklärung verstehen. Das ist ein eigenes Fach: Was sieht jemand beim allerersten Start? Was passiert bei leeren Listen, bei Fehlern, bei langsamer Verbindung? Wie viele Schritte braucht die wichtigste Aufgabe?
 
-KI baut dir genau die Bildschirme, die du beschreibst. Ob das der richtige Ablauf ist, sagt sie dir nicht. Dafür hilft nur, mit echten Menschen zu sprechen und zuzusehen, wo sie hängen bleiben.
+KI baut dir genau die Screens, die du beschreibst. Ob das der richtige Ablauf ist, sagt sie dir nicht. Dafür hilft nur, mit echten Menschen zu sprechen und zuzusehen, wo sie hängen bleiben.
 
 ## UI: Details, die man spürt
 
