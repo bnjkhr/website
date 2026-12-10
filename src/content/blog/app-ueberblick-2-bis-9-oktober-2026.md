@@ -12,7 +12,7 @@ heroImageCredit: "Foto: My Profit Tutor · Unsplash"
 heroImageCreditUrl: "https://unsplash.com/photos/9MtxPyV9ss0"
 ---
 
-Diese Woche war die größte seit Langem. Der rote Faden beim FamilyManager: Du sollst schneller finden, was du suchst, und Web und App sollen sich gleich anfühlen. GymBo hat Supersätze und Zirkel auf Vordermann gebracht. Und am Ende zeige ich dir, wie ich das alles neben meinem Vollzeitjob schaffe.
+Diese Woche war die größte seit Langem. Der rote Faden beim FamilyManager: Du sollst schneller finden, was du suchst, und Web und App sollen sich gleich anfühlen. GymBo hat Supersätze und Zirkel auf Vordermann gebracht. Und am Ende zeige ich dir, wie ich das alles allein schaffe.
 
 ## FamilyManager: Eine Woche Aufräumen, Angleichen und Neues
 
@@ -68,9 +68,9 @@ Die Statistiken (Mesozyklus, Verlauf, Vergleich) zählen alle Übungen mit, auch
 
 Diese Woche ruhig, in beiden Projekten gab es keine neuen Änderungen.
 
-## Wie das nebenher geht
+## Wie ich das allein schaffe
 
-Die Frage bekomme ich oft: „Wie schaffst du das eigentlich?“ Neben meinem Vollzeitjob baue ich FamilyManager. Die ehrliche Antwort: nicht, indem ich mehr arbeite, sondern indem ich viel Zeit in den Ablauf gesteckt habe und kaum noch in einzelne Handgriffe.
+Die Frage bekomme ich oft: „Wie schaffst du das eigentlich?“ Die ehrliche Antwort: nicht, indem ich mehr arbeite, sondern indem ich viel Zeit in den Ablauf gesteckt habe und kaum noch in einzelne Handgriffe.
 
 ![Ein Tag, zwei Rollen: Claude baut, ich entscheide. Zeitleiste von „Laufend“ bis „Abends“: Claude sammelt und sortiert, ich wähle aus, Agents bauen, ich prüfe und gebe frei.](/images/blog/ein-tag-zwei-rollen.png)
 
@@ -79,11 +79,11 @@ So sieht ein normaler Tag aus:
 1. Claude sammelt automatisch ein, was reinkommt: Wünsche aus meinem Voting-Tool, Issues auf GitHub, Nachrichten aus Slack, Feedback aus TestFlight.
 2. Morgens liegt alles aufbereitet vor mir: sortiert, priorisiert, mit einer Einschätzung.
 3. Ich wähle aus, was heute gebaut wird. Alles andere bleibt bewusst liegen.
-4. Tagsüber, während ich im Job bin, arbeiten KI-Agents die Aufgaben ab: planen, umsetzen, testen, sich gegenseitig prüfen.
+4. Tagsüber arbeiten KI-Agents die Aufgaben ab: planen, umsetzen, testen, sich gegenseitig prüfen.
 5. Abends schaue ich mir die Ergebnisse an, probiere aus und gebe frei. Dann geht ein neuer Testbuild raus.
 
 Das klappt nur, weil ich an drei Stellen selbst gefragt bin: **Priorisieren** (was bringt Familien wirklich etwas?), **Pläne lesen** (stimmt das technisch?) und **Prüfen** (grüne Tests heißen noch nicht, dass es sich richtig anfühlt).
 
-Man kann nebenher richtig gute Sachen bauen, aber nicht, indem man einer KI einen Wunsch zuruft. Sondern indem man automatisiert, was sich wiederholt, und die Entscheidungen selbst behält.
+Man kann allein richtig gute Sachen bauen, aber nicht, indem man einer KI einen Wunsch zuruft. Sondern indem man automatisiert, was sich wiederholt, und die Entscheidungen selbst behält.
 
 **Was hast du schon automatisiert, das dir jeden Tag Zeit zurückgibt? Und was fehlt dir im FamilyManager noch?** Schreib es mir.
