@@ -44,9 +44,9 @@ export interface HomeStrings {
   journal: { title: string; allPosts: string; readPost: string };
   about: {
     title: string;
-    text: string;
-    pressLabel: string;
-    pressTitle: string;
+    paragraphs: string[];
+    pressHeading: string;
+    press: { label: string; title: string; href: string }[];
   };
 }
 
@@ -147,9 +147,15 @@ const de: HomeStrings = {
   journal: { title: "Was zwischen den Releases passiert.", allPosts: "Alle Beiträge", readPost: "Beitrag lesen" },
   about: {
     title: "Ein bisschen mehr über mich.",
-    text: "Ich lebe in Ulm und entwickle seit vielen Jahren Software. An FamilyManager arbeite ich neben meinem Vollzeitjob. Wie das zusammenpasst und wie die App entstanden ist, erzähle ich im Podcast Happy Bootstrapping.",
-    pressLabel: "Zu Gast im Podcast",
-    pressTitle: "Happy Bootstrapping · FamilyManager neben dem Vollzeitjob",
+    paragraphs: [
+      "Ich bin Ben, 44, und lebe in Ulm. Ich entwickle seit vielen Jahren Software, am liebsten Apps, die im Alltag wirklich helfen.",
+      "FamilyManager ist aus unserem Patchwork-Alltag entstanden: vier Familien, sechs Kinder und ein Kalender, der für alle passen muss. Beim Innovation-Pitch der IHK Ulm hat die App den zweiten Platz gemacht.",
+    ],
+    pressHeading: "Presse und Podcasts",
+    press: [
+      { label: "ulm-news.de · Dezember 2026", title: "FamilyManager – ein StartUp aus Ulm, das Furore macht", href: "https://www.ulm-news.de/news/familymanager-ein-startup-aus-ulm-das-furore-macht/" },
+      { label: "Zu Gast im Podcast", title: "Happy Bootstrapping · Wie FamilyManager entstanden ist", href: "https://happy-bootstrapping.de/ben-kohler-familymanager-familien-app-neben-dem-vollzeitjob-184/" },
+    ],
   },
 };
 
@@ -250,9 +256,15 @@ const en: HomeStrings = {
   journal: { title: "What happens between releases.", allPosts: "All posts", readPost: "Read the post" },
   about: {
     title: "A little more about me.",
-    text: "I live in Ulm and have been building software for many years. I work on FamilyManager alongside my full-time job. How that fits together and how the app came about, I talk about on the podcast Happy Bootstrapping (in German).",
-    pressLabel: "Guest on the podcast",
-    pressTitle: "Happy Bootstrapping · FamilyManager alongside a full-time job",
+    paragraphs: [
+      "I'm Ben, 44, and I live in Ulm, Germany. I've been building software for many years, and I like best building apps that really help in everyday life.",
+      "FamilyManager grew out of our blended-family life: four families, six kids and one calendar that has to work for everyone. At the IHK Ulm innovation pitch, the app took second place.",
+    ],
+    pressHeading: "Press and podcasts",
+    press: [
+      { label: "ulm-news.de · December 2026 (in German)", title: "FamilyManager – ein StartUp aus Ulm, das Furore macht", href: "https://www.ulm-news.de/news/familymanager-ein-startup-aus-ulm-das-furore-macht/" },
+      { label: "Guest on the podcast (in German)", title: "Happy Bootstrapping · How FamilyManager came about", href: "https://happy-bootstrapping.de/ben-kohler-familymanager-familien-app-neben-dem-vollzeitjob-184/" },
+    ],
   },
 };
 

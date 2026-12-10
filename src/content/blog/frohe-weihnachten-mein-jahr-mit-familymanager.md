@@ -35,7 +35,7 @@ Mehr als 2000 Menschen haben inzwischen ein Konto bei FamilyManager, in über 12
 
 Mein Dank gilt allen, die mir geschrieben haben, auch wenn die Nachricht mit „Das funktioniert nicht“ anfing. Er gilt denen, die neue Versionen früh getestet und mir genau gesagt haben, was nicht stimmt. Und allen, die FamilyManager weiterempfohlen haben, an die Schwester, den Nachbarn oder die Eltern aus der Kita.
 
-Ich baue FamilyManager allein und neben meinem Hauptjob. Jede Rückmeldung hilft mir, die richtigen Dinge zuerst zu bauen.
+Ich baue FamilyManager allein. Jede Rückmeldung hilft mir, die richtigen Dinge zuerst zu bauen.
 
 ## Wie es weitergeht
 
