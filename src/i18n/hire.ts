@@ -152,7 +152,6 @@ const de: HireStrings = {
   proofs: [
     { name: "FamilyManager", text: "Termine, Aufgaben und Einkäufe für Familien, auch über mehrere Haushalte hinweg.", meta: "iPhone", href: "https://familymanager.pro/landing" },
     { name: "GymBo", text: "Trainingstagebuch fürs iPhone.", meta: "iPhone", href: "https://gymbo.benkohler.de/" },
-    { name: "Track4Kids", text: "Kinder entdecken Lebensmittel mit Karten und Arenen.", meta: "iPhone · Beta", href: "https://track4kids.de/" },
     { name: "TheraBoard", text: "Monatsabschluss für Physio- und Therapiepraxen.", meta: "iPad · in Erprobung", href: "https://theraboard.de/" },
     { name: "StarTune", text: "Songs schneller favorisieren.", meta: "macOS · Live", href: "https://startune.benkohler.de/" },
   ],
@@ -303,7 +302,6 @@ const en: HireStrings = {
   proofs: [
     { name: "FamilyManager", text: "Appointments, tasks and shopping for families, across several households.", meta: "iPhone", href: "https://familymanager.pro/landing" },
     { name: "GymBo", text: "A workout log for iPhone.", meta: "iPhone", href: "https://gymbo.benkohler.de/" },
-    { name: "Track4Kids", text: "Kids discover food with cards and arenas.", meta: "iPhone · Beta", href: "https://track4kids.de/" },
     { name: "TheraBoard", text: "Monthly close for physiotherapy and therapy practices.", meta: "iPad · pilot phase", href: "https://theraboard.de/" },
     { name: "StarTune", text: "Favorite songs faster.", meta: "macOS · Live", href: "https://startune.benkohler.de/" },
   ],

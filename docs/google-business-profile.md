@@ -20,7 +20,7 @@ Name und Telefonnummer sind noch offen (siehe „Von Ben zu klären").
 
 ## Beschreibung (max. 750 Zeichen)
 
-Ben Kohler Digital Services, App-Entwickler aus Ulm. Ich baue Apps im Auftrag für das Apple-Ökosystem: iPhone, iPad und Mac, nativ mit Swift und SwiftUI. Zu jeder App baue ich Website, Datenschutzerklärung und Support-Seite. Domain und Webspace richte ich dir ein, sie laufen auf deinen Namen. Android geht auf Anfrage. Die erste Version gibt es zum Festpreis ab 999 €, schriftlich vor dem Start. Du bekommst jede Woche einen neuen Stand per TestFlight auf dein iPhone. Die App läuft in deinem eigenen App-Store-Konto, den Quellcode bekommst du dazu. Ich arbeite bundesweit remote und immer nur an einem Projekt. Auf Wunsch kostenlos dabei: Roadlight, mein Feedback-Board für Nutzerwünsche. Eigene Apps: FamilyManager, GymBo, Track4Kids, StarTune.
+Ben Kohler Digital Services, App-Entwickler aus Ulm. Ich baue Apps im Auftrag für das Apple-Ökosystem: iPhone, iPad und Mac, nativ mit Swift und SwiftUI. Zu jeder App baue ich Website, Datenschutzerklärung und Support-Seite. Domain und Webspace richte ich dir ein, sie laufen auf deinen Namen. Android geht auf Anfrage. Die erste Version gibt es zum Festpreis ab 999 €, schriftlich vor dem Start. Du bekommst jede Woche einen neuen Stand per TestFlight auf dein iPhone. Die App läuft in deinem eigenen App-Store-Konto, den Quellcode bekommst du dazu. Ich arbeite bundesweit remote und immer nur an einem Projekt. Auf Wunsch kostenlos dabei: Roadlight, mein Feedback-Board für Nutzerwünsche. Eigene Apps: FamilyManager, TheraBoard, GymBo, StarTune.
 
 ## Leistungen
 
@@ -41,7 +41,7 @@ Profilfoto (`images/ben-profile.jpg`), Titelbild (`public/images/og-default.png`
 
 ## Bewertungen
 
-Nur echte. Beta-Tester von Track4Kids und GymBo sowie Auftraggeber nach der Übergabe persönlich um eine Bewertung bitten, mit direktem Link aus dem Profil („Bewertungen anfordern").
+Nur echte. Nutzerinnen und Nutzer meiner Apps sowie Auftraggeber nach der Übergabe persönlich um eine Bewertung bitten, mit direktem Link aus dem Profil („Bewertungen anfordern").
 
 ## Von Ben zu klären
 
