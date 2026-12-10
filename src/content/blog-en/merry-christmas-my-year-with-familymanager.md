@@ -36,7 +36,7 @@ More than 2,000 people now have a FamilyManager account, across more than 1,200 
 
 My thanks go to everyone who wrote to me, even when the message started with "This does not work". To those who tested new versions early and told me exactly what was wrong. And to everyone who recommended FamilyManager, to a sister, a neighbour or the parents from daycare.
 
-I build FamilyManager on my own, next to my day job. Every piece of feedback helps me build the right things first.
+I build FamilyManager on my own. Every piece of feedback helps me build the right things first.
 
 ## What comes next
 
