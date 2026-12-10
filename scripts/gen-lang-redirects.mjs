@@ -30,7 +30,7 @@ export const LEGAL_REDIRECTS = ["impressum", "datenschutz"].flatMap((page) =>
 // Steht vor allen anderen Regeln, damit keine Sprachweiche dazwischenkommt.
 export const DOMAIN_REDIRECTS = [
   {
-    source: "/:path*",
+    source: "/(.*)",
     has: [{ type: "host", value: "(www\\.)?track4kids\\.de" }],
     destination: "https://www.familymanager.pro/",
     permanent: true,
