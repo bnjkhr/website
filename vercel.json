@@ -2,6 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?track4kids\\.de"
+        }
+      ],
+      "destination": "https://www.familymanager.pro/",
+      "permanent": true
+    },
+    {
       "source": "/impressum",
       "destination": "/impressum.html",
       "permanent": true

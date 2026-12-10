@@ -25,6 +25,18 @@ export const LEGAL_REDIRECTS = ["impressum", "datenschutz"].flatMap((page) =>
   [`/${page}`, `/${page}/`].map((source) => ({ source, destination: `/${page}.html`, permanent: true })),
 );
 
+// Track4Kids ist eingestellt (Ben, 10.12.2026). Die Domain hängt an diesem Projekt und
+// schickt jeden Pfad auf die FamilyManager-Startseite, nicht auf denselben Pfad dort.
+// Steht vor allen anderen Regeln, damit keine Sprachweiche dazwischenkommt.
+export const DOMAIN_REDIRECTS = [
+  {
+    source: "/:path*",
+    has: [{ type: "host", value: "(www\\.)?track4kids\\.de" }],
+    destination: "https://www.familymanager.pro/",
+    permanent: true,
+  },
+];
+
 export function buildRedirects() {
   const pairs = [
     ...Object.entries(PAGES)
@@ -53,7 +65,7 @@ export function renderVercelJson(current) {
   const { redirects: _old, ...rest } = config;
   // `redirects` steht direkt hinter `$schema`, alle übrigen Schlüssel behalten ihre Reihenfolge.
   const { $schema, ...others } = rest;
-  const next = { ...($schema ? { $schema } : {}), redirects: [...LEGAL_REDIRECTS, ...buildRedirects()], ...others };
+  const next = { ...($schema ? { $schema } : {}), redirects: [...DOMAIN_REDIRECTS, ...LEGAL_REDIRECTS, ...buildRedirects()], ...others };
   return `${JSON.stringify(next, null, 2)}\n`;
 }
 
