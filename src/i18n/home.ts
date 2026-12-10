@@ -22,8 +22,6 @@ export interface HomeStrings {
   };
   stats: { label: string; items: { value: string; label: string }[] };
   familymanager: { eyebrow: string; claim: string; desc: string; link: string; alt: string };
-  gymbo: { eyebrow: string; claim: string; desc: string; link: string; alt: string };
-  track4kids: { eyebrow: string; claim: string; desc: string; link: string; alt: string };
   theraboard: { eyebrow: string; claim: string; desc: string; link: string };
   maison: { eyebrow: string; claim: string; desc: string; link: string };
   work: {
@@ -41,6 +39,7 @@ export interface HomeStrings {
     outro: string;
   };
   testimonials: { title: string; stars: string; source: string; items: { quote: string; author: string; app: string }[] };
+  kept: { title: string; intro: string; cards: HomeCard[] };
   extras: { title: string; intro: string; cards: HomeCard[] };
   journal: { title: string; allPosts: string; readPost: string };
   about: {
@@ -54,7 +53,7 @@ export interface HomeStrings {
 const de: HomeStrings = {
   seo: {
     title: "Ben Kohler · iOS-Entwickler aus Ulm",
-    description: "Ben Kohler aus Ulm entwickelt Apps für iPhone und iPad: FamilyManager, Track4Kids, GymBo, TheraBoard und StarTune. Auch im Auftrag.",
+    description: "Ben Kohler aus Ulm entwickelt Apps für iPhone und iPad, darunter FamilyManager und TheraBoard, und baut die Hautpflegemarke MAISON BENCHRIS auf. Auch im Auftrag.",
     rssTitle: "Ben Kohler Blog",
   },
   jsonLd: {
@@ -64,7 +63,7 @@ const de: HomeStrings = {
   },
   hero: {
     title: "Apps für den Alltag.",
-    lede: "Ich bin Ben, iOS-Entwickler aus Ulm. Ich entwickle Apps für Familie, Training, Kinder und Therapiepraxen und setze auf Anfrage deine Idee um.",
+    lede: "Ich bin Ben, iOS-Entwickler aus Ulm. Ich entwickle Apps für Familien und Therapiepraxen, baue eine Hautpflegemarke auf und setze auf Anfrage deine Idee um.",
     ctaProjects: "Projekte ansehen",
     ctaIdea: "Was sie verbindet",
     portraitAlt: "Ben Kohler, Produktentwickler aus Ulm",
@@ -84,20 +83,6 @@ const de: HomeStrings = {
     desc: "Mit FamilyManager arbeite ich daran, den Überblick im Familienalltag zu erleichtern. Auch dann, wenn die Familie in mehreren Haushalten lebt.",
     link: "FamilyManager ansehen",
     alt: "FamilyManager Heute-Ansicht",
-  },
-  gymbo: {
-    eyebrow: "Training",
-    claim: "Festhalten, was im Training passiert.",
-    desc: "Mit GymBo entwickle ich ein Trainingstagebuch fürs iPhone: Übungen dokumentieren und beim nächsten Mal nachsehen, wo man aufgehört hat.",
-    link: "GymBo ansehen",
-    alt: "GymBo Aktivität mit Wochenziel und Check-in",
-  },
-  track4kids: {
-    eyebrow: "Kinder · Beta",
-    claim: "Verstehen statt Kalorien zählen.",
-    desc: "Kinder von 9 bis 12 sammeln Lebensmittel als Karten und stellen Teams für Arenen zusammen. Ohne Tracking und ohne Druck.",
-    link: "Track4Kids ansehen",
-    alt: "Track4Kids Entdecken-Ansicht mit Kartenkatalog",
   },
   theraboard: {
     eyebrow: "Therapiepraxen · in Erprobung",
@@ -124,14 +109,13 @@ const de: HomeStrings = {
     costLink: "Was kostet eine App?",
   },
   credo: {
-    sentence: "Alle fünf Projekte setzen im Alltag an.",
-    lead: "Lange habe ich vor allem gesehen, wie unterschiedlich die Projekte sind. Erst mit der Hautpflegemarke fiel mir auf, was sie gemeinsam haben: Jedes hilft bei etwas, das immer wieder ansteht.",
+    sentence: "Alles, was ich baue, setzt im Alltag an.",
+    lead: "Lange habe ich vor allem gesehen, wie unterschiedlich meine Projekte sind. Erst mit der Hautpflegemarke fiel mir auf, was sie gemeinsam haben: Jedes hilft bei etwas, das immer wieder ansteht.",
     items: [
       { title: "Zusammenleben", text: "Wie eine Familie ihren Tag organisiert. Auch dann, wenn sie in mehreren Haushalten lebt." },
-      { title: "Bewegen", text: "Wie man beim Training dranbleibt, weil man sieht, was beim letzten Mal ging." },
-      { title: "Lernen", text: "Wie Kinder verstehen, was Essen mit ihnen macht, ohne Zahlen und ohne Druck." },
       { title: "Wirtschaften", text: "Wie eine Therapiepraxis am Monatsende sieht, was übrig bleibt." },
       { title: "Sich kümmern", text: "Wie Pflege in den Tag passt, ohne zur zusätzlichen Aufgabe zu werden." },
+      { title: "Bewegen", text: "Wie man beim Training dranbleibt, weil man sieht, was beim letzten Mal ging." },
     ],
     outro: "",
   },
@@ -142,16 +126,20 @@ const de: HomeStrings = {
     items: [
       { quote: "Es ist der beste Kalender seit der Erfindung von Apps. Er beinhaltet alle wichtigen Funktionen, ist nicht überladen mit unnützem Zeugs und der Entwickler ist jederzeit erreichbar und setzt Wünsche von Anwender in Windeseile um.", author: "Freddy221", app: "FamilyManager" },
       { quote: "Nach vielen Versuchen mit doppelten Kalendern und geteilten Tabellen und Notizen fand unsere Patchworkfamilie diese App. Wir finden die Umsetzung Klasse und vor allem intuitiv.", author: "Fam.A.Felix", app: "FamilyManager" },
-      { quote: "Clean und auf den Punkt. Das was ich von einer tollen Watch App erwarte. Und stetig am verbessern! Es macht echt einfach noch mehr Spaß mit dieser App zu trainieren und das iPhone im Schrank zu lassen.", author: "Nachbarshund", app: "GymBo" },
-      { quote: "Es wurde so viel an Punkten mitbedacht, rundum gelungene App.", author: "J0na123", app: "GymBo" },
+    ],
+  },
+  kept: {
+    title: "Läuft weiter.",
+    intro: "Beide Apps gibt es weiter. Fehler behebe ich, neue Funktionen kommen vorerst nicht.",
+    cards: [
+      { id: "gymbo", meta: "iPhone und Apple Watch", name: "GymBo", desc: "Trainingstagebuch: festhalten, was im Training passiert.", href: "https://gymbo.benkohler.de/" },
+      { meta: "macOS", name: "StarTune", desc: "Songs schneller favorisieren.", href: "https://startune.benkohler.de/" },
     ],
   },
   extras: {
-    title: "Weitere Projekte",
-    intro: "Daneben gibt es kleinere Projekte rund um Musik, Nahrungsergänzung, Produktfeedback und Inhalte im Netz.",
+    title: "Kleinere Projekte",
+    intro: "Experimente rund um Produktfeedback und Inhalte im Netz.",
     cards: [
-      { meta: "macOS · Live", name: "StarTune", desc: "Songs schneller favorisieren.", href: "https://startune.benkohler.de/" },
-      { meta: "iOS und Web · Beta", name: "NaturSupps", desc: "Informationen zu Nahrungsergänzungsmitteln.", href: "https://natursupps.benkohler.de/" },
       { meta: "Web · Beta", name: "RoadLight", desc: "Feedback, Voting und Roadmap an einem Ort.", href: "https://roadlight.pro/" },
       { meta: "Chrome · Beta", name: "Chrome AI Filter", desc: "KI-Inhalte im Feed sichtbar machen.", href: "https://github.com/bnjkhr/Chrome_AI_filter" },
     ],
@@ -168,7 +156,7 @@ const de: HomeStrings = {
 const en: HomeStrings = {
   seo: {
     title: "Ben Kohler · iOS developer from Ulm, Germany",
-    description: "Ben Kohler from Ulm, Germany, builds apps for iPhone and iPad: FamilyManager, Track4Kids, GymBo, TheraBoard and StarTune. Also for clients.",
+    description: "Ben Kohler from Ulm, Germany, builds apps for iPhone and iPad, including FamilyManager and TheraBoard, and is building the skincare brand MAISON BENCHRIS. Also for clients.",
     rssTitle: "Ben Kohler Blog",
   },
   jsonLd: {
@@ -178,7 +166,7 @@ const en: HomeStrings = {
   },
   hero: {
     title: "Apps for everyday life.",
-    lede: "I'm Ben, an iOS developer from Ulm, Germany. I build apps for family, training, kids and therapy practices, and I build yours on request.",
+    lede: "I'm Ben, an iOS developer from Ulm, Germany. I build apps for families and therapy practices, I'm building a skincare brand, and I build your app on request.",
     ctaProjects: "See the projects",
     ctaIdea: "What connects them",
     portraitAlt: "Ben Kohler, product developer from Ulm, Germany",
@@ -198,20 +186,6 @@ const en: HomeStrings = {
     desc: "With FamilyManager I'm working on making it easier to keep track of family life, even when the family lives in more than one household.",
     link: "See FamilyManager",
     alt: "FamilyManager Today view",
-  },
-  gymbo: {
-    eyebrow: "Training",
-    claim: "Keep track of what happens in your workouts.",
-    desc: "GymBo is a workout journal for the iPhone: log your exercises and see where you left off the next time.",
-    link: "See GymBo",
-    alt: "GymBo activity with weekly goal and check-in",
-  },
-  track4kids: {
-    eyebrow: "Kids · beta",
-    claim: "Understanding, not counting calories.",
-    desc: "Kids aged 9 to 12 collect foods as cards and put together teams for arenas. No tracking, no pressure.",
-    link: "See Track4Kids",
-    alt: "Track4Kids Discover view with the card catalogue",
   },
   theraboard: {
     eyebrow: "Therapy practices · pilot phase",
@@ -238,14 +212,13 @@ const en: HomeStrings = {
     costLink: "What does an app cost?",
   },
   credo: {
-    sentence: "All five projects start from everyday life.",
-    lead: "For a long time I mostly saw how different the projects are. Only with the skincare brand did I notice what they have in common: each one helps with something that comes up again and again.",
+    sentence: "Everything I build starts from everyday life.",
+    lead: "For a long time I mostly saw how different my projects are. Only with the skincare brand did I notice what they have in common: each one helps with something that comes up again and again.",
     items: [
       { title: "Living together", text: "How a family organises its day, even when it lives in more than one household." },
-      { title: "Moving", text: "How you stick with training because you can see what worked last time." },
-      { title: "Learning", text: "How kids come to understand what food does for them, without numbers and without pressure." },
       { title: "Running a practice", text: "How a therapy practice sees at the end of the month what is left." },
       { title: "Taking care", text: "How skincare fits into the day without turning into one more chore." },
+      { title: "Moving", text: "How you stick with training because you can see what worked last time." },
     ],
     outro: "",
   },
@@ -256,16 +229,20 @@ const en: HomeStrings = {
     items: [
       { quote: "It's the best calendar since apps were invented. It has all the important features, isn't cluttered with useless stuff, and the developer is always reachable and implements users' wishes in no time.", author: "Freddy221", app: "FamilyManager" },
       { quote: "After many attempts with duplicate calendars and shared spreadsheets and notes, our blended family found this app. We think it's well done and, above all, intuitive.", author: "Fam.A.Felix", app: "FamilyManager" },
-      { quote: "Clean and to the point. Exactly what I expect from a great Watch app. And it keeps getting better! It's simply more fun to train with this app and leave the iPhone in the locker.", author: "Nachbarshund", app: "GymBo" },
-      { quote: "So many details were thought of. A thoroughly well-made app.", author: "J0na123", app: "GymBo" },
+    ],
+  },
+  kept: {
+    title: "Still running.",
+    intro: "Both apps are still available. I fix bugs, but new features are on hold for now.",
+    cards: [
+      { id: "gymbo", meta: "iPhone and Apple Watch", name: "GymBo", desc: "Workout journal: keep track of what happens in your workouts.", href: "https://gymbo.benkohler.de/" },
+      { meta: "macOS", name: "StarTune", desc: "Favourite songs faster.", href: "https://startune.benkohler.de/" },
     ],
   },
   extras: {
-    title: "More projects",
-    intro: "There are also smaller projects around music, dietary supplements, product feedback and content on the web.",
+    title: "Smaller projects",
+    intro: "Experiments around product feedback and content on the web.",
     cards: [
-      { meta: "macOS · Live", name: "StarTune", desc: "Favourite songs faster.", href: "https://startune.benkohler.de/" },
-      { meta: "iOS and web · Beta", name: "NaturSupps", desc: "Information about dietary supplements.", href: "https://natursupps.benkohler.de/" },
       { meta: "Web · Beta", name: "RoadLight", desc: "Feedback, voting and roadmap in one place.", href: "https://roadlight.pro/" },
       { meta: "Chrome · Beta", name: "Chrome AI Filter", desc: "Make AI-generated content visible in your feed.", href: "https://github.com/bnjkhr/Chrome_AI_filter" },
     ],
