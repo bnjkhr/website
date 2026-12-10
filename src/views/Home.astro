@@ -273,6 +273,10 @@ const structuredData = {
         /* Über mich */
         .about { padding-block: clamp(72px, 9vw, 120px); }
         .about__text { max-width: 620px; margin-top: 22px; color: var(--muted); font-size: 1.15rem; line-height: 1.6; text-wrap: pretty; }
+        .about__text + .about__text { margin-top: 14px; }
+        .about__press-heading { margin-top: 44px; font-size: 1.05rem; letter-spacing: -.01em; }
+        .press-list { display: grid; gap: 10px; max-width: 620px; margin: 14px 0 0; padding: 0; list-style: none; }
+        .press-list .press { margin-top: 0; }
         .press { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 620px; margin-top: 30px; padding: 20px 24px; border-radius: 20px; background: var(--gray); text-decoration: none; transition: background .25s; }
         .press:hover { background: #ededf0; }
         .press__label { display: block; color: var(--muted); font-size: .78rem; font-weight: 600; }
@@ -518,11 +522,18 @@ const structuredData = {
         <section class="about" id="about">
             <div class="shell reveal">
                 <h2>{t.about.title}</h2>
-                <p class="about__text">{t.about.text}</p>
-                <a class="press" href="https://happy-bootstrapping.de/ben-kohler-familymanager-familien-app-neben-dem-vollzeitjob-184/" rel="noopener">
-                    <span><span class="press__label">{t.about.pressLabel}</span><span class="press__title">{t.about.pressTitle}</span></span>
-                    <span aria-hidden="true">↗</span>
-                </a>
+                {t.about.paragraphs.map((p) => <p class="about__text">{p}</p>)}
+                <h3 class="about__press-heading">{t.about.pressHeading}</h3>
+                <ul class="press-list" role="list">
+                    {t.about.press.map((item) => (
+                        <li>
+                            <a class="press" href={item.href} rel="noopener">
+                                <span><span class="press__label">{item.label}</span><span class="press__title">{item.title}</span></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
 

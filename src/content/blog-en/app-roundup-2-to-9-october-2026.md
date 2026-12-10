@@ -13,7 +13,7 @@ heroImageCreditUrl: "https://unsplash.com/photos/9MtxPyV9ss0"
 translationOf: "app-ueberblick-2-bis-9-oktober-2026"
 ---
 
-This week was the biggest in a long time. The common thread for FamilyManager: you should find what you're looking for faster, and the web and the app should feel the same. GymBo got supersets and circuits into shape. And at the end I'll show you how I manage all of this alongside my full-time job.
+This week was the biggest in a long time. The common thread for FamilyManager: you should find what you're looking for faster, and the web and the app should feel the same. GymBo got supersets and circuits into shape. And at the end I'll show you how I manage all of this on my own.
 
 ## FamilyManager: a week of tidying up, aligning and new things
 
@@ -69,9 +69,9 @@ The statistics (mesocycle, history, comparison) count all exercises, even if one
 
 Quiet this week: there were no new changes in either project.
 
-## How it works alongside everything else
+## How I manage it on my own
 
-I get asked this question a lot: "How do you actually manage all this?" Alongside my full-time job, I build FamilyManager. The honest answer: not by working more, but by putting a lot of time into the process and hardly any into individual manual steps.
+I get asked this question a lot: "How do you actually manage all this?" The honest answer: not by working more, but by putting a lot of time into the process and hardly any into individual manual steps.
 
 ![A day, two roles: Claude builds, I decide. Timeline from "Ongoing" to "Evening": Claude collects and sorts, I choose, agents build, I review and approve.](/images/blog/ein-tag-zwei-rollen.png)
 
@@ -80,11 +80,11 @@ This is what a normal day looks like:
 1. Claude automatically collects whatever comes in: requests from my voting tool, issues on GitHub, messages from Slack, feedback from TestFlight.
 2. In the morning, everything is waiting for me, prepared: sorted, prioritised, with an assessment.
 3. I choose what gets built today. Everything else deliberately stays where it is.
-4. During the day, while I'm at work, AI agents work through the tasks: planning, implementing, testing, reviewing each other.
+4. During the day, AI agents work through the tasks: planning, implementing, testing, reviewing each other.
 5. In the evening, I look at the results, try them out and approve them. Then a new test build goes out.
 
 This only works because I'm needed myself at three points: **prioritising** (what really helps families?), **reading plans** (is this technically right?) and **reviewing** (green tests don't mean it feels right yet).
 
-You can build really good things on the side, but not by shouting a wish at an AI. You do it by automating what repeats and keeping the decisions yourself.
+You can build really good things on your own, but not by shouting a wish at an AI. You do it by automating what repeats and keeping the decisions yourself.
 
 **What have you already automated that gives you time back every day? And what's still missing for you in FamilyManager?** Write to me.

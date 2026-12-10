@@ -16,7 +16,7 @@ translationOf: "jeden-mittwoch-ein-update-mein-neuer-release-rhythmus"
 
 Until now, updates for FamilyManager arrived irregularly. Sometimes nothing for weeks, then one big drop, most recently version 3.0 on 1 November with the new look and the structure aids. I am changing that. From version 3.0.2, FamilyManager ships **every Wednesday** with an update.
 
-I am a solo developer with a full-time job on the side. Claude helps me build, test and plan. That is exactly why I need a fixed rhythm I can keep up even in busy weeks.
+I am a solo developer. Claude helps me build, test and plan. That is exactly why I need a fixed rhythm I can keep up even in busy weeks.
 
 ## What to expect every Wednesday
 
