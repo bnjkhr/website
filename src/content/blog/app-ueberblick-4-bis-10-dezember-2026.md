@@ -1,7 +1,7 @@
 ---
 title: "App-Überblick: 4.–10. Dezember 2026 und mein Fokus für 2027"
 description: "FamilyManager liest Elternbriefe und Kassenbons per Foto, das Einladen der Familie klappt ohne Sackgassen, und ich sage, worauf ich mich 2027 konzentriere – und was ich dafür pausiere."
-publishedAt: 2026-12-11
+publishedAt: 2026-12-14
 tags:
   - Wochenrückblick
   - Produktentwicklung
