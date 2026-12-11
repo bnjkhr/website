@@ -7,9 +7,9 @@ tags:
   - Produktentwicklung
 draft: false
 heroImage: "/images/blog/fokus-2027-weniger-projekte.webp"
-heroImageAlt: "Ein graues Notizbuch mit Stift auf einem Holztisch"
+heroImageAlt: "Eine Brille vor einer Landschaft: durch die Gläser scharf, dahinter unscharf"
 heroImageCredit: "Foto: Unsplash"
-heroImageCreditUrl: "https://unsplash.com/de/fotos/graues-notizbuch-auf-holz-Y-8VPGLW86A"
+heroImageCreditUrl: "https://unsplash.com/de/fotos/person-mit-brille-hCUA4xtxVTA"
 newsletterSubject: "Fokus 2027: Ich mache weniger"
 newsletterPreview: "Drei Projekte bekommen meine ganze Zeit. Was das für dich heißt, wenn du eine meiner Apps nutzt."
 ---

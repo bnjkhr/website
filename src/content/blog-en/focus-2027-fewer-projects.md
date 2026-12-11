@@ -7,9 +7,9 @@ tags:
   - Product development
 draft: false
 heroImage: "/images/blog/fokus-2027-weniger-projekte.webp"
-heroImageAlt: "A grey notebook with a pen on a wooden table"
+heroImageAlt: "A pair of glasses in front of a landscape: sharp through the lenses, blurred behind"
 heroImageCredit: "Photo: Unsplash"
-heroImageCreditUrl: "https://unsplash.com/de/fotos/graues-notizbuch-auf-holz-Y-8VPGLW86A"
+heroImageCreditUrl: "https://unsplash.com/de/fotos/person-mit-brille-hCUA4xtxVTA"
 translationOf: "fokus-2027-weniger-projekte"
 ---
 
