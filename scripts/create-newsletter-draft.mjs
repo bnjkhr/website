@@ -4,6 +4,7 @@ import process from "node:process";
 import matter from "gray-matter";
 import { marked } from "marked";
 import { Resend } from "resend";
+import sharp from "sharp";
 
 const slug = process.argv[2];
 if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
@@ -32,13 +33,40 @@ if (data.draft === true) {
 
 const siteUrl = (process.env.SITE_URL || "https://benkohler.de").replace(/\/$/, "");
 const canonicalUrl = `${siteUrl}/blog/${slug}/`;
+const esc = (value) =>
+  String(value ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Titelbild als kleines JPG: WebP zeigen nicht alle Mailprogramme an. Die Datei gehört mit dem
+// Beitrag ins Repo und muss online sein, bevor der Newsletter verschickt wird.
+let heroHtml = "";
+if (data.heroImage) {
+  const heroPath = `/images/newsletter/${slug}.jpg`;
+  const heroFile = path.resolve("public", heroPath.slice(1));
+  const original = path.resolve("public", data.heroImage.replace(/^\//, ""));
+  await fs.mkdir(path.dirname(heroFile), { recursive: true });
+  const { width, height } = await sharp(original)
+    .resize({ width: 1240, withoutEnlargement: true })
+    .flatten({ background: "#ffffff" })
+    .jpeg({ quality: 78, mozjpeg: true })
+    .toFile(heroFile);
+  const shownWidth = Math.min(620, width);
+  const shownHeight = Math.round((height / width) * shownWidth);
+  heroHtml = `
+  <img src="${siteUrl}${heroPath}" width="${shownWidth}" height="${shownHeight}" alt="${esc(data.heroImageAlt)}" style="display:block;width:100%;max-width:${shownWidth}px;height:auto;margin:0 0 ${data.heroImageCredit ? 8 : 28}px;border:0;border-radius:14px">`;
+  if (data.heroImageCredit) {
+    heroHtml += `
+  <p style="margin:0 0 24px;color:#5c685f;font-size:12px">${esc(data.heroImageCredit)}</p>`;
+  }
+  console.log(`Titelbild für die Mail: public${heroPath} (mit dem Beitrag committen und vor dem Versand veröffentlichen)`);
+}
+
 let articleHtml = await marked.parse(content);
 articleHtml = articleHtml
   .replaceAll('href="/', `href="${siteUrl}/`)
   .replaceAll('src="/', `src="${siteUrl}/`);
 
 const html = `<div style="max-width:680px;margin:0 auto;padding:30px 20px;font-family:Arial,sans-serif;color:#162019;font-size:17px;line-height:1.65">
-  <p style="margin:0 0 24px;color:#5c685f;font-size:13px">Ben Kohler · Neue Beiträge</p>
+  <p style="margin:0 0 24px;color:#5c685f;font-size:13px">Ben Kohler · Neue Beiträge</p>${heroHtml}
   <h1 style="margin:0 0 18px;font-size:38px;line-height:1.12">${data.title}</h1>
   <p style="margin:0 0 30px;color:#5c685f;font-size:19px">${data.description}</p>
   <div>${articleHtml}</div>
