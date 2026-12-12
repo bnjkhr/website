@@ -9,7 +9,7 @@ Beiträge liegen als Markdown unter `src/content/blog/`. Ein Beitrag wird nur ge
 1. Beitrag lokal mit `npm run dev` prüfen.
 2. `npm run test` ausführen.
 3. Website veröffentlichen: erst PR nach `dev`, dann ein Release-Branch von `main` mit nur den betroffenen Dateien (bei neuen Übersetzungen samt `npm run gen:redirects`) und PR nach `main`.
-4. Danach mit `npm run newsletter:draft -- <slug>` einen Resend-Entwurf erzeugen.
+4. Danach mit `npm run newsletter:draft -- <slug>` einen Resend-Entwurf erzeugen. Hat der Beitrag ein `heroImage`, steht es oben in der Mail: Das Skript legt dafür `public/images/newsletter/<slug>.jpg` an. Diese Datei mit dem Beitrag committen; sie muss online sein, bevor der Newsletter rausgeht.
 5. Testmail in Resend prüfen und den Broadcast dort manuell senden.
 
 Ein Deploy versendet grundsätzlich keine E-Mail.
