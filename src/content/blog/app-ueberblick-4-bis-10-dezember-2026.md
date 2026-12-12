@@ -1,11 +1,11 @@
 ---
 title: "App-Überblick: 4.–10. Dezember 2026 und mein Fokus für 2027"
 description: "FamilyManager liest Elternbriefe und Kassenbons per Foto, das Einladen der Familie klappt ohne Sackgassen, und ich sage, worauf ich mich 2027 konzentriere – und was ich dafür pausiere."
-publishedAt: 2026-12-14
+publishedAt: 2026-12-12
 tags:
   - Wochenrückblick
   - Produktentwicklung
-draft: true
+draft: false
 heroImage: "/images/blog/hero-ueberblick-okt-1.webp"
 heroImageAlt: "Aufgeschlagener Tagesplaner mit Stiften"
 heroImageCredit: "Foto: My Profit Tutor · Unsplash"
