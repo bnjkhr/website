@@ -5,7 +5,7 @@ publishedAt: 2026-12-24
 tags:
   - FamilyManager
   - Behind the scenes
-draft: true
+draft: false
 heroImage: "/images/blog/hero-weihnachten.webp"
 heroImageAlt: "Small lit Christmas tree at a window, with a cup on the windowsill"
 heroImageCredit: "Photo: Sam Jotham Sutharson · Unsplash"
@@ -19,10 +19,11 @@ Today is Christmas Eve, and I want to thank you. For using FamilyManager, trying
 
 - **3 February:** The first lines of code. The idea was simple: one app where a family has tasks, events, shopping and documents in one place, without five different apps and without a constant chat.
 - **Summer:** Version 2 and, on 16 July, version 2.1 in the App Store. Updates followed in quick succession up to the 2.2.x versions in late summer.
-- **July:** I found out that many of my emails never reached some of the users, and fixed it. I will write about that in more detail in December.
+- **July:** I found out that many of my emails never reached some of the users, and fixed it.
 - **Autumn:** A new navigation, a search for everything, the custody schedule right in the calendar, plus many small things you notice in everyday use.
 - **1 November:** Version 3.0 is in the App Store. With a new look that feels like an Apple app on the iPhone, and with the structure aids for people who find planning hard.
-- **November:** From now on there is an update every Wednesday, and in December the advent calendar opened door by door.
+- **November:** Since then there has been an update almost every Wednesday.
+- **December:** The app now starts with “For you”: first what concerns you, then the whole family. And the advent calendar opened door by door. Today it is the last one.
 
 ## What I learned
 
@@ -40,7 +41,7 @@ I build FamilyManager on my own. Every piece of feedback helps me build the righ
 
 ## What comes next
 
-I am taking a break over Christmas and New Year. The last update before the break came on 16 December, the next one comes on **13 January**. After that the Wednesday rhythm continues.
+I am taking a break over Christmas and New Year. The last update before the break came on 16 December, and I start building again on **11 January**. What I have planned for the new year is in [Focus 2027: Fewer projects, more time for you](/en/blog/focus-2027-fewer-projects/).
 
 Until then: close your task list, leave the calendar alone and enjoy the days.
 
