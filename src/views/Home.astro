@@ -287,7 +287,9 @@ const structuredData = {
         .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: .78rem; }
         .footer__links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
         .footer a { min-height: 44px; display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
-        .footer a:hover { color: var(--ink); text-decoration: underline; }
+        .footer a:hover, .footer button:hover { color: var(--ink); text-decoration: underline; }
+        .footer button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+        .footer button[hidden] { display: none; }
 
         /* Scrollbasierte Bewegung (Parallax). Ohne Unterstützung oder mit „Bewegung reduzieren“ bleibt alles ruhig. */
         @supports (animation-timeline: view()) {
@@ -543,9 +545,10 @@ const structuredData = {
     <footer class="footer">
         <div class="shell footer__inner">
             <span>{n.footer.copyright}</span>
-            <div class="footer__links"><a href={pagePath("blog", lang)}>{n.footer.blog}</a><a href="/impressum.html">{n.footer.imprint}</a><a href="/datenschutz.html">{n.footer.privacy}</a><a href="https://www.threads.com/@ben.kohler_" rel="noopener">{n.footer.threads}</a></div>
+            <div class="footer__links"><a href={pagePath("blog", lang)}>{n.footer.blog}</a><a href="/impressum.html">{n.footer.imprint}</a><a href="/datenschutz.html">{n.footer.privacy}</a><button type="button" data-cookie-einstellungen hidden>{n.footer.cookies}</button><a href="https://www.threads.com/@ben.kohler_" rel="noopener">{n.footer.threads}</a></div>
         </div>
     </footer>
+    <script is:inline src="/js/messung.js" defer></script>
     <script>
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
