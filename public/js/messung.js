@@ -19,7 +19,10 @@
 
 	var KONFIG = {
 		id: 'G-Z6B31VMYN0',
-		messHosts: ['benkohler.de', 'www.benkohler.de'],
+		/** Nur die Hauptadresse: localStorage gilt je Ursprung, ein Widerruf auf www würde hier nicht gelten. */
+		messHosts: ['benkohler.de'],
+		/** Links auf diese Hosts zählen als intern (Pfad statt Host, ADHS-Ausschluss). */
+		internHosts: ['benkohler.de', 'www.benkohler.de'],
 		/** Gültigkeit der Wahl: 6 Monate, danach wird neu gefragt. */
 		gueltigMs: 183 * 24 * 60 * 60 * 1000,
 		/** Lebensdauer der _ga-Cookies in Sekunden (6 Monate, wie die Wahl). */
@@ -99,19 +102,29 @@
 		var speicherAus = {};
 		var zuletztFokus = null;
 		var gebunden = false;
+		var vonHand = false;
 
+		/** Ein Ersatzwert (Speicher voll oder gesperrt) gilt vor dem, was der Speicher noch hält. */
 		function spLesen(key) {
+			if (Object.prototype.hasOwnProperty.call(speicherAus, key)) return speicherAus[key];
 			try {
 				return win.localStorage.getItem(key);
 			} catch (e) {
-				return Object.prototype.hasOwnProperty.call(speicherAus, key) ? speicherAus[key] : null;
+				return null;
 			}
 		}
 		function spSchreiben(key, wert) {
 			try {
 				win.localStorage.setItem(key, wert);
+				delete speicherAus[key];
 			} catch (e) {
 				speicherAus[key] = wert;
+				// Den alten Eintrag entfernen, damit ein früheres „ja“ beim nächsten Laden nicht wieder gilt.
+				try {
+					win.localStorage.removeItem(key);
+				} catch (e2) {
+					/* auch das geht nicht: es bleibt beim Ersatzwert dieser Seite */
+				}
 			}
 		}
 
@@ -119,9 +132,15 @@
 			return liste.indexOf(wert) !== -1;
 		}
 
+		/** /index.html zählt wie der Ordner (/ bzw. /en/). */
+		function ordner(pfad) {
+			return typeof pfad === 'string' ? pfad.replace(/\/index\.html$/, '/') : pfad;
+		}
+
 		/** Mit und ohne Schrägstrich am Ende gleich behandeln (Dateien mit .html bleiben). */
 		function normal(pfad) {
 			if (typeof pfad !== 'string') return '';
+			pfad = ordner(pfad);
 			if (pfad.charAt(pfad.length - 1) !== '/' && !/\.html$/.test(pfad)) pfad += '/';
 			return pfad;
 		}
@@ -180,7 +199,7 @@
 					}
 				});
 			}
-			return loc.pathname + (teile.length ? '?' + teile.join('&') : '');
+			return ordner(loc.pathname) + (teile.length ? '?' + teile.join('&') : '');
 		}
 
 		/** Ursprung + Pfad + feste utm_-Liste. */
@@ -294,6 +313,7 @@
 				}
 			}
 			zuletztFokus = null;
+			vonHand = false;
 		}
 
 		function waehlen(wahl) {
@@ -350,7 +370,8 @@
 			banner.appendChild(p);
 			banner.appendChild(k);
 			banner.addEventListener('keydown', function (e) {
-				if (e.key === 'Escape' && wahlLesen()) bannerZu(true);
+				// Schließen ohne Wahl nur, wenn er über den Fußknopf kam (dann bleibt alles ungemessen).
+				if (e.key === 'Escape' && (wahlLesen() || vonHand)) bannerZu(true);
 			});
 			// Als erstes Kind im Dokument (fest positioniert, verschiebt kein Layout): Tastatur und Vorlesehilfe erreichen ihn zuerst.
 			// Ein Skip-Link dahinter bleibt voll funktionsfähig, nur die Tab-Reihenfolge beginnt beim Hinweis.
@@ -362,6 +383,7 @@
 			var b = bannerBauen();
 			b.removeAttribute('hidden');
 			if (fokus) {
+				vonHand = true;
 				zuletztFokus = doc.activeElement;
 				if (titelEl) titelEl.focus();
 			}
@@ -375,12 +397,11 @@
 			}
 		}
 
-		/** Der Hauptknopf des Hero-Bereichs liegt (teilweise) im sichtbaren Bereich. */
+		/** Der Hauptknopf ist noch nicht nach oben aus dem Bild gescrollt (er liegt im Bild oder darunter). */
 		function hauptknopfSichtbar() {
 			var k = doc.querySelector(KONFIG.hauptknopf);
 			if (!k || !k.getBoundingClientRect) return false;
-			var r = k.getBoundingClientRect();
-			return r.bottom > 0 && r.top < (win.innerHeight || 600);
+			return k.getBoundingClientRect().bottom > 0;
 		}
 
 		var scrollBereit = false;
@@ -397,7 +418,7 @@
 
 		/**
 		 * Auf schmalen Bildschirmen (unter KONFIG.schmal) erscheint der Hinweis erst nach dem Scrollen und erst, wenn
-		 * der Hauptknopf aus dem Bild ist: Er verdeckt den Hauptknopf nie. Auf Desktop sofort.
+		 * der Hauptknopf nach oben aus dem Bild gescrollt ist: Er verdeckt den Hauptknopf nie. Auf Desktop sofort.
 		 */
 		function hinweisAnzeigen() {
 			if ((win.innerWidth || 1024) >= KONFIG.schmal) {
@@ -427,10 +448,10 @@
 				return;
 			}
 			if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-			var intern = url.origin === loc.origin || inListe(KONFIG.messHosts, url.hostname);
+			var intern = url.origin === loc.origin || inListe(KONFIG.internHosts, url.hostname);
 			if (url.origin === loc.origin && url.pathname === loc.pathname && url.search === loc.search && roh.indexOf('#') !== -1) return;
 			if (intern && inListe(KONFIG.ausgeschlossen, normal(url.pathname))) return;
-			var ziel = (intern ? url.pathname : url.hostname + url.pathname).slice(0, 100);
+			var ziel = (intern ? ordner(url.pathname) : url.hostname + url.pathname).slice(0, 100);
 			gtag('event', 'link_klick', {
 				ziel: ziel,
 				seite: normal(loc.pathname),
@@ -487,6 +508,8 @@
 		function speicherGeaendert(e) {
 			var k = e && e.key;
 			if (k && k !== KONFIG.wahlKey) return;
+			// Eine Änderung aus einem anderen Tab ist neuer als ein Ersatzwert dieser Seite.
+			delete speicherAus[KONFIG.wahlKey];
 			if (banner) banner.setAttribute('hidden', '');
 			aktualisieren();
 		}

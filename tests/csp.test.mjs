@@ -29,3 +29,12 @@ test("the CSP allows the Google Analytics hosts and still forbids inline scripts
     assert.ok(directive("connect-src").split(" ").includes(host), `connect-src ${host}`);
   }
 });
+
+// WEB-007: Das Messskript fehlt auf der 404-Seite und den ADHS-Beiträgen ganz, die Startseiten liefern es aus.
+test("messung.js is shipped on the home pages but not on the 404 page or the ADHD posts", () => {
+  const hat = (datei) => /\/js\/messung\.js/.test(readFileSync(`dist/${datei}`, "utf8"));
+  for (const datei of ["404.html", "blog/familienapp-fuer-kinder-mit-adhs/index.html", "en/blog/a-family-app-for-children-with-adhd/index.html"]) {
+    assert.equal(hat(datei), false, datei);
+  }
+  for (const datei of ["index.html", "en/index.html"]) assert.equal(hat(datei), true, datei);
+});
