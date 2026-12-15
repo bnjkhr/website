@@ -146,7 +146,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lfooter__brand span { color: inherit; }
 .lfooter__links { display: flex; gap: 1.4rem; }
 .lfooter__links a { min-height: 44px; display: inline-flex; align-items: center; font-size: 0.78rem; color: var(--ink-faint); }
-.lfooter__links a:hover { color: var(--ink); }
+.lfooter__links a:hover, .lfooter__links button:hover { color: var(--ink); }
+.lfooter__links button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; font: inherit; font-size: 0.78rem; color: var(--ink-faint); cursor: pointer; }
+.lfooter__links button[hidden] { display: none; }
 .lfooter__copy { font-size: 0.78rem; color: var(--ink-faint); }
 
 @media (max-width: 560px) { .lfooter__inner { flex-direction: column; align-items: flex-start; } }

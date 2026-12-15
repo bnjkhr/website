@@ -10,6 +10,9 @@ interface Props {
   post: BlogPost;
 }
 
+// Gesundheitsbezug (Art. 9 DSGVO): Auf diesen Beiträgen wird weder gemessen noch gefragt, das Skript fehlt ganz.
+const NOT_MEASURED = ["familienapp-fuer-kinder-mit-adhs", "a-family-app-for-children-with-adhd"];
+
 const { lang, post } = Astro.props;
 const t = ui[lang].blog;
 const { Content } = await render(post);
@@ -27,6 +30,7 @@ const alternate = await alternateForPost(post, lang);
   publishedAt={post.data.publishedAt}
   updatedAt={post.data.updatedAt}
   heroImage={post.data.heroImage}
+  measure={!NOT_MEASURED.includes(post.id)}
 >
   <header class:list={["article-header", post.data.heroImage && "article-header--hero"]}>
     <div class:list={["shell", "article-header__inner", post.data.heroImage && "article-header__card"]}>
