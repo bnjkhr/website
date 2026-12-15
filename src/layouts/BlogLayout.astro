@@ -17,6 +17,8 @@ interface Props {
   alternatePath?: string;
   /** false, wenn alternatePath nur ein Ausweichziel ist und keine echte Übersetzung (dann kein hreflang). */
   alternateIsTranslation?: boolean;
+  /** false: Das Messskript wird gar nicht ausgeliefert (404, Beiträge mit Gesundheitsbezug). */
+  measure?: boolean;
 }
 
 const {
@@ -30,6 +32,7 @@ const {
   lang = "de",
   alternatePath,
   alternateIsTranslation = true,
+  measure = true,
 } = Astro.props;
 const t = ui[lang];
 const home = pagePath("home", lang);
@@ -107,9 +110,11 @@ const pageTitle = title === t.blog.title ? "Blog · Ben Kohler" : `${title} · B
           {/* Impressum und Datenschutz sind rechtsverbindlich und nur auf Deutsch vorhanden. */}
           <a href="/impressum.html" hreflang={lang === "en" ? "de" : undefined}>{t.footer.imprint}</a>
           <a href="/datenschutz.html" hreflang={lang === "en" ? "de" : undefined}>{t.footer.privacy}</a>
+          <button type="button" data-cookie-einstellungen hidden>{t.footer.cookies}</button>
           <a href={pagePath("rss", lang)}>{t.footer.rss}</a>
         </div>
       </div>
     </footer>
+    {measure && <script is:inline src="/js/messung.js" defer></script>}
   </body>
 </html>
