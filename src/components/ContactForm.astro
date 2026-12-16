@@ -169,6 +169,20 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
     color: var(--ink);
     font: inherit;
   }
+  /* Own chevron: the native one ignores the padding and sticks to the edge. */
+  .contact__form select {
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231d1d1f' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    letter-spacing: inherit;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  @media (forced-colors: active) {
+    .contact__form select { appearance: auto; background-image: none; }
+  }
   .contact__form textarea { min-height: 150px; padding-block: 14px; resize: vertical; }
   .contact__form button {
     justify-self: start;
