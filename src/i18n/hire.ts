@@ -39,6 +39,7 @@ export interface HireStrings {
     messageLabel: string;
     sourceLabel: string;
     submit: string;
+    linkedin: string;
   };
 }
 
@@ -192,6 +193,7 @@ const de: HireStrings = {
     messageLabel: "Was soll deine App können, für wen, bis wann?",
     sourceLabel: "Wie hast du mich gefunden? (optional)",
     submit: "Erstgespräch anfragen",
+    linkedin: "Oder schreib mir auf LinkedIn",
   },
 };
 
@@ -345,6 +347,7 @@ const en: HireStrings = {
     messageLabel: "What should your app do, for whom, and by when?",
     sourceLabel: "How did you find me? (optional)",
     submit: "Request an intro call",
+    linkedin: "Or message me on LinkedIn",
   },
 };
 

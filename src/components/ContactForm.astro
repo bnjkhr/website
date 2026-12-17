@@ -66,6 +66,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
       {turnstileSiteKey && <div data-turnstile-container></div>}
       <button type="submit">{project ? p.submit : t.submit}</button>
       {project && <p class="contact__note"><UrlaubText normal={t.note} vacation={t.noteVacation} /></p>}
+      {project && <p class="contact__alt"><a href="https://www.linkedin.com/in/benkohler" rel="me noopener">{p.linkedin}</a></p>}
       <p class="contact__legal">{t.legalBefore}<a href="/datenschutz.html">{t.legalLink}</a>{t.legalAfter}</p>
       <p class="contact__status" role="status" aria-live="polite" data-contact-status></p>
     </form>
@@ -218,6 +219,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
   .contact__form button:hover { background: var(--btn-bg-hover, #2b382f); }
   .contact__form button:disabled { cursor: wait; opacity: .65; }
   .contact__note { margin: -4px 0 0; color: var(--form-muted, #4e5d41); font-size: .92rem; line-height: 1.5; }
+  .contact__alt { margin: 0; }
+  .contact__alt a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; text-underline-offset: .2em; }
   .contact__legal, .contact__status { margin: 0; font-size: .76rem; line-height: 1.5; color: var(--form-muted, #4e5d41); }
   .contact__legal a { color: inherit; font-weight: 700; }
   .contact__status:empty { display: none; }

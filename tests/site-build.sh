@@ -99,6 +99,7 @@ assert_contains "dist/impressum.html" 'DDG' "impressum still cites the TMG"
 for page in app-entwickeln-lassen en/hire-an-app-developer; do
   assert_contains "dist/$page/index.html" 'id="anfrage"' "$page has no request form anchor"
   assert_contains "dist/$page/index.html" 'type="hidden" name="topic" value="projekt"' "$page form does not fix the topic"
+  assert_contains "dist/$page/index.html" 'linkedin.com/in/benkohler' "$page has no LinkedIn link"
   assert_contains "dist/$page/index.html" 'name="source"' "$page form has no source field"
   assert_not_contains "dist/$page/index.html" 'id="contact-topic"' "$page form still shows a topic field"
   assert_not_contains "dist/$page/index.html" 'thema=projekt' "$page still links to the old contact form"
