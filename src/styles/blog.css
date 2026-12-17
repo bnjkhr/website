@@ -102,8 +102,6 @@ h1, h2, h3 {
 .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 22px; border: 0; border-radius: 980px; text-decoration: none; font-size: 1.05rem; transition: background .2s; }
 .button--primary { background: var(--blue); color: #fff; }
 .button--primary:hover { background: var(--blue-hover); }
-.button--quiet { background: #e8e8ed; color: var(--ink); }
-.button--quiet:hover { background: #dedee3; }
 
 .blog-main { min-height: calc(100vh - 140px); }
 .blog-hero { padding: clamp(64px, 9vw, 120px) 0 clamp(40px, 6vw, 72px); }

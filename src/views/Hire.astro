@@ -302,7 +302,7 @@ const structuredData = {
     .example__note { margin: 16px 0 0; color: var(--muted); font-size: .9rem; }
 
     .proofs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .proof { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 28px; border-radius: var(--radius); background: var(--card); text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+    .proof { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 28px; border-radius: var(--radius); background: var(--card); text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
     .proof:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -22px rgba(0, 0, 0, .22); }
     .proof__name { grid-column: 1; font-size: 1.5rem; font-weight: 700; letter-spacing: -.035em; }
     .proof__text { grid-column: 1; color: var(--muted); }
