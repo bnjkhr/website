@@ -16,8 +16,8 @@ export interface HomeStrings {
   hero: {
     title: string;
     lede: string;
+    cta: string;
     ctaProjects: string;
-    ctaIdea: string;
     portraitAlt: string;
   };
   stats: { label: string; items: { value: string; label: string }[] };
@@ -63,9 +63,9 @@ const de: HomeStrings = {
   },
   hero: {
     title: "Apps für den Alltag.",
-    lede: "Ich bin Ben, iOS-Entwickler aus Ulm. Ich entwickle Apps für Familien und Therapiepraxen, baue eine Hautpflegemarke auf und setze auf Anfrage deine Idee um.",
+    lede: "Ich bin Ben, iOS-Entwickler aus Ulm. Ich baue meine eigenen Apps und auf Anfrage deine, zum Festpreis ab 999 €.",
+    cta: "Kostenloses Erstgespräch anfragen",
     ctaProjects: "Projekte ansehen",
-    ctaIdea: "Was sie verbindet",
     portraitAlt: "Ben Kohler, Produktentwickler aus Ulm",
   },
   stats: {
@@ -73,7 +73,7 @@ const de: HomeStrings = {
     items: [
       { value: "26 Jahre", label: "Erfahrung, seit September 2000 entwickle ich Software" },
       { value: "4.000+", label: "Nutzerinnen und Nutzer über alle meine Apps" },
-      { value: "2.000+", label: "FamilyManager-Konten in über 1.200 Haushalten" },
+      { value: "1.200+", label: "Haushalte organisieren sich mit FamilyManager" },
       { value: "40+", label: "App-Updates in den letzten 12 Monaten" },
     ],
   },
@@ -172,9 +172,9 @@ const en: HomeStrings = {
   },
   hero: {
     title: "Apps for everyday life.",
-    lede: "I'm Ben, an iOS developer from Ulm, Germany. I build apps for families and therapy practices, I'm building a skincare brand, and I build your app on request.",
+    lede: "I'm Ben, an iOS developer from Ulm, Germany. I build my own apps and, on request, yours, at a fixed price from €999.",
+    cta: "Request a free intro call",
     ctaProjects: "See the projects",
-    ctaIdea: "What connects them",
     portraitAlt: "Ben Kohler, product developer from Ulm, Germany",
   },
   stats: {
@@ -182,7 +182,7 @@ const en: HomeStrings = {
     items: [
       { value: "26 years", label: "of experience, building software since September 2000" },
       { value: "4,000+", label: "users across all my apps" },
-      { value: "2,000+", label: "FamilyManager accounts in more than 1,200 households" },
+      { value: "1,200+", label: "households organize themselves with FamilyManager" },
       { value: "40+", label: "app updates in the last 12 months" },
     ],
   },

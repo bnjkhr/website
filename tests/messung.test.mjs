@@ -32,6 +32,7 @@ class Element {
   addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
   focus() { this.focused = true; this.owner.activeElement = this; }
   querySelectorAll() { return []; }
+  contains(e) { return this.alle((x) => x === e).length > 0; }
   // Ein Element zählt als sichtbar, wenn es nicht hidden ist.
   get hidden() { return this.hasAttribute("hidden"); }
   alle(pred, out = []) {
@@ -42,7 +43,7 @@ class Element {
 }
 
 /** Baut window + document. `pfad` ist der Pfad der Seite, `host` der Host. */
-function umgebung({ host = "benkohler.de", pfad = "/", search = "", hash = "", lang = "de", breit = true, referrer = "", gesperrt = false, vollerSpeicher = false, hauptknopf = null } = {}) {
+function umgebung({ host = "benkohler.de", pfad = "/", search = "", hash = "", lang = "de", breit = true, referrer = "", gesperrt = false, vollerSpeicher = false, hauptknopf = null, formular = null } = {}) {
   const speicher = new Map();
   const fensterListener = {};
   const knoepfe = [new Element("button"), new Element("button")];
@@ -62,7 +63,7 @@ function umgebung({ host = "benkohler.de", pfad = "/", search = "", hash = "", l
     createElement: (tag) => { const e = new Element(tag); e.owner = doc; return e; },
     createTextNode: (t) => ({ text: t }),
     getElementById: (id) => head.alle((e) => e.id === id)[0] || null,
-    querySelector: (sel) => (sel === KONFIG.hauptknopf && hauptknopf ? hauptknopf : null),
+    querySelector: (sel) => ({ [KONFIG.hauptknopf]: hauptknopf, [KONFIG.formular]: formular })[sel] || null,
     querySelectorAll: (sel) => (sel === "[data-cookie-einstellungen]" ? knoepfe : []),
     addEventListener(t, f) { (doc.listeners[t] ||= []).push(f); },
     listeners: {},
@@ -398,6 +399,29 @@ test("mobil mit Hauptknopf: Hinweis erst, wenn der Knopf nach oben aus dem Bild 
   k.bottom = -5;
   u.fensterListener.scroll.forEach((f) => f());
   assert.ok(u.banner() && !u.banner().hidden);
+});
+
+test("mobil: Hinweis weicht dem Kontaktformular und kommt danach wieder", () => {
+  const f = { top: 2000, bottom: 2700 };
+  const formular = { getBoundingClientRect: () => f };
+  const { u, api } = start({ breit: false, formular });
+  const scroll = (top) => { f.top = top; f.bottom = top + 700; u.fensterListener.scroll.forEach((g) => g()); };
+  api.aktualisieren();
+  scroll(400);
+  assert.equal(u.banner(), null, "per Anker direkt am Formular: kein Hinweis");
+  scroll(1200);
+  assert.ok(u.banner() && !u.banner().hidden, "Formular außer Sicht: Hinweis da");
+  scroll(300);
+  assert.ok(u.banner().hidden, "Formular im Bild: Hinweis weg");
+  scroll(-800);
+  assert.ok(!u.banner().hidden, "vorbeigescrollt: Hinweis wieder da");
+  u.knopf("data-bk-nein").focus();
+  scroll(300);
+  assert.ok(!u.banner().hidden, "mit Tastaturfokus im Hinweis bleibt er stehen");
+  u.knopf("data-bk-nein").listeners.click.forEach((g) => g());
+  scroll(1200);
+  assert.ok(u.banner().hidden, "nach der Wahl kommt er nicht wieder");
+  assert.equal(u.fensterListener.scroll.length, 0);
 });
 
 const taste = (u, key) => u.banner().listeners.keydown.forEach((f) => f({ key }));

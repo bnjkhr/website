@@ -32,6 +32,8 @@
 		schmal: 700,
 		/** Der Hauptknopf des Hero-Bereichs: Der Hinweis erscheint erst, wenn er aus dem Bild ist. */
 		hauptknopf: '.hero a.btn',
+		/** Kontaktformular: Auf schmalen Bildschirmen weicht der Hinweis, solange es im Bild ist. */
+		formular: '[data-contact-form]',
 		utm: ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'],
 		/** Positivliste, jeweils mit abschließendem Schrägstrich (Gegenstück zu PAGES in src/i18n/index.ts). */
 		seiten: [
@@ -84,7 +86,7 @@
 		'.bk-ck-k{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
 		'.bk-ck-k button{min-height:48px;margin:0;padding:0 12px;border-radius:980px;border:1px solid #0071e3;background:transparent;color:#0066cc;font:600 1rem Inter,system-ui,-apple-system,sans-serif;cursor:pointer}' +
 		'.bk-ck :focus-visible{outline:3px solid #1d1d1f;outline-offset:2px}' +
-		'@media (max-width:699px){.bk-ck{left:16px;right:16px;bottom:16px;bottom:max(16px,env(safe-area-inset-bottom));width:auto;padding:20px}}';
+		'@media (max-width:699px){.bk-ck{left:12px;right:12px;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:14px 16px}.bk-ck-t{margin:0 0 4px;font-size:1.05rem}.bk-ck-p{margin:0 0 12px;font-size:.875rem;line-height:1.4}.bk-ck-k button{min-height:44px;font-size:.95rem}}';
 
 	function erzeuge(win, optionen) {
 		optionen = optionen || {};
@@ -404,6 +406,14 @@
 			return k.getBoundingClientRect().bottom > 0;
 		}
 
+		/** Irgendein Teil des Kontaktformulars liegt im Bild: Der Hinweis würde Felder oder Absendeknopf verdecken. */
+		function formularImBild() {
+			var f = doc.querySelector(KONFIG.formular);
+			if (!f || !f.getBoundingClientRect) return false;
+			var r = f.getBoundingClientRect();
+			return r.top < win.innerHeight && r.bottom > 0;
+		}
+
 		var scrollBereit = false;
 		function scrollAbmelden() {
 			if (!scrollBereit) return;
@@ -411,14 +421,25 @@
 			scrollBereit = false;
 		}
 		function scrollPruefen() {
-			if (hauptknopfSichtbar()) return;
-			scrollAbmelden();
-			if (!wahlLesen() && seitenArt(loc.pathname) === 'messen') bannerZeigen(false);
+			if (wahlLesen() || seitenArt(loc.pathname) !== 'messen') {
+				scrollAbmelden();
+				return;
+			}
+			// Über den Fußknopf geöffnet: bleibt, bis gewählt oder geschlossen wird.
+			if (vonHand) return;
+			var offen = banner && !banner.hasAttribute('hidden');
+			if (formularImBild()) {
+				// Nie wegnehmen, während die Tastatur gerade darin steht.
+				if (offen && !banner.contains(doc.activeElement)) banner.setAttribute('hidden', '');
+				return;
+			}
+			if (!offen && !hauptknopfSichtbar()) bannerZeigen(false);
 		}
 
 		/**
 		 * Auf schmalen Bildschirmen (unter KONFIG.schmal) erscheint der Hinweis erst nach dem Scrollen und erst, wenn
-		 * der Hauptknopf nach oben aus dem Bild gescrollt ist: Er verdeckt den Hauptknopf nie. Auf Desktop sofort.
+		 * der Hauptknopf nach oben aus dem Bild gescrollt ist: Er verdeckt den Hauptknopf nie. Solange ein
+		 * Kontaktformular im Bild ist, weicht er und kommt danach wieder. Auf Desktop sofort.
 		 */
 		function hinweisAnzeigen() {
 			if ((win.innerWidth || 1024) >= KONFIG.schmal) {

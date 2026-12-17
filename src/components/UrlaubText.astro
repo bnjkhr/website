@@ -1,0 +1,23 @@
+---
+// Zwei Fassungen desselben Satzes: normal und im Urlaub (21.12.2026 bis 10.01.2027).
+// public/js/urlaub.js setzt data-urlaub am <html>, das CSS unten zeigt genau eine Fassung.
+// Ohne JavaScript bleibt die normale. Das Skript muss im <head> stehen (nicht defer), sonst springt der Text.
+interface Props {
+  normal: string;
+  vacation: string;
+  /** true, wenn die Texte HTML-Entitäten wie &nbsp; enthalten. */
+  html?: boolean;
+}
+
+const { normal, vacation, html = false } = Astro.props;
+---
+
+{html
+  ? <><span class="urlaub-aus" set:html={normal} /><span class="urlaub-an" set:html={vacation} /></>
+  : <><span class="urlaub-aus">{normal}</span><span class="urlaub-an">{vacation}</span></>}
+
+<style is:global>
+  .urlaub-an { display: none; }
+  html[data-urlaub="an"] .urlaub-an { display: inline; }
+  html[data-urlaub="an"] .urlaub-aus { display: none; }
+</style>
