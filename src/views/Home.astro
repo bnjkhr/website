@@ -2,6 +2,7 @@
 import NewsletterForm from "../components/NewsletterForm.astro";
 import ContactForm from "../components/ContactForm.astro";
 import LangSwitch from "../components/LangSwitch.astro";
+import UrlaubText from "../components/UrlaubText.astro";
 import { formatDate, OG_LOCALE, otherLang, pagePath, ui, type Lang } from "../i18n";
 import { getPosts } from "../i18n/blog";
 import { homeStrings } from "../i18n/home";
@@ -75,6 +76,7 @@ const structuredData = {
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://benkohler.de/images/og-default.png">
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+    <script is:inline src="/js/urlaub.js"></script>
     <style is:global>
         @font-face {
             font-family: "Inter";
@@ -171,7 +173,8 @@ const structuredData = {
         .hero { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 64px); background: var(--bg); }
         .hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
         .hero h1 { font-size: clamp(3.4rem, 8.4vw, 6.6rem); letter-spacing: -.055em; line-height: .98; text-wrap: balance; }
-        .hero__lede { max-width: 30ch; margin-top: 26px; color: var(--ink-2); font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.4; letter-spacing: -.015em; text-wrap: pretty; }
+        .hero__note { max-width: 54ch; margin-top: 14px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+        .hero__lede { max-width: 34ch; margin-top: 26px; color: var(--ink-2); font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.4; letter-spacing: -.015em; text-wrap: pretty; }
         .hero .actions { justify-content: flex-start; margin-top: 32px; }
         .hero__portrait { justify-self: end; width: min(100%, 440px); }
         .hero__portrait img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 32px; box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .4); }
@@ -373,9 +376,10 @@ const structuredData = {
                     <h1>{t.hero.title}</h1>
                     <p class="hero__lede">{t.hero.lede}</p>
                     <div class="actions">
-                        <a class="btn" href="#produkte">{t.hero.ctaProjects}</a>
-                        <a class="link" href="#haltung">{t.hero.ctaIdea}</a>
+                        <a class="btn" href={`${pagePath("hire", lang)}#anfrage`}>{t.hero.cta}</a>
+                        <a class="link" href="#produkte">{t.hero.ctaProjects}</a>
                     </div>
+                    <p class="hero__note"><UrlaubText normal={n.contact.note} vacation={n.contact.noteVacation} /></p>
                 </div>
                 <figure class="hero__portrait">
                     <img decoding="async" fetchpriority="high" src="/images/ben-profile.webp" width="600" height="800" alt={t.hero.portraitAlt}>

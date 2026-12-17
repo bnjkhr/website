@@ -84,7 +84,7 @@
 		'.bk-ck-k{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
 		'.bk-ck-k button{min-height:48px;margin:0;padding:0 12px;border-radius:980px;border:1px solid #0071e3;background:transparent;color:#0066cc;font:600 1rem Inter,system-ui,-apple-system,sans-serif;cursor:pointer}' +
 		'.bk-ck :focus-visible{outline:3px solid #1d1d1f;outline-offset:2px}' +
-		'@media (max-width:699px){.bk-ck{left:16px;right:16px;bottom:16px;bottom:max(16px,env(safe-area-inset-bottom));width:auto;padding:20px}}';
+		'@media (max-width:699px){.bk-ck{left:12px;right:12px;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:14px 16px}.bk-ck-t{margin:0 0 4px;font-size:1.05rem}.bk-ck-p{margin:0 0 12px;font-size:.875rem;line-height:1.4}.bk-ck-k button{min-height:44px;font-size:.95rem}}';
 
 	function erzeuge(win, optionen) {
 		optionen = optionen || {};

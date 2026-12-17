@@ -2,6 +2,7 @@
 import BlogLayout from "../layouts/BlogLayout.astro";
 import { otherLang, pagePath, type Lang } from "../i18n";
 import { cost } from "../i18n/cost";
+import UrlaubText from "../components/UrlaubText.astro";
 
 interface Props {
     lang: Lang;
@@ -10,7 +11,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = cost[lang];
 const site = "https://benkohler.de";
-const contactUrl = `${pagePath("home", lang)}?thema=projekt#kontakt`;
+const contactUrl = `${pagePath("hire", lang)}#anfrage`;
 const pageUrl = `${site}${pagePath("cost", lang)}`;
 const fill = (html: string) => html.replace("{hire}", pagePath("hire", lang));
 
@@ -43,6 +44,7 @@ const structuredData = {
 
 <BlogLayout title={t.layoutTitle} description={t.description} lang={lang} alternatePath={pagePath("cost", otherLang(lang))}>
     <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script slot="head" is:inline src="/js/urlaub.js"></script>
 
     <header class="article-header">
         <div class="shell article-header__inner">
@@ -85,7 +87,7 @@ const structuredData = {
         <div class="shell guide-cta__inner">
             <div>
                 <h2>{t.cta.heading}</h2>
-                <p set:html={t.cta.text} />
+                <p><UrlaubText normal={t.cta.text} vacation={t.cta.textVacation} html /></p>
             </div>
             <a class="button button--primary" href={contactUrl}>{t.cta.button} <span aria-hidden="true">↗</span></a>
         </div>
