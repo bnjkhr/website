@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 import {
   emailHash,
-  escapeHtml,
   IDEMPOTENCY_KEY_TAKEN,
   isValidEmail,
   normalizeEmail,
@@ -9,6 +8,7 @@ import {
   sendStatus,
   verifyFormToken,
 } from "../lib/newsletter.js";
+import { cleanSource, contactMail, singleLine } from "../lib/contact.js";
 import { messages, requestLang } from "../lib/i18n.js";
 
 const TOPICS = {
@@ -65,9 +65,6 @@ function logContact(level, reason, req, email) {
     `secFetchSite=${req.headers["sec-fetch-site"] || "-"}`,
   ].join(" "));
 }
-
-// A header value must stay on one line.
-const singleLine = (value) => String(value || "").replace(/\s+/g, " ").trim();
 
 export default async function handler(req, res) {
   const body = parseBody(req.body);
@@ -139,20 +136,15 @@ export default async function handler(req, res) {
   const to = process.env.CONTACT_TO || `mail${at}benkohler.de`;
   const from = process.env.CONTACT_FROM || `Ben Kohler Website <website${at}benkohler.de>`;
   const resend = new Resend(apiKey);
-  const { error, limited, retryAfterSeconds } = await sendWithinLimit(resend, {
+  const { error, limited, retryAfterSeconds } = await sendWithinLimit(resend, contactMail({
     from,
     to,
-    replyTo: email,
-    subject: `${TOPICS[topic]}: ${name}`,
-    text: `${name} <${email}>\nThema: ${TOPICS[topic]}\n\n${message}`,
-    html: [
-      "<h2>Neue Nachricht über das Kontaktformular</h2>",
-      `<p><strong>Name:</strong> ${escapeHtml(name)}</p>`,
-      `<p><strong>E-Mail:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>`,
-      `<p><strong>Thema:</strong> ${escapeHtml(TOPICS[topic])}</p>`,
-      `<pre style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit">${escapeHtml(message)}</pre>`,
-    ].join(""),
-  });
+    name,
+    email,
+    topicLabel: TOPICS[topic],
+    message,
+    source: cleanSource(body.source),
+  }));
 
   if (limited) {
     logContact("warn", "hourly-limit", req, email);
