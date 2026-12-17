@@ -1,5 +1,6 @@
 ---
 import BlogLayout from "../layouts/BlogLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
 import { hire } from "../i18n/hire";
 import { homeStrings } from "../i18n/home";
 import { otherLang, pagePath, type Lang } from "../i18n";
@@ -12,7 +13,8 @@ const { lang } = Astro.props;
 const t = hire[lang];
 const voices = homeStrings[lang].testimonials;
 const site = "https://benkohler.de";
-const contactUrl = `${pagePath("home", lang)}?thema=projekt#kontakt`;
+// Alle Anfrage-Knöpfe der Seite springen zum Anfrageformular am Seitenende.
+const contactUrl = "#anfrage";
 const pagePathname = pagePath("hire", lang);
 const pageUrl = `${site}${pagePathname}`;
 
@@ -69,6 +71,7 @@ const structuredData = {
     alternatePath={pagePath("hire", otherLang(lang))}
 >
     <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script slot="head" is:inline src="/js/urlaub.js"></script>
 
     <header class="hire-hero">
         <div class="shell">
@@ -77,7 +80,7 @@ const structuredData = {
             <p class="hire-hero__lede">{t.hero.lede}</p>
             <div class="actions">
                 <a class="button button--primary" href={contactUrl}>{t.hero.cta} <span aria-hidden="true">↗</span></a>
-                <a class="button button--quiet" href="#angebot">{t.hero.secondary} <span aria-hidden="true">↓</span></a>
+                <a class="hire-link" href="#angebot">{t.hero.secondary}</a>
             </div>
             <dl class="facts">
                 {t.facts.map((fact) => (
@@ -241,15 +244,7 @@ const structuredData = {
         </div>
     </section>
 
-    <section class="hire-contact">
-        <div class="shell hire-contact__inner">
-            <div>
-                <h2>{t.contact.title}</h2>
-                <p>{t.contact.before}<a href={pagePath("ulm", lang)}>{t.contact.ulmLink}</a></p>
-            </div>
-            <a class="button button--primary" href={contactUrl}>{t.contact.button} <span aria-hidden="true">↗</span></a>
-        </div>
-    </section>
+    <ContactForm lang={lang} variant="projekt" />
 </BlogLayout>
 
 <style>
@@ -257,7 +252,10 @@ const structuredData = {
     .hire-hero h1 { max-width: 980px; margin: 0; font-size: clamp(2.7rem, 6.6vw, 5.4rem); letter-spacing: -.05em; line-height: 1.04; text-wrap: balance; }
     .hire-hero__eyebrow { margin: 0 0 18px; color: var(--blue); font-size: clamp(1rem, 1.6vw, 1.2rem); font-weight: 600; letter-spacing: -.01em; }
     .hire-hero__lede { max-width: 660px; margin: 24px 0 0; color: var(--ink-2); font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.4; text-wrap: pretty; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin-top: 30px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 26px; margin-top: 30px; }
+    .hire-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); text-decoration: none; font-size: 1.05rem; }
+    .hire-link::after { content: "›"; margin-left: .3em; font-size: 1.2em; line-height: 1; }
+    .hire-link:hover { text-decoration: underline; text-underline-offset: .2em; }
 
     .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 48px) clamp(24px, 6vw, 80px); max-width: 820px; margin: clamp(48px, 7vw, 88px) 0 0; text-align: left; }
     .facts dt { font-size: clamp(1.7rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.05; white-space: nowrap; }
@@ -304,7 +302,7 @@ const structuredData = {
     .example__note { margin: 16px 0 0; color: var(--muted); font-size: .9rem; }
 
     .proofs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .proof { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 28px; border-radius: var(--radius); background: var(--card); text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+    .proof { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 28px; border-radius: var(--radius); background: var(--card); text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
     .proof:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -22px rgba(0, 0, 0, .22); }
     .proof__name { grid-column: 1; font-size: 1.5rem; font-weight: 700; letter-spacing: -.035em; }
     .proof__text { grid-column: 1; color: var(--muted); }
@@ -343,13 +341,6 @@ const structuredData = {
     .faq__item summary::after { content: "+"; color: var(--muted); font-size: 1.6rem; font-weight: 300; transition: transform .2s var(--ease); }
     .faq__item[open] summary::after { transform: rotate(45deg); }
     .faq__item p { max-width: 60ch; margin: 0 0 22px; color: var(--muted); }
-
-    .hire-contact { padding-block: clamp(72px, 9vw, 120px); background: #000; color: #f5f5f7; text-align: center; }
-    .hire-contact__inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
-    .hire-contact h2 { max-width: 790px; color: #f5f5f7; margin-bottom: 0; font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -.045em; text-wrap: balance; }
-    .hire-contact p { max-width: 620px; margin: 14px auto 0; color: #a1a1a6; font-size: 1.1rem; }
-    .hire-contact p a { color: #2997ff; }
-    .hire-contact .button { flex: 0 0 auto; }
 
     @media (max-width: 1020px) {
         .offers, .platforms, .example, .example__lists, .proofs, .equity__inner, .voices__grid { grid-template-columns: 1fr; }

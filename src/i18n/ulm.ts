@@ -18,7 +18,7 @@ export interface UlmCopy {
   single: string;
   appsHeading: string;
   apps: string;
-  cta: { heading: string; text: string; button: string };
+  cta: { heading: string; text: string; textVacation: string; button: string };
 }
 
 const de: UlmCopy = {
@@ -46,6 +46,7 @@ const de: UlmCopy = {
   cta: {
     heading: "Erzähl mir von deiner App.",
     text: "Schreib mir, was die App können soll. Ich antworte innerhalb von zwei Werktagen.",
+    textVacation: "Schreib mir, was die App können soll. Ich bin im Urlaub und antworte ab 11. Januar.",
     button: "Projekt anfragen",
   },
 };
@@ -75,6 +76,7 @@ const en: UlmCopy = {
   cta: {
     heading: "Tell me about your app.",
     text: "Write to me about what the app should do. I reply within two working days.",
+    textVacation: "Write to me about what the app should do. I'm on vacation and will reply from 11 January.",
     button: "Start a project",
   },
 };

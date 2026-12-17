@@ -95,6 +95,25 @@ assert_contains "dist/index.html" 'rel="icon" href="/favicon.svg"' "homepage has
 assert_contains "dist/index.html" 'google-site-verification' "homepage has no Search Console verification tag"
 assert_contains "dist/impressum.html" 'DDG' "impressum still cites the TMG"
 
+# Kontaktweg für App-Kunden (WEB-018)
+for page in app-entwickeln-lassen en/hire-an-app-developer; do
+  assert_contains "dist/$page/index.html" 'id="anfrage"' "$page has no request form anchor"
+  assert_contains "dist/$page/index.html" 'type="hidden" name="topic" value="projekt"' "$page form does not fix the topic"
+  assert_contains "dist/$page/index.html" 'linkedin.com/in/benkohler' "$page has no LinkedIn link"
+  assert_contains "dist/$page/index.html" 'name="source"' "$page form has no source field"
+  assert_not_contains "dist/$page/index.html" 'id="contact-topic"' "$page form still shows a topic field"
+  assert_not_contains "dist/$page/index.html" 'thema=projekt' "$page still links to the old contact form"
+  assert_contains "dist/$page/index.html" 'src="/js/urlaub.js"' "$page does not load the vacation switch"
+done
+assert_contains "dist/index.html" 'href="/app-entwickeln-lassen/#anfrage"' "homepage hero does not link to the request form"
+assert_contains "dist/en/index.html" 'href="/en/hire-an-app-developer/#anfrage"' "English homepage hero does not link to the request form"
+assert_contains "dist/index.html" 'src="/js/urlaub.js"' "homepage does not load the vacation switch"
+assert_contains "dist/index.html" 'id="kontakt"' "homepage contact form is missing"
+assert_contains "dist/app-entwicklung-kosten/index.html" 'href="/app-entwickeln-lassen/#anfrage"' "cost guide does not link to the request form"
+assert_contains "dist/app-entwickler-ulm/index.html" 'href="/app-entwickeln-lassen/#anfrage"' "Ulm page does not link to the request form"
+assert_not_contains "dist/index.html" "2.000+" "homepage still claims 2,000 accounts"
+assert_not_contains "dist/en/index.html" "2,000+" "English homepage still claims 2,000 accounts"
+
 assert_contains "vercel.json" "frame-ancestors" "security headers are missing"
 assert_contains "vercel.json" '"accept-language"' "language redirects are missing"
 node scripts/gen-lang-redirects.mjs --check >/dev/null || { echo "FAIL: vercel.json redirects are out of date (npm run gen:redirects)"; exit 1; }

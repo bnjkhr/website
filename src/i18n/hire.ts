@@ -31,7 +31,16 @@ export interface HireStrings {
   steps: { title: string; text: string }[];
   faqSection: { title: string };
   faqs: { q: string; a: string }[];
-  contact: { title: string; before: string; ulmLink: string; button: string };
+  contact: {
+    title: string;
+    intro: string;
+    ulmBefore: string;
+    ulmLink: string;
+    messageLabel: string;
+    sourceLabel: string;
+    submit: string;
+    linkedin: string;
+  };
 }
 
 const de: HireStrings = {
@@ -152,7 +161,7 @@ const de: HireStrings = {
   proofs: [
     { name: "FamilyManager", text: "Termine, Aufgaben und Einkäufe für Familien, auch über mehrere Haushalte hinweg.", meta: "iPhone", href: "https://familymanager.pro/landing" },
     { name: "GymBo", text: "Trainingstagebuch fürs iPhone.", meta: "iPhone", href: "https://gymbo.benkohler.de/" },
-    { name: "TheraBoard", text: "Monatsabschluss für Physio- und Therapiepraxen.", meta: "iPad · in Erprobung", href: "https://theraboard.de/" },
+    { name: "TheraBoard", text: "Eine Praxis rechnete jeden Monat von Hand in einer Excel-Tabelle ab, und ganz gestimmt hat sie nie. Im Oktober lief die erste Version von TheraBoard dort auf dem iPad. Seitdem sind über 80 Versionen entstanden, jede aus dem Alltag der Praxis.", meta: "iPad · in Erprobung", href: "https://theraboard.de/" },
     { name: "StarTune", text: "Songs schneller favorisieren.", meta: "macOS · Live", href: "https://startune.benkohler.de/" },
   ],
   stepsSection: { title: "So läuft es ab." },
@@ -178,9 +187,13 @@ const de: HireStrings = {
   ],
   contact: {
     title: "Erzähl mir von deiner App.",
-    before: "Schreib mir ein paar Sätze: was die App können soll, für wen sie ist und bis wann du sie brauchst. Ich antworte innerhalb von zwei Werktagen. Aus Ulm oder der Region? ",
+    intro: "Du musst noch nichts festlegen. Im Gespräch klären wir Umfang und Festpreis.",
+    ulmBefore: "Aus Ulm oder der Region? ",
     ulmLink: "Hier geht es zur Seite für Ulm und Neu-Ulm.",
-    button: "Projekt anfragen",
+    messageLabel: "Was soll deine App können, für wen, bis wann?",
+    sourceLabel: "Wie hast du mich gefunden? (optional)",
+    submit: "Erstgespräch anfragen",
+    linkedin: "Oder schreib mir auf LinkedIn",
   },
 };
 
@@ -302,7 +315,7 @@ const en: HireStrings = {
   proofs: [
     { name: "FamilyManager", text: "Appointments, tasks and shopping for families, across several households.", meta: "iPhone", href: "https://familymanager.pro/landing" },
     { name: "GymBo", text: "A workout log for iPhone.", meta: "iPhone", href: "https://gymbo.benkohler.de/" },
-    { name: "TheraBoard", text: "Monthly close for physiotherapy and therapy practices.", meta: "iPad · pilot phase", href: "https://theraboard.de/" },
+    { name: "TheraBoard", text: "A practice did its monthly billing by hand in an Excel sheet, and it never quite added up. In October the first version of TheraBoard went live there on the iPad. Since then more than 80 versions have followed, each one built from the practice's daily routine.", meta: "iPad · pilot phase", href: "https://theraboard.de/" },
     { name: "StarTune", text: "Favorite songs faster.", meta: "macOS · Live", href: "https://startune.benkohler.de/" },
   ],
   stepsSection: { title: "How it works." },
@@ -328,9 +341,13 @@ const en: HireStrings = {
   ],
   contact: {
     title: "Tell me about your app.",
-    before: "Write me a few sentences: what the app should do, who it is for and when you need it. I reply within two working days. From Ulm or the surrounding area? ",
+    intro: "You don't have to decide anything yet. In the call we work out the scope and the fixed price.",
+    ulmBefore: "From Ulm or the surrounding area? ",
     ulmLink: "Here is the page for Ulm and Neu-Ulm.",
-    button: "Start a project",
+    messageLabel: "What should your app do, for whom, and by when?",
+    sourceLabel: "How did you find me? (optional)",
+    submit: "Request an intro call",
+    linkedin: "Or message me on LinkedIn",
   },
 };
 

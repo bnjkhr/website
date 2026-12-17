@@ -125,6 +125,9 @@ const de = {
     messageLabel: "Nachricht",
     honeypot: "Website",
     submit: "Nachricht senden",
+    // Zusage am Hauptknopf (Startseite, Anfrageformular). Im Zeitraum von public/js/urlaub.js gilt die Urlaubsfassung.
+    note: "Drei Sätze reichen. Ich antworte innerhalb von zwei Werktagen, dann telefonieren wir eine halbe Stunde. Kostet nichts.",
+    noteVacation: "Ich bin im Urlaub und antworte ab 11. Januar. Das Erstgespräch kostet nichts.",
     legalBefore: "Ich verwende deine Angaben nur, um dir zu antworten. Details im ",
     legalLink: "Datenschutz",
     legalAfter: ".",
@@ -210,6 +213,8 @@ const en: UiStrings = {
     messageLabel: "Message",
     honeypot: "Website",
     submit: "Send message",
+    note: "Three sentences are enough. I reply within two working days, then we talk on the phone for half an hour. It costs nothing.",
+    noteVacation: "I'm on vacation and will reply from 11 January. The intro call costs nothing.",
     legalBefore: "I only use your details to reply to you. More in the ",
     legalLink: "privacy policy (German)",
     legalAfter: ".",
