@@ -24,7 +24,7 @@ export interface CostCopy {
   after: string;
   findHeading: string;
   find: string;
-  cta: { heading: string; text: string; button: string };
+  cta: { heading: string; text: string; textVacation: string; button: string };
 }
 
 const de: CostCopy = {
@@ -67,6 +67,7 @@ const de: CostCopy = {
   cta: {
     heading: "Festpreis für deine App anfragen.",
     text: "Ab 999&nbsp;€. Ich antworte innerhalb von zwei Werktagen.",
+    textVacation: "Ab 999&nbsp;€. Ich bin im Urlaub und antworte ab 11. Januar.",
     button: "Projekt anfragen",
   },
 };
@@ -111,6 +112,7 @@ const en: CostCopy = {
   cta: {
     heading: "Ask for a fixed price for your app.",
     text: "From €999. I reply within two working days.",
+    textVacation: "From €999. I'm on vacation and will reply from 11 January.",
     button: "Start a project",
   },
 };
