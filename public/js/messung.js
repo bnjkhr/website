@@ -32,6 +32,8 @@
 		schmal: 700,
 		/** Der Hauptknopf des Hero-Bereichs: Der Hinweis erscheint erst, wenn er aus dem Bild ist. */
 		hauptknopf: '.hero a.btn',
+		/** Kontaktformular: Auf schmalen Bildschirmen weicht der Hinweis, solange es im Bild ist. */
+		formular: '[data-contact-form]',
 		utm: ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'],
 		/** Positivliste, jeweils mit abschließendem Schrägstrich (Gegenstück zu PAGES in src/i18n/index.ts). */
 		seiten: [
@@ -404,6 +406,14 @@
 			return k.getBoundingClientRect().bottom > 0;
 		}
 
+		/** Irgendein Teil des Kontaktformulars liegt im Bild: Der Hinweis würde Felder oder Absendeknopf verdecken. */
+		function formularImBild() {
+			var f = doc.querySelector(KONFIG.formular);
+			if (!f || !f.getBoundingClientRect) return false;
+			var r = f.getBoundingClientRect();
+			return r.top < win.innerHeight && r.bottom > 0;
+		}
+
 		var scrollBereit = false;
 		function scrollAbmelden() {
 			if (!scrollBereit) return;
@@ -411,14 +421,25 @@
 			scrollBereit = false;
 		}
 		function scrollPruefen() {
-			if (hauptknopfSichtbar()) return;
-			scrollAbmelden();
-			if (!wahlLesen() && seitenArt(loc.pathname) === 'messen') bannerZeigen(false);
+			if (wahlLesen() || seitenArt(loc.pathname) !== 'messen') {
+				scrollAbmelden();
+				return;
+			}
+			// Über den Fußknopf geöffnet: bleibt, bis gewählt oder geschlossen wird.
+			if (vonHand) return;
+			var offen = banner && !banner.hasAttribute('hidden');
+			if (formularImBild()) {
+				// Nie wegnehmen, während die Tastatur gerade darin steht.
+				if (offen && !banner.contains(doc.activeElement)) banner.setAttribute('hidden', '');
+				return;
+			}
+			if (!offen && !hauptknopfSichtbar()) bannerZeigen(false);
 		}
 
 		/**
 		 * Auf schmalen Bildschirmen (unter KONFIG.schmal) erscheint der Hinweis erst nach dem Scrollen und erst, wenn
-		 * der Hauptknopf nach oben aus dem Bild gescrollt ist: Er verdeckt den Hauptknopf nie. Auf Desktop sofort.
+		 * der Hauptknopf nach oben aus dem Bild gescrollt ist: Er verdeckt den Hauptknopf nie. Solange ein
+		 * Kontaktformular im Bild ist, weicht er und kommt danach wieder. Auf Desktop sofort.
 		 */
 		function hinweisAnzeigen() {
 			if ((win.innerWidth || 1024) >= KONFIG.schmal) {
