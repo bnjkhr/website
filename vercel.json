@@ -519,6 +519,42 @@
       ]
     },
     {
+      "source": "/blog/fokus-2027-weniger-projekte/",
+      "destination": "/en/blog/focus-2027-fewer-projects/",
+      "statusCode": 307,
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^en.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "lang"
+        }
+      ]
+    },
+    {
+      "source": "/blog/fokus-2027-weniger-projekte",
+      "destination": "/en/blog/focus-2027-fewer-projects/",
+      "statusCode": 307,
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^en.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "lang"
+        }
+      ]
+    },
+    {
       "source": "/blog/wie-laeuft-eine-app-entwicklung-ab/",
       "destination": "/en/blog/how-an-app-development-project-works/",
       "statusCode": 307,
