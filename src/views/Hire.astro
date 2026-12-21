@@ -2,7 +2,6 @@
 import BlogLayout from "../layouts/BlogLayout.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { hire } from "../i18n/hire";
-import { homeStrings } from "../i18n/home";
 import { otherLang, pagePath, type Lang } from "../i18n";
 
 interface Props {
@@ -11,7 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = hire[lang];
-const voices = homeStrings[lang].testimonials;
+const voices = t.voices;
 const site = "https://benkohler.de";
 // Alle Anfrage-Knöpfe der Seite springen zum Anfrageformular am Seitenende.
 const contactUrl = "#anfrage";
