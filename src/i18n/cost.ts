@@ -18,6 +18,7 @@ export interface CostCopy {
   charge: string[];
   goodHeading: string;
   goodItems: string[];
+  checklist: { heading: string; text: string; submit: string; newsletter: string; legalBefore: string; pending: string; error: string };
   runningHeading: string;
   running: string;
   afterHeading: string;
@@ -58,6 +59,15 @@ const de: CostCopy = {
     "Du siehst regelmäßig einen lauffähigen Stand, nicht erst am Ende.",
     "Der Anbieter zeigt Apps, die er selbst gebaut hat und die im Store sind.",
   ],
+  checklist: {
+    heading: "Noch nicht so weit? Nimm die Checkliste mit.",
+    text: "Zwei Seiten: Du schätzt ein, wie groß deine erste Version wird, und prüfst damit jedes Angebot.",
+    submit: "Checkliste schicken",
+    newsletter: "Schick mir auch deinen Newsletter",
+    legalBefore: "Die Checkliste kommt sofort per E-Mail, danach nutze ich deine Adresse nicht weiter. Für den Newsletter bekommst du eine Bestätigungsmail. Klicks auf Links darin werden ausgewertet, abmelden kannst du dich jederzeit. Details im ",
+    pending: "Die Checkliste wird gesendet …",
+    error: "Die Checkliste konnte nicht gesendet werden.",
+  },
   runningHeading: "Laufende Kosten, die bei dir liegen",
   running: "Drei Posten laufen auf deinen Namen und werden von dir bezahlt: das Entwicklerkonto bei Apple, die Domain und der Webspace für die Website zur App. Ich richte sie dir ein und kümmere mich darum, die Rechnungen gehen aber an dich. So gehört dir später alles.",
   afterHeading: "Was nach dem Start kostet",
@@ -103,6 +113,15 @@ const en: CostCopy = {
     "You regularly see a working build, not only at the end.",
     "The provider can show apps they built themselves that are in the store.",
   ],
+  checklist: {
+    heading: "Not there yet? Take the checklist with you.",
+    text: "Two pages: estimate how big your first version will be, then check every proposal against it.",
+    submit: "Send the checklist",
+    newsletter: "Send me your newsletter too",
+    legalBefore: "The checklist arrives by email right away, after that I don't use your address any further. For the newsletter you'll get a confirmation email. Clicks on links in it are tracked, and you can unsubscribe at any time. Details in the ",
+    pending: "Sending the checklist …",
+    error: "The checklist couldn't be sent.",
+  },
   runningHeading: "Running costs that are yours",
   running: "Three items run in your name and are paid by you: the Apple developer account, the domain and the hosting for the app's website. I set them up for you and take care of them, but the invoices go to you. That way you own everything in the end.",
   afterHeading: "What costs money after launch",

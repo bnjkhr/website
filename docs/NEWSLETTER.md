@@ -42,6 +42,14 @@ Für lokale Broadcast-Entwürfe lädt `npm run newsletter:draft` die Werte aus d
 
 Als Einwilligungsnachweis werden am Resend-Kontakt `consent_requested_at`, `consent_confirmed_at` und `consent_version` gespeichert. Zusätzlich landet die Bestätigung ohne Klartextadresse mit einem SHA-256-Hash im Vercel-Log. Ändert sich der Einwilligungstext im Formular, `CONSENT_VERSION` in `lib/newsletter.js` anpassen.
 
+## Checkliste „Was kostet meine App?“
+
+Das Formular auf der Kostenseite (`src/components/ChecklistForm.astro`) schickt `checklist=1` an `POST /api/newsletter-subscribe`. So gelten Bot-Schutz und Rate-Limit der Anmeldung mit. Die Mail geht sofort mit dem PDF im Anhang raus, je Adresse höchstens einmal am Tag. Nur mit gesetztem Häkchen (`newsletter=1`) folgt zusätzlich die Bestätigungsmail. Im Log stehen `checklist-sent`, `checklist-already-sent` und `checklist-failed`.
+
+- **PDF ändern:** Quelle ist `docs/checkliste/de.html` bzw. `en.html`. Über einen lokalen Server im Projektordner öffnen, als PDF sichern (A4, ohne Ränder, mit Hintergrund) und als `lib/checklist/de.pdf` bzw. `en.pdf` ablegen. Seite 1 als Vorschaubild nach `public/images/checkliste-de.webp` bzw. `-en.webp`.
+- **Preisspanne:** steht auch in der Checkliste. Ändert sie sich auf der Kostenseite, beide PDFs neu erzeugen.
+- Die Mail enthält bewusst keine Links, weil Resend Klicks auswertet und dafür hier keine Einwilligung vorliegt.
+
 ## Bot-Schutz
 
 Bots haben fremde Adressen eingetragen (etwa eine pro Stunde, wechselnde Adressen). Honeypot und Rate-Limit greifen dagegen nicht, deshalb prüft `POST /api/newsletter-subscribe` in dieser Reihenfolge: Honeypot → `Sec-Fetch-Site` → Formular-Token → Turnstile (falls aktiv) → Adresse → Resend. Jede Ablehnung und jeder Versand schreibt eine Zeile `newsletter-subscribe reason=… emailHash=… contentType=… userAgent=… secFetchSite=…` ins Vercel-Log (nie die Klartextadresse).
