@@ -57,6 +57,7 @@ const de = {
   skip: "Zum Inhalt",
   nav: {
     label: "Hauptnavigation",
+    menu: "Menü",
     projects: "Projekte",
     blog: "Blog",
     hire: "App entwickeln",
@@ -160,6 +161,7 @@ const en: UiStrings = {
   skip: "Skip to content",
   nav: {
     label: "Main navigation",
+    menu: "Menu",
     projects: "Projects",
     blog: "Blog",
     hire: "App development",

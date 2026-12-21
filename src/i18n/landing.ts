@@ -32,4 +32,6 @@ export interface InquiryCopy {
 export interface NavItem {
   href: string;
   label: string;
+  /** Seite, die gerade offen ist. */
+  current?: boolean;
 }

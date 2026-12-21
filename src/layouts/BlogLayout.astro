@@ -2,6 +2,7 @@
 import "../styles/blog.css";
 import Footer from "../components/Footer.astro";
 import LangSwitch from "../components/LangSwitch.astro";
+import NavMenu from "../components/NavMenu.astro";
 import { OG_LOCALE, otherLang, pagePath, socialImagePath, ui, type Lang } from "../i18n";
 
 interface Props {
@@ -50,6 +51,10 @@ const hreflangs = alternatePath && alternateIsTranslation
     })()
   : [];
 const socialImage = new URL(heroImage ?? socialImagePath(lang), Astro.site);
+const menu = [
+  { href: `${home}#projekte`, label: t.nav.projects },
+  ...(["hire", "processes", "blog", "contact"] as const).map((key) => ({ href: pagePath(key, lang), label: t.nav[key], current: Boolean(current(pagePath(key, lang))) })),
+];
 const pageTitle = title === t.blog.title ? "Blog · Ben Kohler" : `${title} · Ben Kohler`;
 ---
 
@@ -97,6 +102,7 @@ const pageTitle = title === t.blog.title ? "Blog · Ben Kohler" : `${title} · B
           <a class="nav__mail" href={pagePath("contact", lang)} aria-current={current(pagePath("contact", lang))}>{t.nav.contact}</a>
           <LangSwitch lang={lang} currentPath={canonicalPath} alternatePath={alternatePath} />
         </div>
+        <NavMenu lang={lang} items={menu} currentPath={canonicalPath} alternatePath={alternatePath} />
       </div>
     </nav>
     <main class="blog-main" id="main" tabindex="-1">
