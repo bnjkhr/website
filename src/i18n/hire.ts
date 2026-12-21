@@ -24,6 +24,7 @@ export interface HireStrings {
   roadlight: { title: string; before: string; linkText: string; after: string };
   proofSection: { title: string; before: string; linkText: string; after: string };
   proofs: { name: string; text: string; meta: string; href: string }[];
+  voices: { title: string; stars: string; source: string; items: { quote: string; author: string; app: string }[] };
   stepsSection: { title: string };
   steps: { title: string; text: string }[];
   faqSection: { title: string };
@@ -124,21 +125,30 @@ const de: HireStrings = {
     { name: "TheraBoard", text: "Eine Praxis rechnete jeden Monat von Hand in einer Excel-Tabelle ab, und ganz gestimmt hat sie nie. Im Oktober lief die erste Version von TheraBoard dort auf dem iPad. Seitdem sind über 80 Versionen entstanden, jede aus dem Alltag der Praxis.", meta: "iPad · in Erprobung", href: "https://theraboard.de/" },
     { name: "StarTune", text: "Songs schneller favorisieren.", meta: "macOS · Live", href: "https://startune.benkohler.de/" },
   ],
+  voices: {
+    title: "Was Nutzer sagen.",
+    stars: "5 von 5 Sternen",
+    source: "Bewertungen aus dem App Store",
+    items: [
+      { quote: "Es ist der beste Kalender seit der Erfindung von Apps. Er beinhaltet alle wichtigen Funktionen, ist nicht überladen mit unnützem Zeugs und der Entwickler ist jederzeit erreichbar und setzt Wünsche von Anwender in Windeseile um.", author: "Freddy221", app: "FamilyManager" },
+      { quote: "Nach vielen Versuchen mit doppelten Kalendern und geteilten Tabellen und Notizen fand unsere Patchworkfamilie diese App. Wir finden die Umsetzung Klasse und vor allem intuitiv.", author: "Fam.A.Felix", app: "FamilyManager" },
+    ],
+  },
   stepsSection: { title: "So läuft es ab." },
   steps: [
     { title: "Erstes Gespräch", text: "Wir telefonieren eine halbe Stunde. Du erzählst von deiner App, ich stelle Fragen. Das Gespräch kostet nichts." },
-    { title: "Festpreis-Angebot", text: "Du bekommst schriftlich, was ich baue, was es kostet und wann es fertig ist. Der Preis steht vorher fest." },
-    { title: "Entwicklung", text: "Jede Woche ein neuer Stand auf deinem iPhone. Wenn dir etwas nicht gefällt, merken wir das früh." },
+    { title: "Konzept", text: "Du bekommst einen klickbaren Entwurf der wichtigsten Screens, den Umfang der ersten Version und einen Festpreis für jede Etappe. Das Konzept ist bezahlt, dauert rund eine Woche, und das Ergebnis gehört dir." },
+    { title: "Bau in Etappen", text: "Jede Woche ein neuer Stand auf deinem iPhone, über TestFlight. Wenn dir etwas nicht gefällt, merken wir das früh. Du zahlst die Hälfte zum Start und die Hälfte nach der Abnahme." },
     { title: "Übergabe", text: "Die App läuft in deinem App-Store-Konto. Du bekommst den Code und eine Beschreibung, wie alles zusammenhängt." },
   ],
   faqSection: { title: "Fragen und Antworten." },
   faqs: [
-    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Eine erste Version liegt meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Was am Ende im Angebot steht, hängt vom Umfang ab: wie viele Screens, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Nach dem ersten Gespräch bekommst du den Preis schriftlich, bevor irgendetwas losgeht." },
+    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Eine erste Version liegt meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Was am Ende im Angebot steht, hängt vom Umfang ab: wie viele Screens, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Den Festpreis für jede Etappe bekommst du schriftlich im Konzept, bevor der Bau losgeht." },
     { q: "Was bedeutet Festpreis?", a: "Du zahlst genau den Betrag aus dem Angebot, auch wenn die Entwicklung länger dauert als geplant. Änderungen am Umfang besprechen wir vorher und halten sie schriftlich fest." },
     { q: "Was muss ich selbst bezahlen?", a: "Die laufenden Kosten laufen auf deinen Namen: das Entwicklerkonto bei Apple sowie Domain und Webspace für die Website zur App. Ich richte das alles für dich ein und kümmere mich darum, bezahlt wird es von dir. So gehört dir später alles und du bist nicht von mir abhängig." },
     { q: "Für welche Geräte baust du Apps?", a: "Mein Schwerpunkt ist das Apple-Ökosystem: iPhone, iPad und Mac, mit Swift und SwiftUI. Eine Website zur App baue ich immer mit. Domain und Webspace dafür buchst du auf deinen Namen, die laufenden Kosten trägst du. Android geht auf Anfrage, den passenden Weg klären wir im ersten Gespräch." },
     { q: "Arbeitest du nur in Ulm?", a: "Nein, ich arbeite bundesweit. Das meiste läuft über Video und Mail. Wenn du in der Nähe von Ulm bist, können wir uns auch treffen." },
-    { q: "Wann kannst du anfangen?", a: "Das sage ich dir im ersten Gespräch. Den Zeitplan bekommst du mit dem Angebot." },
+    { q: "Wann kannst du anfangen?", a: "Das sage ich dir im ersten Gespräch. Den Zeitplan bekommst du mit dem Konzept." },
     { q: "Wie bekomme ich Feedback von meinen Nutzern?", a: "Wenn du möchtest, nutzt du Roadlight mit, ein Feedback-Board mit Abstimmung, öffentlicher Roadmap und Changelog. Ich habe es selbst gebaut und nutze es für meine eigenen Apps. Für meine Kunden ist es kostenlos, ohne extra Gebühr." },
     { q: "Wem gehört die App und der Code?", a: "Dir. Die App läuft in deinem App-Store-Konto, und du bekommst den Quellcode mit einer Beschreibung, wie alles zusammenhängt." },
     { q: "Welche Apps passen zu dir?", a: "Apps für den Alltag: Familie, Organisation, Gesundheit, Training. An diesen Themen arbeite ich auch bei meinen eigenen Apps." },
@@ -240,21 +250,30 @@ const en: HireStrings = {
     { name: "TheraBoard", text: "A practice did its monthly billing by hand in an Excel sheet, and it never quite added up. In October the first version of TheraBoard went live there on the iPad. Since then more than 80 versions have followed, each one built from the practice's daily routine.", meta: "iPad · pilot phase", href: "https://theraboard.de/" },
     { name: "StarTune", text: "Favorite songs faster.", meta: "macOS · Live", href: "https://startune.benkohler.de/" },
   ],
+  voices: {
+    title: "What users say.",
+    stars: "5 out of 5 stars",
+    source: "App Store reviews, translated from German",
+    items: [
+      { quote: "It's the best calendar since apps were invented. It has all the important features, isn't cluttered with useless stuff, and the developer is always reachable and implements users' wishes in no time.", author: "Freddy221", app: "FamilyManager" },
+      { quote: "After many attempts with duplicate calendars and shared spreadsheets and notes, our blended family found this app. We think it's well done and, above all, intuitive.", author: "Fam.A.Felix", app: "FamilyManager" },
+    ],
+  },
   stepsSection: { title: "How it works." },
   steps: [
     { title: "First call", text: "We talk for half an hour. You tell me about your app, I ask questions. The call is free." },
-    { title: "Fixed-price quote", text: "You get in writing what I'll build, what it costs and when it will be ready. The price is fixed up front." },
-    { title: "Development", text: "A new build on your iPhone every week. If something isn't right, we notice early." },
+    { title: "Concept", text: "You get a clickable prototype of the most important screens, the scope of the first version and a fixed price for each stage. The concept is paid, takes about a week, and the result is yours." },
+    { title: "Built in stages", text: "A new build on your iPhone every week, through TestFlight. If something isn't right, we notice early. You pay half at the start and half after acceptance." },
     { title: "Handover", text: "The app runs in your App Store account. You get the code and a description of how everything fits together." },
   ],
   faqSection: { title: "Questions and answers." },
   faqs: [
-    { q: "What does it cost to have an app developed?", a: "A first version usually costs between €15,000 and €25,000, plus VAT. What ends up in the quote depends on the scope: how many screens, whether the app needs an account and a database, and whether it talks to other services. After the first call you get the price in writing, before anything starts." },
+    { q: "What does it cost to have an app developed?", a: "A first version usually costs between €15,000 and €25,000, plus VAT. What ends up in the quote depends on the scope: how many screens, whether the app needs an account and a database, and whether it talks to other services. You get the fixed price for each stage in writing in the concept, before the build starts." },
     { q: "What does fixed price mean?", a: "You pay exactly the amount in the quote, even if development takes longer than planned. We discuss any change in scope beforehand and put it in writing." },
     { q: "What do I have to pay for myself?", a: "The running costs are registered in your name: the Apple developer account, plus domain and hosting for the app's website. I set it all up and take care of it, but you pay for it. That way you own everything later and don't depend on me." },
     { q: "Which devices do you build apps for?", a: "My focus is the Apple ecosystem: iPhone, iPad and Mac, with Swift and SwiftUI. I always build a website for the app as well. You register the domain and hosting in your name and pay the running costs. Android is possible on request; we'll work out the right approach in the first call." },
     { q: "Do you only work in Ulm?", a: "No, I work with clients across Germany. Most of it happens over video and email. If you are near Ulm, we can also meet in person." },
-    { q: "When can you start?", a: "I'll tell you in the first call. The schedule comes with the quote." },
+    { q: "When can you start?", a: "I'll tell you in the first call. The schedule comes with the concept." },
     { q: "How do I get feedback from my users?", a: "If you like, you can use Roadlight, a feedback board with voting, a public roadmap and a changelog. I built it myself and use it for my own apps. For my clients it is free, with no extra fee." },
     { q: "Who owns the app and the code?", a: "You do. The app runs in your App Store account, and you get the source code with a description of how everything fits together." },
     { q: "Which apps suit you?", a: "Everyday apps: family, organization, health, training. These are the same topics I work on in my own apps." },
