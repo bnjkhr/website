@@ -65,7 +65,7 @@ const de: CostCopy = {
   findHeading: "So findest du heraus, was deine App kostet",
   find: "Schreib mir ein paar Sätze: was die App können soll, für wen sie ist und bis wann du sie brauchst. Wir telefonieren eine halbe Stunde, das kostet nichts. Danach bekommst du ein schriftliches Angebot für das Konzept. Im Konzept stehen dann der Umfang und ein Festpreis für jede Etappe.",
   cta: {
-    heading: "Festpreis für deine App anfragen.",
+    heading: "Finde heraus, was deine App kostet.",
     text: "Ich antworte innerhalb von zwei Werktagen.",
     textVacation: "Ich bin im Urlaub und antworte ab 11. Januar.",
     button: "Erstgespräch anfragen",
@@ -110,7 +110,7 @@ const en: CostCopy = {
   findHeading: "How to find out what your app costs",
   find: "Send me a few sentences: what the app should do, who it's for and when you need it. We talk for half an hour, at no cost. After that you get a written proposal for the concept. The concept then sets out the scope and a fixed price for each stage.",
   cta: {
-    heading: "Ask for a fixed price for your app.",
+    heading: "Find out what your app costs.",
     text: "I reply within two working days.",
     textVacation: "I'm on vacation and will reply from 11 January.",
     button: "Request an intro call",

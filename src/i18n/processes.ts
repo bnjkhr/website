@@ -66,7 +66,7 @@ const de: ProcessesStrings = {
   },
   hours: {
     title: "Drei Stunden pro Woche sind 138 Stunden im Jahr.",
-    text: "Zähl die Stunden für eine Aufgabe und nimm sie mal das, was eine Arbeitsstunde bei euch kostet. Dann weißt du, was es kostet, nichts zu ändern.",
+    text: "Nimm die Stunden im Jahr mal das, was eine Arbeitsstunde bei euch kostet. Dann weißt du, was euch die Aufgabe im Jahr kostet.",
     items: [
       { week: "1 Stunde pro Woche", year: "46 Stunden" },
       { week: "3 Stunden pro Woche", year: "138 Stunden" },
@@ -74,7 +74,7 @@ const de: ProcessesStrings = {
     ],
     note: "Im Jahr, gerechnet mit 46 Arbeitswochen. Wie viel davon wegfallen kann, steht in der Analyse.",
   },
-  theraboardTitle: "So sah das bei einer Praxis aus.",
+  theraboardTitle: "Ein Beispiel: Monatsabschluss in einer Praxis.",
   ways: {
     title: "Nicht alles braucht KI.",
     sub: "Für jeden Schritt in einem Ablauf gibt es vier Möglichkeiten. Welche passt, entscheiden wir gemeinsam.",
@@ -171,7 +171,7 @@ const en: ProcessesStrings = {
   },
   hours: {
     title: "Three hours a week are 138 hours a year.",
-    text: "Count the hours for one task and multiply them by what an hour of work costs you. Then you know what it costs to change nothing.",
+    text: "Multiply the hours per year by what an hour of work costs you. Then you know what the task costs you every year.",
     items: [
       { week: "1 hour a week", year: "46 hours" },
       { week: "3 hours a week", year: "138 hours" },
@@ -179,7 +179,7 @@ const en: ProcessesStrings = {
     ],
     note: "Per year, based on 46 working weeks. The analysis tells you how much of that can go.",
   },
-  theraboardTitle: "What this looked like for one practice.",
+  theraboardTitle: "An example: closing the month at a practice.",
   ways: {
     title: "Not everything needs AI.",
     sub: "For every step in a process there are four options. We decide together which one fits.",
