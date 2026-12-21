@@ -68,7 +68,7 @@ const de: CostCopy = {
     heading: "Festpreis für deine App anfragen.",
     text: "Ich antworte innerhalb von zwei Werktagen.",
     textVacation: "Ich bin im Urlaub und antworte ab 11. Januar.",
-    button: "Projekt anfragen",
+    button: "Erstgespräch anfragen",
   },
 };
 
@@ -113,7 +113,7 @@ const en: CostCopy = {
     heading: "Ask for a fixed price for your app.",
     text: "I reply within two working days.",
     textVacation: "I'm on vacation and will reply from 11 January.",
-    button: "Start a project",
+    button: "Request an intro call",
   },
 };
 
