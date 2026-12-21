@@ -35,7 +35,7 @@ test("jede Landingpage trägt den vollständigen Kopf der alten Startseite", () 
       '<meta property="og:title"',
       '<meta property="og:description"',
       '<meta property="og:url"',
-      '<meta property="og:image" content="https://benkohler.de/images/og-default.png">',
+      `<meta property="og:image" content="https://benkohler.de/images/og-${lang}.png">`,
       `<meta property="og:locale" content="${lang === "de" ? "de_DE" : "en_US"}">`,
       '<meta name="twitter:card" content="summary_large_image">',
       '<meta name="twitter:image"',
