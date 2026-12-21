@@ -15,7 +15,7 @@ heroImageCreditUrl: "https://unsplash.com/photos/4mHaSX8zvJI"
 
 Eigentlich komme ich aus der Entwicklung. GymBo habe ich ursprünglich angefangen, um wieder in SwiftUI hineinzukommen: selbst programmieren, Neues ausprobieren, auf den aktuellen Stand kommen. Dabei habe ich schnell gemerkt, dass Agentic Coding enorm hilft, wenn ich das Tempo hochhalten will. Aus dem Lernprojekt wurde so nach und nach meine heutige Arbeitsweise.
 
-Heute entwickle ich mehrere Apps parallel und allein: FamilyManager, GymBo, Track4Kids und ein paar weitere Projekte. Das funktioniert nur, weil ein großer Teil der Umsetzung von KI-Agenten erledigt wird. Meine Rolle hat sich dadurch verschoben: Ich entscheide, prüfe und greife ein, wenn etwas schiefläuft.
+Heute entwickle ich mehrere Apps parallel und allein: FamilyManager, GymBo und ein paar weitere Projekte. Das funktioniert nur, weil ein großer Teil der Umsetzung von KI-Agenten erledigt wird. Meine Rolle hat sich dadurch verschoben: Ich entscheide, prüfe und greife ein, wenn etwas schiefläuft.
 
 Diesen Beitrag habe ich zu einer Art Tutorial ausgebaut. Wenn du selbst Apps mit Claude bauen willst, bekommst du hier einen Blick in den Maschinenraum: wie das Setup aufgebaut ist, welche Sicherheitsnetze ich eingezogen habe, wie ein Stück Code vom Einfall bis auf die Testgeräte kommt und woran ich erkenne, dass etwas wirklich fertig ist. Und auch, an welchen Stellen es gehakt hat. Am Ende findest du eine Checkliste, mit der du dir ein eigenes Setup aufbauen kannst.
 
