@@ -86,7 +86,7 @@ const de: HomeStrings = {
     total: {
       lead: "Eine erste Version liegt meist zwischen",
       amount: "15.000 und 25.000\u00a0€",
-      note: "Darin sind Konzept und Bau enthalten. Den Festpreis bekommst du schriftlich, bevor ich anfange. Mein Angebot richtet sich an Unternehmen, alle Angaben verstehen sich zuzüglich Umsatzsteuer.",
+      note: "Darin sind Konzept und Bau enthalten. Den Festpreis bekommst du schriftlich, bevor ich anfange. Mein Angebot richtet sich an Unternehmen.",
     },
   },
   other: {
@@ -199,7 +199,7 @@ const en: HomeStrings = {
     total: {
       lead: "A first version usually costs",
       amount: "€15,000 to €25,000",
-      note: "Concept and build are included. You get the fixed price in writing before I start. My offer is aimed at businesses, and all figures are plus VAT.",
+      note: "Concept and build are included. You get the fixed price in writing before I start. My offer is aimed at businesses.",
     },
   },
   other: {

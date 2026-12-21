@@ -96,7 +96,7 @@ const de: ProcessesStrings = {
     total: {
       lead: "Analyse und erste Automatisierung liegen meist zwischen",
       amount: "6.000 und 15.000\u00a0€",
-      note: "Den Festpreis für jeden Schritt bekommst du schriftlich, bevor ich damit anfange. Mein Angebot richtet sich an Unternehmen, alle Angaben verstehen sich zuzüglich Umsatzsteuer.",
+      note: "Den Festpreis für jeden Schritt bekommst du schriftlich, bevor ich damit anfange. Mein Angebot richtet sich an Unternehmen.",
     },
   },
   me: {
@@ -201,7 +201,7 @@ const en: ProcessesStrings = {
     total: {
       lead: "Analysis and a first automation usually cost",
       amount: "€6,000 to €15,000",
-      note: "You get the fixed price for each step in writing before I start it. My offer is aimed at businesses, and all figures are plus VAT.",
+      note: "You get the fixed price for each step in writing before I start it. My offer is aimed at businesses.",
     },
   },
   me: {
