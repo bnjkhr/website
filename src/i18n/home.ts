@@ -6,7 +6,7 @@ import type { FaqCopy, InquiryCopy, PlanCopy } from "./landing";
 export interface HomeStrings {
   seo: { title: string; description: string };
   jsonLd: { jobTitle: string; knowsAbout: string[]; inLanguage: string };
-  nav: { plan: string; projects: string; faq: string; inquiry: string };
+  nav: { plan: string; processes: string; projects: string; faq: string; inquiry: string };
   hero: { titleLines: string[]; lede: string; cta: string; secondary: string; portraitAlt: string };
   stats: { label: string; items: { value: string; label: string }[] };
   fit: {
@@ -49,7 +49,7 @@ const de: HomeStrings = {
     knowsAbout: ["iOS-App-Entwicklung", "Swift", "SwiftUI", "App Store", "TestFlight"],
     inLanguage: "de-DE",
   },
-  nav: { plan: "Ablauf und Preise", projects: "Projekte", faq: "Fragen", inquiry: "Erstgespräch" },
+  nav: { plan: "Ablauf und Preise", processes: "Prozesse automatisieren", projects: "Projekte", faq: "Fragen", inquiry: "Erstgespräch" },
   hero: {
     titleLines: ["Deine App.", "Von mir gebaut."],
     lede: "Ich bin Ben, App-Entwickler aus Ulm. Ich baue Apps für iPhone, iPad und Mac, vom ersten Entwurf bis in den App Store.",
@@ -167,7 +167,7 @@ const en: HomeStrings = {
     knowsAbout: ["iOS app development", "Swift", "SwiftUI", "App Store", "TestFlight"],
     inLanguage: "en",
   },
-  nav: { plan: "Process and pricing", projects: "Projects", faq: "Questions", inquiry: "Intro call" },
+  nav: { plan: "Process and pricing", processes: "Automate processes", projects: "Projects", faq: "Questions", inquiry: "Intro call" },
   hero: {
     titleLines: ["Your app.", "Built by me."],
     lede: "I'm Ben, an app developer from Ulm, Germany. I build apps for iPhone, iPad and Mac, from the first sketch to the App Store.",
