@@ -1,0 +1,31 @@
+---
+// Fußzeile aller Seiten. Das Aussehen steckt je Layout in landing.css bzw. blog.css (.footer).
+import { pagePath, ui, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].footer;
+// Impressum und Datenschutz sind rechtsverbindlich und nur auf Deutsch vorhanden.
+const legalLang = lang === "en" ? "de" : undefined;
+---
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <span>{t.copyright}</span>
+    <div class="footer__links">
+      <a href={pagePath("hire", lang)}>{t.hire}</a>
+      <a href={pagePath("processes", lang)}>{t.processes}</a>
+      <a href={pagePath("cost", lang)}>{t.cost}</a>
+      <a href={pagePath("ulm", lang)}>{t.ulm}</a>
+      <a href={pagePath("blog", lang)}>{t.blog}</a>
+      <a href={pagePath("contact", lang)}>{t.contact}</a>
+      <a href="/impressum.html" hreflang={legalLang}>{t.imprint}</a>
+      <a href="/datenschutz.html" hreflang={legalLang}>{t.privacy}</a>
+      <button type="button" data-cookie-einstellungen hidden>{t.cookies}</button>
+      <a href={pagePath("rss", lang)}>{t.rss}</a>
+    </div>
+  </div>
+</footer>

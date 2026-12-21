@@ -15,6 +15,9 @@ import {
 } from "../src/i18n/index.ts";
 import { DOMAIN_REDIRECTS, LEGAL_REDIRECTS, buildRedirects } from "../scripts/gen-lang-redirects.mjs";
 import { blogTranslations } from "../scripts/translations.mjs";
+import { homeStrings } from "../src/i18n/home.ts";
+import { processesStrings } from "../src/i18n/processes.ts";
+import { hire } from "../src/i18n/hire.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const vercel = JSON.parse(readFileSync(`${root}vercel.json`, "utf8"));
@@ -33,6 +36,22 @@ test("every page has a German path without prefix and an English path under /en/
   }
   assert.equal(pagePath("home", "en"), "/en/");
   assert.equal(pagePath("hire", "en"), "/en/hire-an-app-developer/");
+  assert.equal(pagePath("processes", "de"), "/prozesse-automatisieren/");
+  assert.equal(pagePath("processes", "en"), "/en/process-automation/");
+  assert.equal(pagePath("contact", "de"), "/kontakt/");
+  assert.equal(pagePath("contact", "en"), "/en/contact/");
+});
+
+test("Wörterbücher der Landingpages haben in beiden Sprachen dieselben Schlüssel und keine leeren Texte", () => {
+  for (const [name, dictionary] of [["home", homeStrings], ["processes", processesStrings], ["hire.voices", { de: hire.de.voices, en: hire.en.voices }]]) {
+    assert.deepEqual(keyPaths(dictionary.en), keyPaths(dictionary.de), name);
+    for (const lang of ["de", "en"]) {
+      for (const path of keyPaths(dictionary[lang])) {
+        const text = path.split(".").reduce((node, key) => node[key], dictionary[lang]);
+        if (typeof text === "string") assert.ok(text.trim(), `${name} ${lang}: ${path}`);
+      }
+    }
+  }
 });
 
 test("language helpers", () => {
@@ -79,7 +98,7 @@ test("language redirects only touch German entry pages and respect the cookie", 
     assert.deepEqual(redirect.missing, [{ type: "cookie", key: "lang" }]);
   }
   const sources = redirects.map((redirect) => redirect.source);
-  for (const key of ["home", "hire", "ulm", "cost", "blog"]) assert.ok(sources.includes(PAGES[key].de), key);
+  for (const key of ["home", "hire", "ulm", "cost", "processes", "contact", "blog"]) assert.ok(sources.includes(PAGES[key].de), key);
   assert.ok(!sources.includes(PAGES.rss.de));
 });
 

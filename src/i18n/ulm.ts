@@ -35,8 +35,8 @@ const de: UlmCopy = {
   workHeading: "Wie die Zusammenarbeit läuft",
   steps: [
     "Ein erstes Gespräch von einer halben Stunde, kostenlos.",
-    "Ein schriftliches Angebot mit Festpreis und Zeitplan.",
-    "Jede Woche ein neuer Stand der App auf deinem iPhone, über TestFlight.",
+    "Ein Konzept von rund einer Woche: klickbarer Entwurf, Umfang und Festpreis für jede Etappe.",
+    "Bau in Etappen: jede Woche ein neuer Stand der App auf deinem iPhone, über TestFlight. Die Hälfte zahlst du zum Start, die Hälfte nach der Abnahme.",
     "Veröffentlichung in deinem App-Store-Konto, Übergabe des Quellcodes.",
     "Auf Wunsch kostenlos dabei: <a href=\"https://roadlight.pro\" rel=\"noopener\">Roadlight</a>, mein Feedback-Board, auf dem deine Nutzer Wünsche einreichen und abstimmen.",
   ],
@@ -65,8 +65,8 @@ const en: UlmCopy = {
   workHeading: "How we work together",
   steps: [
     "A free first conversation of about half an hour.",
-    "A written proposal with a fixed price and a schedule.",
-    "A new build of the app on your iPhone every week, through TestFlight.",
+    "A concept of about a week: a clickable prototype, the scope and a fixed price for each stage.",
+    "Built in stages: a new build of the app on your iPhone every week, through TestFlight. You pay half at the start and half after acceptance.",
     "Release in your own App Store account, and handover of the source code.",
     "Optional and free: <a href=\"https://roadlight.pro\" rel=\"noopener\">Roadlight</a>, my feedback board where your users can submit and vote on requests.",
   ],

@@ -1,267 +1,277 @@
 // Alle Texte der Startseite (src/views/Home.astro), je Sprache. Navigation, Footer und
-// Formulare kommen aus ui[lang] in ./index.ts.
+// gemeinsame Formulartexte kommen aus ui[lang] in ./index.ts.
 import type { Lang } from "./index";
-
-export interface HomeCard {
-  id?: string;
-  meta: string;
-  name: string;
-  desc: string;
-  href: string;
-}
+import type { FaqCopy, InquiryCopy, PlanCopy } from "./landing";
 
 export interface HomeStrings {
-  seo: { title: string; description: string; rssTitle: string };
+  seo: { title: string; description: string };
   jsonLd: { jobTitle: string; knowsAbout: string[]; inLanguage: string };
-  hero: {
-    title: string;
-    lede: string;
-    cta: string;
-    ctaProjects: string;
-    portraitAlt: string;
-  };
+  nav: { plan: string; projects: string; faq: string; inquiry: string };
+  hero: { titleLines: string[]; lede: string; cta: string; secondary: string; portraitAlt: string };
   stats: { label: string; items: { value: string; label: string }[] };
-  familymanager: { eyebrow: string; claim: string; desc: string; link: string; alt: string };
-  theraboard: { eyebrow: string; claim: string; desc: string; link: string };
-  maison: { eyebrow: string; claim: string; desc: string; link: string };
-  work: {
+  fit: {
     title: string;
-    lede: string;
-    steps: { title: string; text: string }[];
+    yesLead: string;
+    yes: string;
+    noLead: string;
+    no: string;
     cta: string;
-    costLink: string;
+    after: string;
+    afterVacation: string;
   };
-  credo: {
-    sentence: string;
-    lead: string;
-    items: { title: string; text: string }[];
-    outro: string;
-  };
-  testimonials: { title: string; stars: string; source: string; items: { quote: string; author: string; app: string }[] };
-  kept: { title: string; intro: string; cards: HomeCard[] };
-  extras: { title: string; intro: string; cards: HomeCard[] };
-  journal: { title: string; allPosts: string; readPost: string };
-  about: {
+  plan: PlanCopy;
+  other: { title: string; text: string; link: string };
+  familymanager: {
     title: string;
-    paragraphs: string[];
-    pressHeading: string;
-    press: { label: string; title: string; href: string }[];
+    text: string;
+    timeline: { when: string; what: string }[];
+    link: string;
+    alt: string;
   };
+  apps: {
+    title: string;
+    items: { name: string; text: string; note: string; href: string }[];
+  };
+  quotes: { title: string; items: { quote: string; author: string }[] };
+  about: { title: string; text: string };
+  faq: FaqCopy;
+  inquiry: InquiryCopy;
+  contactLine: { text: string; link: string };
 }
 
 const de: HomeStrings = {
   seo: {
-    title: "Ben Kohler · iOS-Entwickler aus Ulm",
-    description: "Ben Kohler aus Ulm entwickelt Apps für iPhone und iPad, darunter FamilyManager und TheraBoard, und baut die Hautpflegemarke MAISON BENCHRIS auf. Auch im Auftrag.",
-    rssTitle: "Ben Kohler Blog",
+    title: "Ben Kohler · App-Entwickler aus Ulm",
+    description: "Ben Kohler aus Ulm baut Apps für iPhone, iPad und Mac, vom ersten Entwurf bis in den App Store. Erst das Konzept, dann die App. Das Erstgespräch kostet nichts.",
   },
   jsonLd: {
     jobTitle: "iOS-Entwickler",
     knowsAbout: ["iOS-App-Entwicklung", "Swift", "SwiftUI", "App Store", "TestFlight"],
     inLanguage: "de-DE",
   },
+  nav: { plan: "Ablauf und Preise", projects: "Projekte", faq: "Fragen", inquiry: "Erstgespräch" },
   hero: {
-    title: "Apps für den Alltag.",
-    lede: "Ich bin Ben, iOS-Entwickler aus Ulm. Ich baue meine eigenen Apps und auf Anfrage deine, zum Festpreis.",
-    cta: "Kostenloses Erstgespräch anfragen",
-    ctaProjects: "Projekte ansehen",
-    portraitAlt: "Ben Kohler, Produktentwickler aus Ulm",
+    titleLines: ["Deine App.", "Von mir gebaut."],
+    lede: "Ich bin Ben, App-Entwickler aus Ulm. Ich baue Apps für iPhone, iPad und Mac, vom ersten Entwurf bis in den App Store.",
+    cta: "Erstgespräch anfragen",
+    secondary: "Ablauf und Preise",
+    portraitAlt: "Ben Kohler, App-Entwickler aus Ulm",
   },
   stats: {
     label: "Ben Kohler in Zahlen",
     items: [
       { value: "26 Jahre", label: "Erfahrung, seit September 2000 entwickle ich Software" },
-      { value: "4.000+", label: "Nutzerinnen und Nutzer über alle meine Apps" },
-      { value: "1.200+", label: "Haushalte organisieren sich mit FamilyManager" },
       { value: "40+", label: "App-Updates in den letzten 12 Monaten" },
+      { value: "1.700+", label: "Konten in meiner App FamilyManager" },
     ],
+  },
+  fit: {
+    title: "Passen wir zusammen?",
+    yesLead: "Richtig bin ich für dich, wenn",
+    yes: "du gründest oder eine kleine Firma führst, weißt, welches Problem deine App löst und für wen, und Zeit und Budget für eine erste Version eingeplant hast.",
+    noLead: "Nicht richtig bin ich, wenn",
+    no: "du den günstigsten Anbieter suchst, ein Spiel willst oder die App in zwei Wochen fertig sein muss.",
+    cta: "Erstgespräch anfragen",
+    after: "30 Minuten, kostenlos. Danach bekommst du innerhalb von zwei Werktagen ein schriftliches Angebot.",
+    afterVacation: "30 Minuten, kostenlos. Ich bin im Urlaub und antworte ab 11. Januar. Nach dem Gespräch bekommst du ein schriftliches Angebot.",
+  },
+  plan: {
+    title: "Erst das Konzept, dann die App.",
+    sub: "Du entscheidest nach jedem Schritt, ob es weitergeht.",
+    items: [
+      { title: "Konzept", text: "Du bekommst einen klickbaren Entwurf der wichtigsten Screens, den Umfang der ersten Version und einen Festpreis für jede Etappe. Das Ergebnis gehört dir, auch wenn du danach mit jemand anderem baust.", time: "rund 1 Woche" },
+      { title: "Bau in Etappen", text: "Jede Etappe endet mit einem Ergebnis, das du auf deinem iPhone testest. Jede Woche kommt ein neuer Stand über TestFlight. Du zahlst die Hälfte zum Start und die Hälfte nach der Abnahme.", time: "je rund 2 Wochen" },
+      { title: "Weiterentwicklung", text: "Du buchst feste Tage für neue Funktionen, Anpassungen an neue iOS-Versionen und das, was deine Nutzer melden. Drei Monate Mindestlaufzeit, danach monatlich kündbar.", time: "monatlich" },
+    ],
+    total: {
+      lead: "Eine erste Version liegt meist zwischen",
+      amount: "15.000 und 25.000\u00a0€",
+      note: "Darin sind Konzept und Bau enthalten. Den Festpreis bekommst du schriftlich, bevor ich anfange. Mein Angebot richtet sich an Unternehmen, alle Angaben verstehen sich zuzüglich Umsatzsteuer.",
+    },
+  },
+  other: {
+    title: "Du brauchst keine App, sondern weniger Handarbeit?",
+    text: "Ich automatisiere auch wiederkehrende Abläufe in Unternehmen, zum Beispiel Berichte.",
+    link: "Prozesse automatisieren",
   },
   familymanager: {
-    eyebrow: "Familie",
-    claim: "Abhaken statt Nachhaken.",
-    desc: "Mit FamilyManager arbeite ich daran, den Überblick im Familienalltag zu erleichtern. Auch dann, wenn die Familie in mehreren Haushalten lebt.",
+    title: "FamilyManager: in neun Monaten zur Version 3.0.",
+    text: "Aufgaben, Termine und Einkauf für Familien, auch über mehrere Haushalte hinweg. Entworfen, gebaut und veröffentlicht habe ich die App allein.",
+    timeline: [
+      { when: "3. Februar 2026", what: "die ersten Zeilen Code" },
+      { when: "16. Juli", what: "Version 2.1 im App Store" },
+      { when: "1. November", what: "Version 3.0 mit neuem Auftritt" },
+      { when: "Seitdem", what: "Updates im Mittwochs-Takt" },
+    ],
     link: "FamilyManager ansehen",
-    alt: "FamilyManager Heute-Ansicht",
+    alt: "Heute-Ansicht von FamilyManager",
   },
-  theraboard: {
-    eyebrow: "Therapiepraxen · in Erprobung",
-    claim: "Der Monatsabschluss. Auf dem iPad.",
-    desc: "TheraBoard bringt Abrechnung, Kasse und Kontoauszug zusammen. Für Physio- und Therapiepraxen, die wissen wollen, was nach Kosten übrig bleibt.",
-    link: "TheraBoard ansehen",
-  },
-  maison: {
-    eyebrow: "Pflege · in Vorbereitung",
-    claim: "Mein nächstes Projekt geht über Software hinaus.",
-    desc: "Mit MAISON BENCHRIS arbeite ich an einer Hautpflegemarke. Mein Ziel ist Pflege, die sich einfach in den Alltag einbauen lässt.",
-    link: "Zu MAISON BENCHRIS",
-  },
-  work: {
-    title: "Deine App. Von mir gebaut.",
-    lede: "Ich baue Apps im Auftrag, vom ersten Entwurf bis in den App Store. Bei mir hast du eine feste Ansprechperson: mich.",
-    steps: [
-      { title: "1 · Klären", text: "Wir sprechen über Idee und Umfang. Du bekommst ein schriftliches Festpreis-Angebot, bevor irgendetwas losgeht." },
-      { title: "2 · Bauen", text: "Ich baue die erste Version nativ fürs iPhone. Jede Woche landet ein neuer Stand über TestFlight auf deinem Gerät." },
-      { title: "3 · Veröffentlichen", text: "Ich begleite den Weg in den App Store und bleibe danach Ansprechperson." },
-    ],
-    cta: "App entwickeln lassen",
-    costLink: "Was kostet eine App?",
-  },
-  credo: {
-    sentence: "Alles, was ich baue, setzt im Alltag an.",
-    lead: "Lange habe ich vor allem gesehen, wie unterschiedlich meine Projekte sind. Erst mit der Hautpflegemarke fiel mir auf, was sie gemeinsam haben: Jedes hilft bei etwas, das immer wieder ansteht.",
+  apps: {
+    title: "Weitere Apps von mir.",
     items: [
-      { title: "Zusammenleben", text: "Wie eine Familie ihren Tag organisiert. Auch dann, wenn sie in mehreren Haushalten lebt." },
-      { title: "Wirtschaften", text: "Wie eine Therapiepraxis am Monatsende sieht, was übrig bleibt." },
-      { title: "Sich kümmern", text: "Wie Pflege in den Tag passt, ohne zur zusätzlichen Aufgabe zu werden." },
-      { title: "Bewegen", text: "Wie man beim Training dranbleibt, weil man sieht, was beim letzten Mal ging." },
+      { name: "TheraBoard", text: "Monatsabschluss für Therapiepraxen, auf dem iPad.", note: "Start im Januar 2027 geplant", href: "https://theraboard.de/" },
+      { name: "GymBo", text: "Trainingstagebuch fürs iPhone.", note: "Im App Store", href: "https://gymbo.benkohler.de/" },
     ],
-    outro: "",
   },
-  testimonials: {
-    title: "Was Nutzer sagen.",
-    stars: "5 von 5 Sternen",
-    source: "Bewertungen aus dem App Store",
+  quotes: {
+    title: "Das sagen andere.",
     items: [
-      { quote: "Es ist der beste Kalender seit der Erfindung von Apps. Er beinhaltet alle wichtigen Funktionen, ist nicht überladen mit unnützem Zeugs und der Entwickler ist jederzeit erreichbar und setzt Wünsche von Anwender in Windeseile um.", author: "Freddy221", app: "FamilyManager" },
-      { quote: "Nach vielen Versuchen mit doppelten Kalendern und geteilten Tabellen und Notizen fand unsere Patchworkfamilie diese App. Wir finden die Umsetzung Klasse und vor allem intuitiv.", author: "Fam.A.Felix", app: "FamilyManager" },
+      { quote: "„[…] der Entwickler ist jederzeit erreichbar und setzt Wünsche von Anwender in Windeseile um.“", author: "Freddy221 über FamilyManager, App Store" },
+      { quote: "„Wir finden die Umsetzung Klasse und vor allem intuitiv.“", author: "Fam.A.Felix über FamilyManager, App Store" },
     ],
   },
-  kept: {
-    title: "Läuft weiter.",
-    intro: "Beide Apps gibt es weiter. Fehler behebe ich, neue Funktionen kommen vorerst nicht.",
-    cards: [
-      { id: "gymbo", meta: "iPhone und Apple Watch", name: "GymBo", desc: "Trainingstagebuch: festhalten, was im Training passiert.", href: "https://gymbo.benkohler.de/" },
-      { meta: "macOS", name: "StarTune", desc: "Songs schneller favorisieren.", href: "https://startune.benkohler.de/" },
-    ],
-  },
-  extras: {
-    title: "Kleinere Projekte",
-    intro: "Experimente rund um Produktfeedback und Inhalte im Netz.",
-    cards: [
-      { meta: "Web · Beta", name: "RoadLight", desc: "Feedback, Voting und Roadmap an einem Ort.", href: "https://roadlight.pro/" },
-      { meta: "Chrome · Beta", name: "Chrome AI Filter", desc: "KI-Inhalte im Feed sichtbar machen.", href: "https://github.com/bnjkhr/Chrome_AI_filter" },
-    ],
-  },
-  journal: { title: "Was zwischen den Releases passiert.", allPosts: "Alle Beiträge", readPost: "Beitrag lesen" },
   about: {
-    title: "Ein bisschen mehr über mich.",
-    paragraphs: [
-      "Ich bin Ben, 44, und lebe in Ulm. Ich entwickle seit vielen Jahren Software, am liebsten Apps, die im Alltag wirklich helfen.",
-      "FamilyManager ist aus unserem Patchwork-Alltag entstanden: vier Familien, sechs Kinder und ein Kalender, der für alle passen muss. Beim Innovation-Pitch der IHK Ulm hat die App den zweiten Platz gemacht.",
+    title: "Du sprichst immer mit mir.",
+    text: "Ich lebe in Ulm und arbeite bundesweit. Entwurf, Entwicklung und Veröffentlichung kommen von mir.",
+  },
+  faq: {
+    title: "Fragen und Antworten.",
+    items: [
+      { q: "Wie lange dauert eine erste Version?", a: "Meist 4 bis 6 Wochen nach dem Konzept. Den genauen Plan bekommst du, bevor du den Bau beauftragst." },
+      { q: "Was brauchst du von mir?", a: "Eine Person, die entscheiden darf und jede Woche etwa eine Stunde für Rückmeldungen hat. Dazu deine Inhalte und ein Entwicklerkonto bei Apple auf deinen Namen. Beim Einrichten helfe ich dir." },
+      { q: "Wem gehört der Code?", a: "Dir. Mit der Bezahlung einer Etappe bekommst du die ausschließlichen Nutzungsrechte daran. Du erhältst den Quellcode mit einer Beschreibung, und die App läuft in deinem App-Store-Konto." },
+      { q: "Was passiert nach dem Launch?", a: "Vier Wochen Betreuung sind dabei: Ich beantworte Fragen, beobachte Abstürze und passe Kleinigkeiten an. Deine gesetzlichen Rechte bei Mängeln gelten unabhängig davon. Danach entscheidest du, ob ich weiterentwickle." },
+      { q: "Was kostet die Weiterentwicklung?", a: "Du buchst feste Tage im Monat. Den Preis nenne ich dir im Angebot, er hängt davon ab, wie viel du vorhast. Für größere Funktionen bekommst du eine eigene Etappe zum Festpreis." },
+      { q: "Warum kostet das Konzept Geld?", a: "Im Konzept wird entschieden, was die App kann und was sie kostet. Das ist Arbeit, und das Ergebnis gehört dir." },
+      { q: "Baust du auch für Android?", a: "Auf Anfrage. Mein Schwerpunkt sind iPhone, iPad und Mac. Den passenden Weg klären wir im Erstgespräch." },
     ],
-    pressHeading: "Presse und Podcasts",
-    press: [
-      { label: "ulm-news.de · Dezember 2026", title: "FamilyManager – ein StartUp aus Ulm, das Furore macht", href: "https://www.ulm-news.de/news/familymanager-ein-startup-aus-ulm-das-furore-macht/" },
-      { label: "Zu Gast im Podcast", title: "Happy Bootstrapping · Wie FamilyManager entstanden ist", href: "https://happy-bootstrapping.de/ben-kohler-familymanager-familien-app-neben-dem-vollzeitjob-184/" },
+  },
+  inquiry: {
+    title: "Erzähl mir von deiner App.",
+    lead: "Ich melde mich innerhalb von zwei Werktagen mit einem Termin für unser Gespräch. Es dauert 30 Minuten und kostet nichts.",
+    leadVacation: "Ich bin im Urlaub und melde mich ab 11. Januar mit einem Termin für unser Gespräch. Es dauert 30 Minuten und kostet nichts.",
+    messageLabel: "Was soll die App können, und für wen ist sie?",
+    messageError: "Schreib mir ein, zwei Sätze zu deiner App.",
+    choiceLegend: "Welches Budget hast du eingeplant?",
+    choices: [
+      { value: "unter-15000", label: "unter 15.000\u00a0€" },
+      { value: "15000-25000", label: "15.000 bis 25.000\u00a0€" },
+      { value: "ueber-25000", label: "über 25.000\u00a0€" },
+      { value: "offen", label: "Weiß ich noch nicht" },
     ],
+    defaultChoice: "offen",
+  },
+  contactLine: {
+    text: "Du hast eine Frage zu einer meiner Apps oder ein anderes Anliegen? ",
+    link: "Schreib mir hier.",
   },
 };
 
 const en: HomeStrings = {
   seo: {
-    title: "Ben Kohler · iOS developer from Ulm, Germany",
-    description: "Ben Kohler from Ulm, Germany, builds apps for iPhone and iPad, including FamilyManager and TheraBoard, and is building the skincare brand MAISON BENCHRIS. Also for clients.",
-    rssTitle: "Ben Kohler Blog",
+    title: "Ben Kohler · App developer from Ulm, Germany",
+    description: "Ben Kohler from Ulm, Germany, builds apps for iPhone, iPad and Mac, from the first sketch to the App Store. First the concept, then the app. The intro call costs nothing.",
   },
   jsonLd: {
     jobTitle: "iOS developer",
     knowsAbout: ["iOS app development", "Swift", "SwiftUI", "App Store", "TestFlight"],
     inLanguage: "en",
   },
+  nav: { plan: "Process and pricing", projects: "Projects", faq: "Questions", inquiry: "Intro call" },
   hero: {
-    title: "Apps for everyday life.",
-    lede: "I'm Ben, an iOS developer from Ulm, Germany. I build my own apps and, on request, yours, at a fixed price.",
-    cta: "Request a free intro call",
-    ctaProjects: "See the projects",
-    portraitAlt: "Ben Kohler, product developer from Ulm, Germany",
+    titleLines: ["Your app.", "Built by me."],
+    lede: "I'm Ben, an app developer from Ulm, Germany. I build apps for iPhone, iPad and Mac, from the first sketch to the App Store.",
+    cta: "Request an intro call",
+    secondary: "Process and pricing",
+    portraitAlt: "Ben Kohler, app developer from Ulm, Germany",
   },
   stats: {
     label: "Ben Kohler in numbers",
     items: [
-      { value: "26 years", label: "of experience, building software since September 2000" },
-      { value: "4,000+", label: "users across all my apps" },
-      { value: "1,200+", label: "households organize themselves with FamilyManager" },
+      { value: "26 years", label: "of experience, I've been developing software since September 2000" },
       { value: "40+", label: "app updates in the last 12 months" },
+      { value: "1,700+", label: "accounts in my app FamilyManager" },
     ],
+  },
+  fit: {
+    title: "Are we a good fit?",
+    yesLead: "I'm the right person for you if",
+    yes: "you're founding a company or running a small one, know which problem your app solves and for whom, and have set aside time and budget for a first version.",
+    noLead: "I'm not the right person if",
+    no: "you're looking for the cheapest provider, want a game, or need the app finished in two weeks.",
+    cta: "Request an intro call",
+    after: "30 minutes, free of charge. After that you get a written proposal within two working days.",
+    afterVacation: "30 minutes, free of charge. I'm on vacation and will reply from 11 January. After the call you get a written proposal.",
+  },
+  plan: {
+    title: "First the concept, then the app.",
+    sub: "You decide after every step whether to continue.",
+    items: [
+      { title: "Concept", text: "You get a clickable prototype of the most important screens, the scope of the first version and a fixed price for each stage. The result is yours, even if you build with someone else afterwards.", time: "about 1 week" },
+      { title: "Built in stages", text: "Each stage ends with a result you test on your own iPhone. A new build arrives through TestFlight every week. You pay half at the start and half after acceptance.", time: "about 2 weeks each" },
+      { title: "Ongoing development", text: "You book fixed days for new features, adjustments to new iOS versions and whatever your users report. Three-month minimum term, then cancellable monthly.", time: "monthly" },
+    ],
+    total: {
+      lead: "A first version usually costs",
+      amount: "€15,000 to €25,000",
+      note: "Concept and build are included. You get the fixed price in writing before I start. My offer is aimed at businesses, and all figures are plus VAT.",
+    },
+  },
+  other: {
+    title: "Do you need less manual work rather than an app?",
+    text: "I also automate recurring processes in companies, for example reports.",
+    link: "Automate processes",
   },
   familymanager: {
-    eyebrow: "Family",
-    claim: "Checked off. Not chased.",
-    desc: "With FamilyManager I'm working on making it easier to keep track of family life, even when the family lives in more than one household.",
+    title: "FamilyManager: version 3.0 in nine months.",
+    text: "Tasks, appointments and shopping for families, including across several households. I designed, built and released the app on my own.",
+    timeline: [
+      { when: "3 February 2026", what: "the first lines of code" },
+      { when: "16 July", what: "version 2.1 in the App Store" },
+      { when: "1 November", what: "version 3.0 with a new look" },
+      { when: "Since then", what: "updates every Wednesday" },
+    ],
     link: "See FamilyManager",
-    alt: "FamilyManager Today view",
+    alt: "The Today view of FamilyManager",
   },
-  theraboard: {
-    eyebrow: "Therapy practices · pilot phase",
-    claim: "The monthly close. On the iPad.",
-    desc: "TheraBoard brings billing, cash register and bank statement together. For physiotherapy and therapy practices that want to know what is left after costs. The app is in German.",
-    link: "See TheraBoard (in German)",
-  },
-  maison: {
-    eyebrow: "Skincare · coming soon",
-    claim: "My next project goes beyond software.",
-    desc: "With MAISON BENCHRIS I'm working on a skincare brand. My goal is skincare that fits easily into everyday life.",
-    link: "Go to MAISON BENCHRIS",
-  },
-  work: {
-    title: "Your app. Built by me.",
-    lede: "I build apps on commission, from the first sketch to the App Store. With me you have one fixed point of contact: me.",
-    steps: [
-      { title: "1 · Clarify", text: "We talk about your idea and scope. You get a written fixed-price quote before anything starts." },
-      { title: "2 · Build", text: "I build the first version natively for the iPhone. Every week a new build lands on your device through TestFlight." },
-      { title: "3 · Launch", text: "I take you through the App Store release and stay your point of contact afterwards." },
-    ],
-    cta: "Hire an app developer",
-    costLink: "What does an app cost?",
-  },
-  credo: {
-    sentence: "Everything I build starts from everyday life.",
-    lead: "For a long time I mostly saw how different my projects are. Only with the skincare brand did I notice what they have in common: each one helps with something that comes up again and again.",
+  apps: {
+    title: "More apps by me.",
     items: [
-      { title: "Living together", text: "How a family organises its day, even when it lives in more than one household." },
-      { title: "Running a practice", text: "How a therapy practice sees at the end of the month what is left." },
-      { title: "Taking care", text: "How skincare fits into the day without turning into one more chore." },
-      { title: "Moving", text: "How you stick with training because you can see what worked last time." },
+      { name: "TheraBoard", text: "Month-end closing for therapy practices, on the iPad.", note: "Launch planned for January 2027. The app is in German.", href: "https://theraboard.de/" },
+      { name: "GymBo", text: "Workout log for the iPhone.", note: "In the App Store", href: "https://gymbo.benkohler.de/" },
     ],
-    outro: "",
   },
-  testimonials: {
-    title: "What users say.",
-    stars: "5 out of 5 stars",
-    source: "App Store reviews, translated from German",
+  quotes: {
+    title: "What others say.",
     items: [
-      { quote: "It's the best calendar since apps were invented. It has all the important features, isn't cluttered with useless stuff, and the developer is always reachable and implements users' wishes in no time.", author: "Freddy221", app: "FamilyManager" },
-      { quote: "After many attempts with duplicate calendars and shared spreadsheets and notes, our blended family found this app. We think it's well done and, above all, intuitive.", author: "Fam.A.Felix", app: "FamilyManager" },
+      { quote: "“[…] the developer is always reachable and implements users' wishes in no time.”", author: "Freddy221 on FamilyManager, App Store, translated from German" },
+      { quote: "“We think it's well done and, above all, intuitive.”", author: "Fam.A.Felix on FamilyManager, App Store, translated from German" },
     ],
   },
-  kept: {
-    title: "Still running.",
-    intro: "Both apps are still available. I fix bugs, but new features are on hold for now.",
-    cards: [
-      { id: "gymbo", meta: "iPhone and Apple Watch", name: "GymBo", desc: "Workout journal: keep track of what happens in your workouts.", href: "https://gymbo.benkohler.de/" },
-      { meta: "macOS", name: "StarTune", desc: "Favourite songs faster.", href: "https://startune.benkohler.de/" },
-    ],
-  },
-  extras: {
-    title: "Smaller projects",
-    intro: "Experiments around product feedback and content on the web.",
-    cards: [
-      { meta: "Web · Beta", name: "RoadLight", desc: "Feedback, voting and roadmap in one place.", href: "https://roadlight.pro/" },
-      { meta: "Chrome · Beta", name: "Chrome AI Filter", desc: "Make AI-generated content visible in your feed.", href: "https://github.com/bnjkhr/Chrome_AI_filter" },
-    ],
-  },
-  journal: { title: "What happens between releases.", allPosts: "All posts", readPost: "Read the post" },
   about: {
-    title: "A little more about me.",
-    paragraphs: [
-      "I'm Ben, 44, and I live in Ulm, Germany. I've been building software for many years, and I like best building apps that really help in everyday life.",
-      "FamilyManager grew out of our blended-family life: four families, six kids and one calendar that has to work for everyone. At the IHK Ulm innovation pitch, the app took second place.",
+    title: "You always talk to me.",
+    text: "I live in Ulm, Germany, and work with clients across the country. Design, development and release all come from me.",
+  },
+  faq: {
+    title: "Questions and answers.",
+    items: [
+      { q: "How long does a first version take?", a: "Usually 4 to 6 weeks after the concept. You get the detailed plan before you commission the build." },
+      { q: "What do you need from me?", a: "One person who can make decisions and has about an hour a week for feedback. Plus your content and an Apple developer account in your name. I'll help you set it up." },
+      { q: "Who owns the code?", a: "You do. When you pay for a stage, you receive the exclusive usage rights to it. You get the source code with a description, and the app runs in your App Store account." },
+      { q: "What happens after launch?", a: "Four weeks of support are included: I answer questions, watch for crashes and adjust small things. Your statutory rights in case of defects apply regardless. After that you decide whether I keep developing." },
+      { q: "What does ongoing development cost?", a: "You book fixed days each month. I tell you the price in the proposal; it depends on how much you plan. For larger features you get a stage of its own at a fixed price." },
+      { q: "Why does the concept cost money?", a: "The concept is where we decide what the app does and what it costs. That is work, and the result is yours." },
+      { q: "Do you build for Android too?", a: "On request. My focus is iPhone, iPad and Mac. We'll work out the right approach in the intro call." },
     ],
-    pressHeading: "Press and podcasts",
-    press: [
-      { label: "ulm-news.de · December 2026 (in German)", title: "FamilyManager – ein StartUp aus Ulm, das Furore macht", href: "https://www.ulm-news.de/news/familymanager-ein-startup-aus-ulm-das-furore-macht/" },
-      { label: "Guest on the podcast (in German)", title: "Happy Bootstrapping · How FamilyManager came about", href: "https://happy-bootstrapping.de/ben-kohler-familymanager-familien-app-neben-dem-vollzeitjob-184/" },
+  },
+  inquiry: {
+    title: "Tell me about your app.",
+    lead: "I'll get back to you within two working days with a time for our call. It takes 30 minutes and costs nothing.",
+    leadVacation: "I'm on vacation and will reply from 11 January with a time for our call. It takes 30 minutes and costs nothing.",
+    messageLabel: "What should the app do, and who is it for?",
+    messageError: "Write me a sentence or two about your app.",
+    choiceLegend: "What budget have you set aside?",
+    choices: [
+      { value: "unter-15000", label: "under €15,000" },
+      { value: "15000-25000", label: "€15,000 to €25,000" },
+      { value: "ueber-25000", label: "over €25,000" },
+      { value: "offen", label: "I don't know yet" },
     ],
+    defaultChoice: "offen",
+  },
+  contactLine: {
+    text: "Do you have a question about one of my apps, or something else on your mind? ",
+    link: "Write to me here.",
   },
 };
 
