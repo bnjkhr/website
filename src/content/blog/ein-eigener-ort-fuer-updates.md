@@ -14,6 +14,6 @@ newsletterPreview: "Neuigkeiten zu meinen Produkten gibt es künftig direkt auf 
 
 Künftig erscheinen Neuigkeiten zu meinen Produkten direkt hier auf meiner Website. Nicht nur fertige Releases, sondern auch Entscheidungen, Umwege und Dinge, die ich beim Entwickeln lerne.
 
-Im Mittelpunkt stehen FamilyManager, Track4Kids, GymBo und die weiteren Produkte, an denen ich arbeite. Der Blog ist der dauerhafte Ort für diese Beiträge. Wer nichts verpassen möchte, kann sich per E-Mail benachrichtigen lassen oder den RSS-Feed abonnieren.
+Im Mittelpunkt stehen FamilyManager, GymBo und die weiteren Produkte, an denen ich arbeite. Der Blog ist der dauerhafte Ort für diese Beiträge. Wer nichts verpassen möchte, kann sich per E-Mail benachrichtigen lassen oder den RSS-Feed abonnieren.
 
 Der bisherige Newsletter zieht Schritt für Schritt von Substack hierher um. Alte Beiträge folgen, sobald Inhalte, Bilder und Links sauber übernommen sind.
