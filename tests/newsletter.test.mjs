@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import {
   CONSENT_VERSION,
@@ -746,4 +747,96 @@ test("token endpoint reports its errors in the requested language", async () => 
 
   assert.equal(response.statusCode, 405);
   assert.equal(JSON.parse(response.body).message, "This address only accepts GET requests.");
+});
+
+const requestChecklist = (fields = {}) => callHandler(subscribeHandler, {
+  method: "POST",
+  body: { email, checklist: "1", formToken: formTokenAged(10), ...fields },
+});
+
+test("checklist request sends one mail with the PDF and no confirmation mail", async () => {
+  await withConfiguredApi({}, async (calls) => {
+    const response = await requestChecklist();
+
+    assert.equal(response.statusCode, 200);
+    const mails = emailsSent(calls);
+    assert.equal(mails.length, 1);
+    const mail = mails[0].body;
+    assert.equal(mail.to, email);
+    assert.equal(mail.subject, "Deine Checkliste: Was kostet meine App?");
+    assert.equal(mail.reply_to, "owner@example.com");
+    assert.equal(mail.attachments.length, 1);
+    assert.equal(mail.attachments[0].filename, "Checkliste-Was-kostet-meine-App.pdf");
+    assert.equal(Buffer.from(mail.attachments[0].content, "base64").subarray(0, 5).toString(), "%PDF-");
+    // Resend tracks clicks on links, which this mail has no consent for.
+    assert.doesNotMatch(mail.html + mail.text, /<a |https?:/);
+  });
+});
+
+test("checklist request sends the English mail and file", async () => {
+  const attachments = [];
+  for (const lang of ["de", "en"]) {
+    await withConfiguredApi({}, async (calls) => {
+      await requestChecklist({ lang });
+      attachments.push(emailsSent(calls)[0].body.attachments[0]);
+    });
+  }
+  assert.equal(attachments[1].filename, "Checklist-What-will-my-app-cost.pdf");
+  assert.notEqual(attachments[0].content, attachments[1].content);
+});
+
+test("checklist request with the newsletter box adds the confirmation mail", async () => {
+  await withConfiguredApi({}, async (calls) => {
+    const response = await requestChecklist({ newsletter: "1" });
+
+    assert.equal(response.statusCode, 200);
+    assert.match(response.body, /zweite E-Mail/);
+    const mails = emailsSent(calls).map(({ body }) => body);
+    assert.equal(mails.length, 2);
+    assert.ok(mails[0].attachments);
+    assert.equal(mails[1].subject, "Bitte bestätige dein Blog-Abo");
+    assert.equal(mails[1].attachments, undefined);
+  });
+});
+
+test("checklist request passes the same checks as the signup", async () => {
+  await withConfiguredApi({}, async (calls) => {
+    assert.equal((await requestChecklist({ formToken: "" })).statusCode, 400);
+    assert.equal((await requestChecklist({ email: "not-an-email" })).statusCode, 400);
+    assert.equal((await requestChecklist({ website: "spam" })).statusCode, 200);
+    assert.equal(calls.length, 0);
+  });
+});
+
+test("checklist request reports a failed delivery, but not when only the newsletter mail fails", async () => {
+  const failed = [422, { statusCode: 422, name: "validation_error", message: "Invalid from address." }];
+  await withConfiguredApi({ "POST /emails": failed }, async (calls) => {
+    const response = await requestChecklist({ newsletter: "1" });
+    assert.equal(response.statusCode, 502);
+    assert.match(response.body, /Checkliste konnte nicht/);
+    assert.equal(emailsSent(calls).length, 1);
+  });
+  await withConfiguredApi({ "POST /emails": (call) => (call.body.attachments ? [200, {}] : failed) }, async () => {
+    const response = await requestChecklist({ newsletter: "1" });
+    assert.equal(response.statusCode, 200);
+    assert.match(response.body, /Anmeldung zum Newsletter hat nicht geklappt/);
+  });
+});
+
+test("checklist mails use one key per address, language and day", async () => {
+  const keys = [];
+  for (const lang of ["de", "de", "en"]) {
+    await withConfiguredApi({}, async (calls) => {
+      await requestChecklist({ lang });
+      keys.push(emailsSent(calls)[0].idempotencyKey);
+    });
+  }
+  assert.equal(keys[0], keys[1]);
+  assert.notEqual(keys[0], keys[2]);
+});
+
+test("the deployment bundles the checklist in every language", () => {
+  const { functions } = JSON.parse(readFileSync("vercel.json", "utf8"));
+  assert.equal(functions["api/newsletter-subscribe.js"].includeFiles, "lib/checklist/*.pdf");
+  for (const lang of ["de", "en"]) assert.ok(existsSync(`lib/checklist/${lang}.pdf`), lang);
 });

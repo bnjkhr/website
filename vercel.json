@@ -843,6 +843,11 @@
       ]
     }
   ],
+  "functions": {
+    "api/newsletter-subscribe.js": {
+      "includeFiles": "lib/checklist/*.pdf"
+    }
+  },
   "ignoreCommand": "sh scripts/vercel-ignore-build.sh",
   "headers": [
     {
