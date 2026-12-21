@@ -42,11 +42,11 @@ function confirmationMail(email, lang, from, confirmationUrl) {
     replyTo: process.env.NEWSLETTER_REPLY_TO || undefined,
     subject: mail.subject,
     text: mail.text(confirmationUrl),
-    html: `<div lang="${lang}" style="max-width:620px;margin:0 auto;padding:32px 20px;font-family:Arial,sans-serif;color:#162019;line-height:1.6">
-      <h1 style="font-size:30px;line-height:1.15">${mail.heading}</h1>
+    html: `<div lang="${lang}" style="max-width:620px;margin:0 auto;padding:32px 20px;font-family:Arial,sans-serif;font-size:16px;color:#1d1d1f;line-height:1.6">
+      <h1 style="font-size:28px;line-height:1.15;letter-spacing:-.02em">${mail.heading}</h1>
       <p>${mail.intro}</p>
-      <p style="margin:28px 0"><a href="${safeUrl}" style="display:inline-block;padding:13px 18px;border-radius:10px;background:#162019;color:#fff;text-decoration:none;font-weight:700">${mail.button}</a></p>
-      <p style="font-size:13px;color:#5c685f">${mail.footnote}</p>
+      <p style="margin:28px 0"><a href="${safeUrl}" style="display:inline-block;padding:13px 24px;border-radius:99px;background:#0071e3;color:#fff;text-decoration:none;font-weight:700">${mail.button}</a></p>
+      <p style="font-size:13px;color:#5c5c61">${mail.footnote}</p>
     </div>`,
   };
 }
