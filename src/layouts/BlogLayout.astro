@@ -1,5 +1,6 @@
 ---
 import "../styles/blog.css";
+import Footer from "../components/Footer.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import { OG_LOCALE, otherLang, pagePath, ui, type Lang } from "../i18n";
 
@@ -89,11 +90,11 @@ const pageTitle = title === t.blog.title ? "Blog · Ben Kohler" : `${title} · B
       <div class="shell nav__inner">
         <a class="brand" href={home}><span class="brand__mark" aria-hidden="true"></span><span>Ben Kohler<span class="brand__sub"> | Digital Services</span></span></a>
         <div class="nav__links">
-          <a href={`${home}#produkte`}>{t.nav.projects}</a>
+          <a href={`${home}#projekte`}>{t.nav.projects}</a>
           <a class="nav__hire" href={current(pagePath("hire", lang)) ? "#anfrage" : pagePath("hire", lang)} aria-current={current(pagePath("hire", lang))}><span class="nav__long">{t.nav.hire}</span><span class="nav__short">{t.nav.hireShort}</span></a>
+          <a href={pagePath("processes", lang)} aria-current={current(pagePath("processes", lang))}>{t.nav.processes}</a>
           <a href={pagePath("blog", lang)} aria-current={current(pagePath("blog", lang))}>{t.nav.blog}</a>
-          <a href={`${home}#about`}>{t.nav.about}</a>
-          <a class="nav__mail" href={`${home}#kontakt`}>{t.nav.contact}</a>
+          <a class="nav__mail" href={pagePath("contact", lang)} aria-current={current(pagePath("contact", lang))}>{t.nav.contact}</a>
           <LangSwitch lang={lang} currentPath={canonicalPath} alternatePath={alternatePath} />
         </div>
       </div>
@@ -101,20 +102,7 @@ const pageTitle = title === t.blog.title ? "Blog · Ben Kohler" : `${title} · B
     <main class="blog-main" id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="footer">
-      <div class="shell footer__inner">
-        <span>{t.footer.copyright}</span>
-        <div class="footer__links">
-          <a href={pagePath("cost", lang)}>{t.footer.cost}</a>
-          <a href={pagePath("ulm", lang)}>{t.footer.ulm}</a>
-          {/* Impressum und Datenschutz sind rechtsverbindlich und nur auf Deutsch vorhanden. */}
-          <a href="/impressum.html" hreflang={lang === "en" ? "de" : undefined}>{t.footer.imprint}</a>
-          <a href="/datenschutz.html" hreflang={lang === "en" ? "de" : undefined}>{t.footer.privacy}</a>
-          <button type="button" data-cookie-einstellungen hidden>{t.footer.cookies}</button>
-          <a href={pagePath("rss", lang)}>{t.footer.rss}</a>
-        </div>
-      </div>
-    </footer>
+    <Footer lang={lang} />
     {measure && <script is:inline src="/js/messung.js" defer></script>}
   </body>
 </html>

@@ -21,13 +21,15 @@ There's no code at the start, just a question: what does the app have to do to s
 
 That's why I offer the first conversation for free. I ask questions, you tell me about your idea. At the end there's a list: this goes into the first version, this comes later.
 
-## 2. The quote
+## 2. The concept
 
-The list becomes a written quote: what will be built, what it costs, when it will be done. With me, that's a fixed price. What determines the price, I've written down in the [cost guide](/en/app-development-cost/).
+After the call you get a written proposal for the concept. The concept is paid and takes about a week. After that you have a clickable prototype of the most important screens, the scope of the first version, a schedule and a fixed price for each stage. The result is yours, even if you build with someone else afterwards. What determines the price, I've written down in the [cost guide](/en/app-development-cost/).
 
-What matters is that the quote says **what** will be built. A price without a scope isn't a commitment.
+What matters is that it's in writing **what** will be built. A price without a scope isn't a commitment.
 
-## 3. Development in small steps
+## 3. Building in stages
+
+I build in stages of about two weeks. Each stage ends with a result you test. You pay half at the start and half after acceptance.
 
 I don't build in secret and then present the result at the end. Every week I deliver a new build to your iPhone via TestFlight. TestFlight is Apple's way of distributing test versions of an app before it's in the store.
 

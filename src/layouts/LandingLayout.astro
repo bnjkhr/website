@@ -1,0 +1,80 @@
+---
+// Gemeinsames Gerüst der Landingpages (Startseite, „Prozesse automatisieren“): Kopf mit allen
+// Metadaten, Navigation mit Sprachumschalter, Fußzeile. Der Inhalt kommt über den Slot.
+import "../styles/landing.css";
+import Footer from "../components/Footer.astro";
+import LangSwitch from "../components/LangSwitch.astro";
+import type { NavItem } from "../i18n/landing";
+import { OG_LOCALE, otherLang, pagePath, ui, type PageKey, type Lang } from "../i18n";
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  /** Schlüssel in PAGES: bestimmt canonical, hreflang und den Sprachumschalter. */
+  page: PageKey;
+  /** Knöpfe der Navigation; der letzte ist die Hauptaktion und bleibt auch auf schmalen Bildschirmen sichtbar. */
+  nav: NavItem[];
+  /** Objekte für den @graph der strukturierten Daten. */
+  structuredData: Record<string, unknown>[];
+}
+
+const { title, description, lang, page, nav, structuredData } = Astro.props;
+const t = ui[lang];
+const origin = "https://benkohler.de";
+const absolute = (path: string) => new URL(path, origin).href;
+const path = pagePath(page, lang);
+const socialImage = absolute("/images/og-default.png");
+const graph = { "@context": "https://schema.org", "@graph": structuredData };
+---
+
+<!doctype html>
+<html lang={lang}>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={description}>
+    <meta name="theme-color" content="#fbfbfd">
+    <meta name="google-site-verification" content="BTTiqd4pViSqZN7GCZwKtEMVipfOYplPx7w8ON70AGk" />
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href={absolute(path)}>
+    <link rel="alternate" hreflang="de" href={absolute(pagePath(page, "de"))}>
+    <link rel="alternate" hreflang="en" href={absolute(pagePath(page, "en"))}>
+    <link rel="alternate" hreflang="x-default" href={absolute(pagePath(page, "de"))}>
+    <link rel="alternate" type="application/rss+xml" title={t.blog.rssTitle} href={absolute(pagePath("rss", lang))}>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <title>{title}</title>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content={absolute(path)}>
+    <meta property="og:site_name" content="Ben Kohler">
+    <meta property="og:locale" content={OG_LOCALE[lang]}>
+    <meta property="og:image" content={socialImage}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={socialImage}>
+    <script type="application/ld+json" set:html={JSON.stringify(graph)}></script>
+    <script is:inline src="/js/urlaub.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <nav class="nav" aria-label={t.nav.label}>
+        <div class="shell nav__inner">
+            <a class="brand" href={pagePath("home", lang)}><img src="/logo/zeichen.svg" width="22" height="22" alt="">Ben Kohler</a>
+            <div class="nav__links">
+                {nav.map((item, index) => <a class:list={{ nav__cta: index === nav.length - 1 }} href={item.href}>{item.label}</a>)}
+                <LangSwitch lang={lang} currentPath={path} alternatePath={pagePath(page, otherLang(lang))} />
+            </div>
+        </div>
+    </nav>
+    <main id="main" tabindex="-1">
+        <slot />
+    </main>
+    <Footer lang={lang} />
+    <script is:inline src="/js/messung.js" defer></script>
+</body>
+</html>

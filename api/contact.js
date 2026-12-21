@@ -8,11 +8,12 @@ import {
   sendStatus,
   verifyFormToken,
 } from "../lib/newsletter.js";
-import { cleanSource, contactMail, singleLine } from "../lib/contact.js";
+import { BUDGETS, cleanChoice, cleanSource, contactMail, FREQUENCIES, singleLine } from "../lib/contact.js";
 import { messages, requestLang } from "../lib/i18n.js";
 
 const TOPICS = {
   projekt: "App-Projekt anfragen",
+  prozesse: "Prozesse automatisieren",
   feedback: "Frage oder Feedback zu einer App",
   sonstiges: "Sonstiges",
 };
@@ -144,6 +145,8 @@ export default async function handler(req, res) {
     topicLabel: TOPICS[topic],
     message,
     source: cleanSource(body.source),
+    budget: cleanChoice(BUDGETS, body.budget),
+    frequency: cleanChoice(FREQUENCIES, body.frequency),
   }));
 
   if (limited) {

@@ -1,0 +1,22 @@
+---
+import BlogLayout from "../layouts/BlogLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { otherLang, pagePath, ui, type Lang } from "../i18n";
+
+interface Props {
+    lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+---
+
+<BlogLayout
+    title={t.seoTitle}
+    description={t.seoDescription}
+    lang={lang}
+    canonicalPath={pagePath("contact", lang)}
+    alternatePath={pagePath("contact", otherLang(lang))}
+>
+    <ContactForm lang={lang} asPage />
+</BlogLayout>

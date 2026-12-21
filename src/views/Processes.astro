@@ -1,0 +1,148 @@
+---
+// Seite „Prozesse automatisieren“: wiederkehrende Abläufe in Unternehmen, mit KI wo sie hilft.
+// Alle Texte stehen in src/i18n/processes.ts, gemeinsame Teile in LandingLayout und den Komponenten.
+import FaqSection from "../components/FaqSection.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import PlanSection from "../components/PlanSection.astro";
+import LandingLayout from "../layouts/LandingLayout.astro";
+import { blogPostPath, pagePath, type Lang } from "../i18n";
+import { processesStrings } from "../i18n/processes";
+
+interface Props {
+    lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = processesStrings[lang];
+const origin = "https://benkohler.de";
+const pageUrl = `${origin}${pagePath("processes", lang)}`;
+
+const structuredData = [
+    {
+        "@type": "Service",
+        "name": t.jsonLd.serviceName,
+        "description": t.seo.description,
+        "url": pageUrl,
+        "inLanguage": t.jsonLd.inLanguage,
+        "provider": { "@id": "https://benkohler.de/#person" },
+    },
+    {
+        "@type": "FAQPage",
+        "inLanguage": t.jsonLd.inLanguage,
+        "mainEntity": t.faq.items.map((item) => ({
+            "@type": "Question",
+            "name": item.q,
+            "acceptedAnswer": { "@type": "Answer", "text": item.a },
+        })),
+    },
+    {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": t.jsonLd.breadcrumbHome, "item": `${origin}${pagePath("home", lang)}` },
+            { "@type": "ListItem", "position": 2, "name": t.jsonLd.serviceName, "item": pageUrl },
+        ],
+    },
+];
+
+const nav = [
+    { href: "#ablauf", label: t.nav.plan },
+    { href: "#fragen", label: t.nav.faq },
+    { href: pagePath("home", lang), label: t.nav.apps },
+    { href: "#anfrage", label: t.nav.inquiry },
+];
+---
+
+<LandingLayout title={t.seo.title} description={t.seo.description} lang={lang} page="processes" nav={nav} structuredData={structuredData}>
+    <header class="hero">
+        <div class="shell">
+            <div>
+                <h1>{t.hero.title}</h1>
+                <p class="lede">{t.hero.lede}</p>
+                <div class="actions">
+                    <a class="btn" href="#anfrage">{t.hero.cta}</a>
+                    <a class="link" href="#ablauf">{t.hero.secondary}</a>
+                </div>
+            </div>
+            <div class="flow">
+                <h2>{t.flow.title}</h2>
+                <p>{t.flow.note}</p>
+                <ol>
+                    {t.flow.steps.map((step) => (
+                        <li class:list={{ flow__dropped: step.kind === "dropped", flow__ai: step.kind === "ai" }}><b>{step.title}</b><span>{step.note}</span></li>
+                    ))}
+                </ol>
+            </div>
+        </div>
+    </header>
+
+    <section class="gray" aria-labelledby="signs-title">
+        <div class="shell">
+            <h2 id="signs-title">{t.signs.title}</h2>
+            <ul class="signs">
+                {t.signs.items.map((item) => <li>{item}</li>)}
+            </ul>
+        </div>
+    </section>
+
+    <section aria-labelledby="ways-title">
+        <div class="shell">
+            <h2 id="ways-title">{t.ways.title}</h2>
+            <p class="sub">{t.ways.sub}</p>
+            <dl class="ways">
+                {t.ways.items.map((item) => <div><dt>{item.term}</dt><dd>{item.text}</dd></div>)}
+            </dl>
+        </div>
+    </section>
+
+    <PlanSection id="ablauf" gray copy={t.plan} />
+
+    <section class="me" aria-labelledby="me-title">
+        <div class="shell">
+            <img src="/images/ben-profile.webp" width="600" height="800" alt={t.me.imageAlt} loading="lazy">
+            <div>
+                <h2 id="me-title">{t.me.title}</h2>
+                {t.me.paragraphs.map((text) => <p class="sub">{text}</p>)}
+                <a class="link" href={blogPostPath(t.me.linkPost, lang)}>{t.me.link}</a>
+            </div>
+        </div>
+    </section>
+
+    <FaqSection copy={t.faq} />
+
+    <InquiryForm lang={lang} topic="prozesse" choiceName="frequency" copy={t.inquiry} />
+</LandingLayout>
+
+<style>
+    .hero .shell { grid-template-columns: 1.15fr .85fr; }
+    h1 { font-size: clamp(2.35rem, 4.7vw, 4.1rem); letter-spacing: -.05em; line-height: 1; }
+
+    .flow { padding: clamp(22px, 2.6vw, 32px); border-radius: 32px; background: var(--gray); }
+    .flow h2 { font-size: 1.4rem; letter-spacing: -.035em; }
+    .flow > p { margin-top: 4px; color: var(--muted); font-size: .95rem; }
+    .flow ol { margin-top: 18px; }
+    .flow li { padding: 14px 0; border-top: 1px solid var(--rule); }
+    .flow li:last-child { padding-bottom: 0; }
+    .flow b { display: block; font-weight: 600; }
+    .flow li span { display: block; margin-top: 2px; color: var(--muted); font-size: .95rem; }
+    .flow__dropped b { color: var(--muted); text-decoration: line-through; }
+    .flow__ai span { color: #0058b0; }
+
+    .signs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 5vw, 72px); margin-top: clamp(28px, 4vw, 48px); }
+    .signs li { padding: 24px 0; border-top: 1px solid var(--rule); font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.4; letter-spacing: -.02em; text-wrap: pretty; }
+
+    .ways { margin-top: clamp(36px, 5vw, 60px); }
+    .ways div { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px clamp(20px, 4vw, 56px); padding: 28px 0; border-top: 1px solid var(--rule); }
+    .ways dt { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
+    .ways dd { color: var(--ink-2); font-size: 1.1rem; text-wrap: pretty; }
+
+    .me .shell { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+    .me img { width: 100%; max-width: 340px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 32px; }
+    .me .sub { color: var(--ink-2); max-width: 58ch; }
+    .me .link { margin-top: 14px; }
+
+    @media (max-width: 820px) {
+        h1 { font-size: clamp(2.35rem, 11.6vw, 4.4rem); }
+        .hero .shell, .me .shell, .signs, .ways div { grid-template-columns: 1fr; }
+        .me img { width: min(74%, 320px); }
+    }
+</style>

@@ -7,9 +7,12 @@ interface Props {
   lang?: Lang;
   /** "projekt": Anfrageformular der Seite „App entwickeln lassen“, Thema fest, ohne Themenfeld. */
   variant?: "default" | "projekt";
+  /** true: Das Formular ist der Hauptinhalt der Seite, seine Überschrift wird zur h1 (Seite „Kontakt“). */
+  asPage?: boolean;
 }
 
-const { lang = "de", variant = "default" } = Astro.props;
+const { lang = "de", variant = "default", asPage = false } = Astro.props;
+const Heading = asPage ? "h1" : "h2";
 const t = ui[lang].contact;
 const project = variant === "projekt";
 const p = hire[lang].contact;
@@ -20,7 +23,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
 <section class="contact" id={project ? "anfrage" : "kontakt"} aria-labelledby="contact-title">
   <div class="shell contact__inner">
     <div class="contact__copy">
-      <h2 id="contact-title">{project ? p.title : t.heading}</h2>
+      <Heading class="contact__title" id="contact-title">{project ? p.title : t.heading}</Heading>
       <p>{project ? p.intro : t.intro}</p>
       {project
         ? <p class="contact__hire">{p.ulmBefore}<a href={pagePath("ulm", lang)}>{p.ulmLink}</a></p>
@@ -74,105 +77,15 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
 </section>
 
 <script>
-  type TurnstileApi = {
-    render(container: HTMLElement, options: Record<string, unknown>): string;
-    reset(widgetId: string): void;
-  };
+  import { initContactForms } from "../scripts/contact-form";
 
-  const MIN_TOKEN_AGE_MS = 3_250; // the server requires 3 s; the margin covers clock rounding
-  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-  const turnstile = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile;
-
-  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
-  if (form) {
-    const container = form.querySelector<HTMLElement>("[data-turnstile-container]");
-    const siteKey = form.dataset.turnstileSitekey;
-    let formToken: { value: string; fetchedAt: number } | null = null;
-    let widgetId: string | undefined;
-    let turnstileResponse = "";
-
-    async function fetchFormToken() {
-      try {
-        const response = await fetch(`/api/newsletter-token?purpose=contact&lang=${form!.dataset.lang ?? "de"}`, { headers: { Accept: "application/json" }, cache: "no-store" });
-        if (!response.ok) throw new Error("token");
-        formToken = { value: (await response.json()).token, fetchedAt: Date.now() };
-      } catch {
-        formToken = null;
-      }
-    }
-    void fetchFormToken();
-
-    // Preselect the topic from a link like /?thema=projekt#kontakt.
-    const topic = new URLSearchParams(location.search).get("thema");
-    const select = form.querySelector<HTMLSelectElement>("select[name='topic']");
-    if (select && topic && [...select.options].some((option) => option.value === topic)) select.value = topic;
-
-    if (siteKey && container) {
-      if (!document.querySelector("script[src^='https://challenges.cloudflare.com/turnstile']")) {
-        const loader = document.createElement("script");
-        loader.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-        loader.async = true;
-        document.head.append(loader);
-      }
-      void (async () => {
-        while (!turnstile()) await wait(100);
-        widgetId = turnstile()!.render(container, {
-          sitekey: siteKey,
-          appearance: "interaction-only",
-          callback: (response: string) => { turnstileResponse = response; },
-          "expired-callback": () => { turnstileResponse = ""; },
-        });
-      })();
-    }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
-      const status = form.querySelector<HTMLElement>("[data-contact-status]");
-      if (!button || !status) return;
-
-      button.disabled = true;
-      status.dataset.state = "pending";
-      status.textContent = form.dataset.msgPending ?? "";
-
-      try {
-        if (!formToken || Date.now() - formToken.fetchedAt > 100 * 60 * 1000) await fetchFormToken();
-        if (!formToken) throw new Error(form.dataset.msgUnavailable);
-        await wait(formToken.fetchedAt + MIN_TOKEN_AGE_MS - Date.now());
-        if (container) for (let i = 0; i < 100 && !turnstileResponse; i++) await wait(100);
-
-        const payload: Record<string, unknown> = { ...Object.fromEntries(new FormData(form)), formToken: formToken.value };
-        if (container) payload["cf-turnstile-response"] = turnstileResponse;
-        const response = await fetch(form.action, {
-          method: "POST",
-          headers: { Accept: "application/json", "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.message || form.dataset.msgError);
-        form.reset();
-        status.dataset.state = "success";
-        status.textContent = result.message;
-      } catch (error) {
-        status.dataset.state = "error";
-        status.textContent = error instanceof Error ? error.message : (form.dataset.msgError ?? "");
-      } finally {
-        formToken = null; // a form token is not reused after a submission
-        void fetchFormToken();
-        if (widgetId) {
-          turnstileResponse = ""; // Turnstile responses are single-use
-          turnstile()?.reset(widgetId);
-        }
-        button.disabled = false;
-      }
-    });
-  }
+  initContactForms();
 </script>
 
 <style>
   .contact { padding-block: 78px; border-top: var(--section-rule, 1px solid var(--ink)); background: var(--form-bg, var(--acid)); }
   .contact__inner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 84px); align-items: start; }
-  .contact h2 { max-width: 790px; font-size: var(--type-h2-small); }
+  .contact__title { max-width: 790px; font-size: var(--type-h2-small); }
   .contact__copy p { max-width: 510px; margin-top: 14px; color: var(--form-muted, #455238); }
   .contact__hire a { color: var(--ink); font-weight: 760; }
   .contact__form { display: grid; gap: 16px; }
