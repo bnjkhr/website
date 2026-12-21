@@ -166,7 +166,7 @@ export default async function handler(req, res) {
   const wantsChecklist = body.checklist === "1";
 
   if (wantsChecklist) {
-    const { error, repeated } = await deliver(resend, checklistMail(email, lang, from), "checklist", email);
+    const { error, repeated } = await deliver(resend, checklistMail(email, lang, from), `checklist-${lang}`, email);
     if (error) {
       logSignup("error", "checklist-failed", req, email);
       console.error("Checklist email failed", { name: error.name, message: error.message });
