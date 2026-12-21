@@ -37,7 +37,7 @@ Ben Kohler Digital Services, App-Entwickler aus Ulm. Ich baue Apps im Auftrag f√
 
 ## Fotos
 
-Profilfoto (`images/ben-profile.jpg`), Titelbild (`public/images/og-default.png`), App-Screenshots aus `images/indie-preview/`. Keine Stockfotos.
+Profilfoto (`images/ben-profile.jpg`), Titelbild (`public/images/og-de.png`), App-Screenshots aus `images/indie-preview/`. Keine Stockfotos.
 
 ## Bewertungen
 
