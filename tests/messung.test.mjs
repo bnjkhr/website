@@ -194,7 +194,7 @@ test("ADHS-Beiträge, 404 und alles andere: nie fragen, nie messen (auch ohne Sc
 });
 
 test("jeder Pfad der Positivliste passt zu PAGES (Abgleich gegen src/i18n/index.ts)", () => {
-  const erwartet = ["home", "hire", "ulm", "cost", "blog"].flatMap((k) => [PAGES[k].de, PAGES[k].en]);
+  const erwartet = ["home", "hire", "ulm", "cost", "processes", "contact", "blog"].flatMap((k) => [PAGES[k].de, PAGES[k].en]);
   assert.deepEqual([...KONFIG.seiten].sort(), [...erwartet].sort());
   const { api } = start();
   for (const pfad of erwartet) {

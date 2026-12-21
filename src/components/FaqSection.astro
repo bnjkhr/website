@@ -1,0 +1,20 @@
+---
+import type { FaqCopy } from "../i18n/landing";
+
+interface Props {
+  copy: FaqCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="faq-section" id="fragen" aria-labelledby="fragen-title">
+  <div class="shell">
+    <h2 id="fragen-title">{copy.title}</h2>
+    <div class="faq">
+      {copy.items.map((item, index) => (
+        <details open={index === 0}><summary>{item.q}</summary><p>{item.a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+---
+// Anfrageblock der Landingpages: links Überschrift und Zusage, rechts das Formular.
+// Die Sendelogik steckt in src/scripts/contact-form.ts und ist dieselbe wie im ContactForm.
+import { ui, type Lang } from "../i18n";
+import type { InquiryCopy } from "../i18n/landing";
+import UrlaubText from "./UrlaubText.astro";
+
+interface Props {
+  lang: Lang;
+  /** Thema der Anfrage, geht unverändert an api/contact.js. */
+  topic: "projekt" | "prozesse";
+  /** Name des Auswahlfelds: budget (Startseite) oder frequency (Prozesse). */
+  choiceName: "budget" | "frequency";
+  copy: InquiryCopy;
+}
+
+const { lang, topic, choiceName, copy } = Astro.props;
+const t = ui[lang].contact;
+const i = ui[lang].inquiry;
+// Optional Cloudflare Turnstile. Ohne öffentlichen Schlüssel kommen weder Skript noch Widget dazu.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
+---
+
+<section class="gray inquiry" id="anfrage" aria-labelledby="inquiry-title">
+  <div class="shell inquiry__inner">
+    <div class="inquiry__copy">
+      <h2 id="inquiry-title">{copy.title}</h2>
+      <p class="sub"><UrlaubText normal={copy.lead} vacation={copy.leadVacation} /></p>
+      <slot />
+    </div>
+    <div class="inquiry__panel">
+      <form action="/api/contact" method="post" data-contact-form data-lang={lang} data-msg-pending={t.pending} data-msg-unavailable={t.unavailable} data-msg-error={t.error} data-turnstile-sitekey={turnstileSiteKey || undefined}>
+        <input type="hidden" name="lang" value={lang} />
+        <input type="hidden" name="topic" value={topic} />
+        <div>
+          <label for="inquiry-message">{copy.messageLabel}</label>
+          <textarea id="inquiry-message" name="message" rows="5" maxlength="5000" required data-error={copy.messageError}></textarea>
+        </div>
+        <fieldset>
+          <legend>{copy.choiceLegend}</legend>
+          <div class="pick">
+            {copy.choices.map((choice) => (
+              <label><input type="radio" name={choiceName} value={choice.value} checked={choice.value === copy.defaultChoice} /><span>{choice.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="two">
+          <div>
+            <label for="inquiry-name">{i.nameLabel}</label>
+            <input type="text" id="inquiry-name" name="name" autocomplete="name" maxlength="100" required data-error={i.errorName} />
+          </div>
+          <div>
+            <label for="inquiry-email">{i.emailLabel}</label>
+            <input type="email" id="inquiry-email" name="email" inputmode="email" autocomplete="email" maxlength="254" required data-error={i.errorEmail} />
+          </div>
+        </div>
+        <div class="inquiry__trap" aria-hidden="true">
+          <label>{t.honeypot} <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        {turnstileSiteKey && <div data-turnstile-container></div>}
+        <div><button class="btn" type="submit">{i.submit}</button></div>
+        <p class="inquiry__status" role="status" aria-live="polite" data-contact-status></p>
+        <p class="fine">{copy.finePrefix}{t.legalBefore}<a href="/datenschutz.html" hreflang={lang === "en" ? "de" : undefined}>{t.legalLink}</a>{t.legalAfter}</p>
+      </form>
+      <div class="inquiry__done" role="status" tabindex="-1" hidden data-contact-done>
+        <h3>{i.doneTitle}</h3>
+        <p><UrlaubText normal={i.doneText} vacation={i.doneTextVacation} /></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initContactForms } from "../scripts/contact-form";
+
+  initContactForms();
+</script>
