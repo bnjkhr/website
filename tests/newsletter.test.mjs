@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import {
   CONSENT_VERSION,
@@ -820,4 +821,22 @@ test("checklist request reports a failed delivery, but not when only the newslet
     assert.equal(response.statusCode, 200);
     assert.match(response.body, /Anmeldung zum Newsletter hat nicht geklappt/);
   });
+});
+
+test("checklist mails use one key per address, language and day", async () => {
+  const keys = [];
+  for (const lang of ["de", "de", "en"]) {
+    await withConfiguredApi({}, async (calls) => {
+      await requestChecklist({ lang });
+      keys.push(emailsSent(calls)[0].idempotencyKey);
+    });
+  }
+  assert.equal(keys[0], keys[1]);
+  assert.notEqual(keys[0], keys[2]);
+});
+
+test("the deployment bundles the checklist in every language", () => {
+  const { functions } = JSON.parse(readFileSync("vercel.json", "utf8"));
+  assert.equal(functions["api/newsletter-subscribe.js"].includeFiles, "lib/checklist/*.pdf");
+  for (const lang of ["de", "en"]) assert.ok(existsSync(`lib/checklist/${lang}.pdf`), lang);
 });
