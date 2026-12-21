@@ -42,13 +42,4 @@ const t = ui[lang].langSwitch;
   .nav__links .nav__lang a { min-width: 44px; justify-content: center; padding: 0 8px; }
   .nav__links .nav__lang a[aria-current="true"] { color: #000; font-weight: 600; }
   .nav__lang-sep { color: rgba(29, 29, 31, .4); font-size: .78rem; }
-
-  /* Schmale Bildschirme: Marke und Anfrage-Link bleiben einzeilig, der Umschalter behält 44 px Tippfläche. */
-  @media (max-width: 760px) {
-    .nav__inner { gap: 8px; }
-    .brand, .nav__links .nav__hire { white-space: nowrap; }
-    .nav__links .nav__hire { padding: 0 8px; }
-    .nav__lang { margin-left: 0; }
-    .nav__lang-sep { display: none; }
-  }
 </style>

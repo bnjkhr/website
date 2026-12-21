@@ -103,6 +103,8 @@ assert_contains "dist/blog/index.html" 'hreflang="x-default" href="https://benko
 assert_contains "dist/blog/index.html" 'class="nav__lang"' "language switcher is missing on the blog"
 assert_contains "dist/blog/index.html" 'data-lang="de" aria-current="true"' "language switcher does not mark German as active"
 assert_contains "dist/blog/index.html" 'name="lang" value="de"' "newsletter form does not send its language"
+assert_contains "dist/index.html" '<details class="menu">' "mobile menu is missing on the homepage"
+assert_contains "dist/blog/index.html" '<details class="menu">' "mobile menu is missing on the blog"
 assert_contains "dist/index.html" 'class="nav__lang"' "language switcher is missing on the homepage"
 assert_contains "dist/index.html" 'hreflang="en" href="https://benkohler.de/en/"' "homepage has no English alternate"
 assert_contains "dist/index.html" 'name="lang" value="de"' "contact form does not send its language"
