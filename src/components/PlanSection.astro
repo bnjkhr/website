@@ -1,0 +1,33 @@
+---
+// Ablauf und Preise: drei Schritte und die öffentliche Preisspanne.
+import type { PlanCopy } from "../i18n/landing";
+
+interface Props {
+  id: string;
+  copy: PlanCopy;
+  /** Grauer Hintergrund. */
+  gray?: boolean;
+  /** Weitere Anker am Abschnitt (alte Links von außen). */
+  extraId?: string;
+}
+
+const { id, copy, gray = false, extraId } = Astro.props;
+---
+
+<section class:list={{ gray }} id={id} aria-labelledby={`${id}-title`}>
+  <div class="shell">
+    {extraId && <span id={extraId}></span>}
+    <h2 id={`${id}-title`}>{copy.title}</h2>
+    <p class="sub">{copy.sub}</p>
+    <ol class="plan">
+      {copy.items.map((item) => (
+        <li><div><h3>{item.title}</h3></div><p>{item.text}</p><span class="plan__time">{item.time}</span></li>
+      ))}
+    </ol>
+    <div class="total">
+      <p class="total__lead">{copy.total.lead}</p>
+      <b>{copy.total.amount}</b>
+      <p>{copy.total.note}</p>
+    </div>
+  </div>
+</section>

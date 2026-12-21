@@ -45,6 +45,10 @@
 			'/en/app-developer-ulm/',
 			'/app-entwicklung-kosten/',
 			'/en/app-development-cost/',
+			'/prozesse-automatisieren/',
+			'/en/process-automation/',
+			'/kontakt/',
+			'/en/contact/',
 			'/blog/',
 			'/en/blog/'
 		],
