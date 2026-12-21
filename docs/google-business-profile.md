@@ -20,12 +20,12 @@ Name und Telefonnummer sind noch offen (siehe „Von Ben zu klären").
 
 ## Beschreibung (max. 750 Zeichen)
 
-Ben Kohler Digital Services, App-Entwickler aus Ulm. Ich baue Apps im Auftrag für das Apple-Ökosystem: iPhone, iPad und Mac, nativ mit Swift und SwiftUI. Zu jeder App baue ich Website, Datenschutzerklärung und Support-Seite. Domain und Webspace richte ich dir ein, sie laufen auf deinen Namen. Android geht auf Anfrage. Die erste Version gibt es zum Festpreis ab 999 €, schriftlich vor dem Start. Du bekommst jede Woche einen neuen Stand per TestFlight auf dein iPhone. Die App läuft in deinem eigenen App-Store-Konto, den Quellcode bekommst du dazu. Ich arbeite bundesweit remote und immer nur an einem Projekt. Auf Wunsch kostenlos dabei: Roadlight, mein Feedback-Board für Nutzerwünsche. Eigene Apps: FamilyManager, TheraBoard, GymBo, StarTune.
+Ben Kohler Digital Services, App-Entwickler aus Ulm. Ich baue Apps im Auftrag für das Apple-Ökosystem: iPhone, iPad und Mac, nativ mit Swift und SwiftUI. Zu jeder App baue ich Website, Datenschutzerklärung und Support-Seite. Domain und Webspace richte ich dir ein, sie laufen auf deinen Namen. Android geht auf Anfrage. Die erste Version gibt es zum Festpreis, schriftlich vor dem Start. Du bekommst jede Woche einen neuen Stand per TestFlight auf dein iPhone. Die App läuft in deinem eigenen App-Store-Konto, den Quellcode bekommst du dazu. Ich arbeite bundesweit remote. Auf Wunsch kostenlos dabei: Roadlight, mein Feedback-Board für Nutzerwünsche. Eigene Apps: FamilyManager, TheraBoard, GymBo, StarTune.
 
 ## Leistungen
 
-1. **App entwickeln lassen (erste Version).** Von der Idee bis in den App Store, mit wöchentlichen Testständen über TestFlight. Festpreis ab 999 €.
-2. **App-Weiterentwicklung.** Feste Tage im Monat für neue Funktionen, Anpassungen an neue iOS-Versionen und Nutzerfeedback. Monatlich kündbar.
+1. **App entwickeln lassen (erste Version).** Von der Idee bis in den App Store, mit wöchentlichen Testständen über TestFlight. Festpreis, meist zwischen 15.000 und 25.000 € zuzüglich Umsatzsteuer.
+2. **App-Weiterentwicklung.** Feste Tage im Monat für neue Funktionen, Anpassungen an neue iOS-Versionen und Nutzerfeedback. Mindestens drei Monate, danach monatlich kündbar.
 3. **Mac-App entwickeln.** Native Apps für macOS mit SwiftUI.
 4. **Website zur App.** Landingpage, Datenschutzerklärung und Support-Seite für den App-Store-Eintrag. Domain und Webspace laufen auf den Namen des Kunden, laufende Kosten trägt er.
 
