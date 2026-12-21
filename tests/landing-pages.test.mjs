@@ -185,7 +185,7 @@ test("keine toten Anker", () => {
       const path = pathAndQuery.split("?")[0] || own;
       if (/^[a-z]+:/i.test(path) || path.endsWith(".xml")) continue;
       const known = ids(path);
-      if (known && !known.has(anchor)) dead.push(`${file} -> ${target}`);
+      if (!known || !known.has(anchor)) dead.push(`${file} -> ${target}`);
     }
   }
   assert.deepEqual(dead, []);

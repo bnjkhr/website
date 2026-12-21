@@ -75,7 +75,7 @@ const de: HireStrings = {
     {
       name: "Web",
       claim: "Gehört immer dazu.",
-      text: "Zu jeder App gehören Website, Datenschutzerklärung und Support-Seite, ohne die der App Store sie nicht annimmt. Die Seiten baue ich. Domain und Webspace laufen auf deinen Namen: Ich richte sie dir ein und kümmere mich darum, die laufenden Kosten trägst du. Wo es sinnvoll ist, baue ich auch eine Web-Oberfläche.",
+      text: "Zu jeder App gehören Website, Datenschutzerklärung und Support-Seite, ohne die der App Store sie nicht annimmt. Die Seiten baue ich. Domain und Webspace laufen auf deinen Namen: Ich richte sie dir ein und kümmere mich darum, die laufenden Kosten zahlst du. Wo es sinnvoll ist, baue ich auch eine Web-Oberfläche.",
     },
     {
       name: "Android",
@@ -96,7 +96,7 @@ const de: HireStrings = {
       claim: "Für eine Idee, die noch keine App ist.",
       text: "Wir legen zusammen fest, was in die erste Version muss und was warten kann. Dann baue ich sie. Jede Woche landet ein neuer Stand über TestFlight auf deinem iPhone.",
       price: "Meist 15.000 bis 25.000 €",
-      duration: "Termin steht im Angebot",
+      duration: "Zeitplan kommt mit dem Konzept",
       featured: true,
     },
     {
@@ -143,10 +143,10 @@ const de: HireStrings = {
   ],
   faqSection: { title: "Fragen und Antworten." },
   faqs: [
-    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Eine erste Version liegt meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Was am Ende im Angebot steht, hängt vom Umfang ab: wie viele Screens, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Den Festpreis für jede Etappe bekommst du schriftlich im Konzept, bevor der Bau losgeht." },
+    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Eine erste Version liegt meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Was es am Ende kostet, hängt vom Umfang ab: wie viele Screens, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Den Festpreis für jede Etappe bekommst du schriftlich im Konzept, bevor der Bau losgeht." },
     { q: "Was bedeutet Festpreis?", a: "Du zahlst genau den Betrag aus dem Angebot, auch wenn die Entwicklung länger dauert als geplant. Änderungen am Umfang besprechen wir vorher und halten sie schriftlich fest." },
     { q: "Was muss ich selbst bezahlen?", a: "Die laufenden Kosten laufen auf deinen Namen: das Entwicklerkonto bei Apple sowie Domain und Webspace für die Website zur App. Ich richte das alles für dich ein und kümmere mich darum, bezahlt wird es von dir. So gehört dir später alles und du bist nicht von mir abhängig." },
-    { q: "Für welche Geräte baust du Apps?", a: "Mein Schwerpunkt ist das Apple-Ökosystem: iPhone, iPad und Mac, mit Swift und SwiftUI. Eine Website zur App baue ich immer mit. Domain und Webspace dafür buchst du auf deinen Namen, die laufenden Kosten trägst du. Android geht auf Anfrage, den passenden Weg klären wir im ersten Gespräch." },
+    { q: "Für welche Geräte baust du Apps?", a: "Mein Schwerpunkt ist das Apple-Ökosystem: iPhone, iPad und Mac, mit Swift und SwiftUI. Eine Website zur App baue ich immer mit. Domain und Webspace dafür buchst du auf deinen Namen, die laufenden Kosten zahlst du. Android geht auf Anfrage, den passenden Weg klären wir im ersten Gespräch." },
     { q: "Arbeitest du nur in Ulm?", a: "Nein, ich arbeite bundesweit. Das meiste läuft über Video und Mail. Wenn du in der Nähe von Ulm bist, können wir uns auch treffen." },
     { q: "Wann kannst du anfangen?", a: "Das sage ich dir im ersten Gespräch. Den Zeitplan bekommst du mit dem Konzept." },
     { q: "Wie bekomme ich Feedback von meinen Nutzern?", a: "Wenn du möchtest, nutzt du Roadlight mit, ein Feedback-Board mit Abstimmung, öffentlicher Roadmap und Changelog. Ich habe es selbst gebaut und nutze es für meine eigenen Apps. Für meine Kunden ist es kostenlos, ohne extra Gebühr." },
@@ -156,7 +156,7 @@ const de: HireStrings = {
   ],
   contact: {
     title: "Erzähl mir von deiner App.",
-    intro: "Du musst noch nichts festlegen. Im Gespräch klären wir Umfang und Festpreis.",
+    intro: "Du musst noch nichts festlegen. Im Gespräch klären wir, was die App können soll. Danach bekommst du ein schriftliches Angebot für das Konzept.",
     ulmBefore: "Aus Ulm oder der Region? ",
     ulmLink: "Hier geht es zur Seite für Ulm und Neu-Ulm.",
     messageLabel: "Was soll deine App können, für wen, bis wann?",
@@ -221,7 +221,7 @@ const en: HireStrings = {
       claim: "For an idea that isn't an app yet.",
       text: "Together we decide what has to be in the first version and what can wait. Then I build it. Every week a new build lands on your iPhone through TestFlight.",
       price: "Usually €15,000 to €25,000",
-      duration: "Date stated in the quote",
+      duration: "Schedule comes with the concept",
       featured: true,
     },
     {
@@ -268,7 +268,7 @@ const en: HireStrings = {
   ],
   faqSection: { title: "Questions and answers." },
   faqs: [
-    { q: "What does it cost to have an app developed?", a: "A first version usually costs between €15,000 and €25,000, plus VAT. What ends up in the quote depends on the scope: how many screens, whether the app needs an account and a database, and whether it talks to other services. You get the fixed price for each stage in writing in the concept, before the build starts." },
+    { q: "What does it cost to have an app developed?", a: "A first version usually costs between €15,000 and €25,000, plus VAT. What it costs in the end depends on the scope: how many screens, whether the app needs an account and a database, and whether it talks to other services. You get the fixed price for each stage in writing in the concept, before the build starts." },
     { q: "What does fixed price mean?", a: "You pay exactly the amount in the quote, even if development takes longer than planned. We discuss any change in scope beforehand and put it in writing." },
     { q: "What do I have to pay for myself?", a: "The running costs are registered in your name: the Apple developer account, plus domain and hosting for the app's website. I set it all up and take care of it, but you pay for it. That way you own everything later and don't depend on me." },
     { q: "Which devices do you build apps for?", a: "My focus is the Apple ecosystem: iPhone, iPad and Mac, with Swift and SwiftUI. I always build a website for the app as well. You register the domain and hosting in your name and pay the running costs. Android is possible on request; we'll work out the right approach in the first call." },
@@ -281,7 +281,7 @@ const en: HireStrings = {
   ],
   contact: {
     title: "Tell me about your app.",
-    intro: "You don't have to decide anything yet. In the call we work out the scope and the fixed price.",
+    intro: "You don't have to decide anything yet. In the call we work out what the app should do. After that you get a written proposal for the concept.",
     ulmBefore: "From Ulm or the surrounding area? ",
     ulmLink: "Here is the page for Ulm and Neu-Ulm.",
     messageLabel: "What should your app do, for whom, and by when?",

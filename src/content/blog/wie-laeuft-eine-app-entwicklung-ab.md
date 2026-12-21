@@ -20,13 +20,15 @@ Am Anfang steht kein Code, sondern eine Frage: Was muss die App können, damit s
 
 Das ist der Grund, warum ich das erste Gespräch kostenlos anbiete. Ich stelle Fragen, du erzählst. Am Ende steht eine Liste: Das gehört in die erste Version, das kommt später.
 
-## 2. Das Angebot
+## 2. Das Konzept
 
-Aus der Liste wird ein schriftliches Angebot: was gebaut wird, was es kostet, wann es fertig ist. Bei mir ist das ein Festpreis. Was den Preis bestimmt, habe ich im [Kostenratgeber](/app-entwicklung-kosten/) aufgeschrieben.
+Nach dem Gespräch bekommst du ein schriftliches Angebot für das Konzept. Das Konzept ist bezahlt und dauert rund eine Woche. Danach hast du einen klickbaren Entwurf der wichtigsten Screens, den Umfang der ersten Version, einen Zeitplan und einen Festpreis für jede Etappe. Das Ergebnis gehört dir, auch wenn du danach mit jemand anderem baust. Was den Preis bestimmt, habe ich im [Kostenratgeber](/app-entwicklung-kosten/) aufgeschrieben.
 
-Wichtig ist, dass im Angebot steht, **was** gebaut wird. Ein Preis ohne Umfang ist keine Zusage.
+Wichtig ist, dass schriftlich feststeht, **was** gebaut wird. Ein Preis ohne Umfang ist keine Zusage.
 
-## 3. Entwicklung in kleinen Schritten
+## 3. Bau in Etappen
+
+Ich baue in Etappen von rund zwei Wochen. Am Ende jeder Etappe steht ein Ergebnis, das du testest. Die Hälfte zahlst du zum Start, die Hälfte nach der Abnahme.
 
 Gebaut wird nicht im Verborgenen und dann am Ende vorgestellt. Ich liefere jede Woche einen neuen Stand über TestFlight auf dein iPhone. TestFlight ist Apples Weg, Testversionen einer App zu verteilen, noch bevor sie im Store ist.
 
@@ -41,7 +43,7 @@ Damit eine App in den Store darf, braucht es mehr als die App selbst:
 - **Screenshots und Texte** für den Store-Eintrag,
 - Angaben dazu, welche Daten die App erhebt.
 
-Die Seiten und Texte baue ich dir mit. Das Entwicklerkonto sowie Domain und Webspace laufen auf deinen Namen: Ich richte sie dir ein und kümmere mich darum, die laufenden Kosten trägst du. So gehört dir später alles.
+Die Seiten und Texte baue ich dir mit. Das Entwicklerkonto sowie Domain und Webspace laufen auf deinen Namen: Ich richte sie dir ein und kümmere mich darum, die laufenden Kosten zahlst du. So gehört dir später alles.
 
 ## 5. Die Prüfung durch Apple
 
