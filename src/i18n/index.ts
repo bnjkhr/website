@@ -217,7 +217,7 @@ const en: UiStrings = {
     honeypot: "Website",
     pending: "Signing you up …",
     success: "Almost done: please confirm your subscription using the email in your inbox.",
-    error: "We couldn't sign you up.",
+    error: "The signup didn't go through.",
   },
   contact: {
     heading: "Get in touch.",
