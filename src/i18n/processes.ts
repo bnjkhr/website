@@ -14,6 +14,10 @@ export interface ProcessesStrings {
     steps: { title: string; note: string; kind?: "dropped" | "ai" }[];
   };
   signs: { title: string; items: string[] };
+  /** Rechnung mit 46 Arbeitswochen im Jahr. */
+  hours: { title: string; text: string; items: { week: string; year: string }[]; note: string };
+  /** Überschrift des Fallbeispiels TheraBoard. */
+  theraboardTitle: string;
   ways: { title: string; sub: string; items: { term: string; text: string }[] };
   plan: PlanCopy;
   me: {
@@ -60,6 +64,17 @@ const de: ProcessesStrings = {
       "Nur eine Person weiß, wie es geht. Ist sie im Urlaub, bleibt es liegen.",
     ],
   },
+  hours: {
+    title: "Drei Stunden pro Woche sind 138 Stunden im Jahr.",
+    text: "Zähl die Stunden für eine Aufgabe und nimm sie mal das, was eine Arbeitsstunde bei euch kostet. Dann weißt du, was es kostet, nichts zu ändern.",
+    items: [
+      { week: "1 Stunde pro Woche", year: "46 Stunden" },
+      { week: "3 Stunden pro Woche", year: "138 Stunden" },
+      { week: "8 Stunden pro Woche", year: "368 Stunden" },
+    ],
+    note: "Im Jahr, gerechnet mit 46 Arbeitswochen. Wie viel davon wegfallen kann, steht in der Analyse.",
+  },
+  theraboardTitle: "So sah das bei einer Praxis aus.",
   ways: {
     title: "Nicht alles braucht KI.",
     sub: "Für jeden Schritt in einem Ablauf gibt es vier Möglichkeiten. Welche passt, entscheiden wir gemeinsam.",
@@ -154,6 +169,17 @@ const en: ProcessesStrings = {
       "Only one person knows how it works. When they're on vacation, it stays undone.",
     ],
   },
+  hours: {
+    title: "Three hours a week are 138 hours a year.",
+    text: "Count the hours for one task and multiply them by what an hour of work costs you. Then you know what it costs to change nothing.",
+    items: [
+      { week: "1 hour a week", year: "46 hours" },
+      { week: "3 hours a week", year: "138 hours" },
+      { week: "8 hours a week", year: "368 hours" },
+    ],
+    note: "Per year, based on 46 working weeks. The analysis tells you how much of that can go.",
+  },
+  theraboardTitle: "What this looked like for one practice.",
   ways: {
     title: "Not everything needs AI.",
     sub: "For every step in a process there are four options. We decide together which one fits.",

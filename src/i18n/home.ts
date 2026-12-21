@@ -28,10 +28,10 @@ export interface HomeStrings {
     link: string;
     alt: string;
   };
-  apps: {
-    title: string;
-    items: { name: string; text: string; note: string; href: string }[];
-  };
+  /** Überschrift des Fallbeispiels TheraBoard. */
+  theraboardTitle: string;
+  /** Zeile unter FamilyManager mit dem Link zu GymBo. */
+  more: { text: string; link: string };
   quotes: { title: string; items: { quote: string; author: string }[] };
   about: { title: string; text: string };
   faq: FaqCopy;
@@ -52,7 +52,7 @@ const de: HomeStrings = {
   nav: { plan: "Ablauf und Preise", processes: "Prozesse automatisieren", projects: "Projekte", faq: "Fragen", inquiry: "Erstgespräch" },
   hero: {
     titleLines: ["Deine App.", "Von mir gebaut."],
-    lede: "Ich bin Ben, App-Entwickler aus Ulm. Ich baue Apps für iPhone, iPad und Mac, vom ersten Entwurf bis in den App Store.",
+    lede: "Ich bin Ben aus Ulm und baue Apps für iPhone, iPad und Mac. Du bekommst einen Festpreis, jede Woche einen neuen Stand zum Testen und am Ende den Code.",
     cta: "Erstgespräch anfragen",
     secondary: "Ablauf und Preise",
     portraitAlt: "Ben Kohler, App-Entwickler aus Ulm",
@@ -106,13 +106,8 @@ const de: HomeStrings = {
     link: "FamilyManager ansehen",
     alt: "Heute-Ansicht von FamilyManager",
   },
-  apps: {
-    title: "Weitere Apps von mir.",
-    items: [
-      { name: "TheraBoard", text: "Monatsabschluss für Therapiepraxen, auf dem iPad.", note: "Start im Januar 2027 geplant", href: "https://theraboard.de/" },
-      { name: "GymBo", text: "Trainingstagebuch fürs iPhone.", note: "Im App Store", href: "https://gymbo.benkohler.de/" },
-    ],
-  },
+  theraboardTitle: "TheraBoard: Monatsabschluss in der App statt in Excel.",
+  more: { text: "Auch von mir: ", link: "GymBo, ein Trainingstagebuch fürs iPhone" },
   quotes: {
     title: "Das sagen andere.",
     items: [
@@ -170,7 +165,7 @@ const en: HomeStrings = {
   nav: { plan: "Process and pricing", processes: "Automate processes", projects: "Projects", faq: "Questions", inquiry: "Intro call" },
   hero: {
     titleLines: ["Your app.", "Built by me."],
-    lede: "I'm Ben, an app developer from Ulm, Germany. I build apps for iPhone, iPad and Mac, from the first sketch to the App Store.",
+    lede: "I'm Ben from Ulm, Germany, and I build apps for iPhone, iPad and Mac. You get a fixed price, a new build to test every week, and the code at the end.",
     cta: "Request an intro call",
     secondary: "Process and pricing",
     portraitAlt: "Ben Kohler, app developer from Ulm, Germany",
@@ -224,13 +219,8 @@ const en: HomeStrings = {
     link: "See FamilyManager",
     alt: "The Today view of FamilyManager",
   },
-  apps: {
-    title: "More apps by me.",
-    items: [
-      { name: "TheraBoard", text: "Month-end closing for therapy practices, on the iPad.", note: "Launch planned for January 2027. The app is in German.", href: "https://theraboard.de/" },
-      { name: "GymBo", text: "Workout log for the iPhone.", note: "In the App Store", href: "https://gymbo.benkohler.de/" },
-    ],
-  },
+  theraboardTitle: "TheraBoard: closing the month in an app instead of Excel.",
+  more: { text: "Also by me: ", link: "GymBo, a workout log for iPhone" },
   quotes: {
     title: "What others say.",
     items: [
