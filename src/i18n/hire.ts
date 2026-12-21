@@ -54,7 +54,7 @@ const de: HireStrings = {
   hero: {
     eyebrow: "App-Entwicklung · Ulm · bundesweit",
     title: "App entwickeln lassen: für iPhone, iPad, Mac und Web.",
-    lede: "Ich bin Ben Kohler, Entwickler aus Ulm. Ich baue Apps im Auftrag, vom ersten Entwurf bis in den App Store, zum Festpreis ab 999 €. Ich arbeite immer nur an einem Projekt gleichzeitig, du hast also eine feste Ansprechperson.",
+    lede: "Ich bin Ben Kohler, Entwickler aus Ulm. Ich baue Apps im Auftrag, vom ersten Entwurf bis in den App Store, zum Festpreis ab 999 €. Du hast eine feste Ansprechperson: mich.",
     cta: "Festpreis anfragen",
     secondary: "Was ich anbiete",
   },
@@ -62,7 +62,7 @@ const de: HireStrings = {
     { value: "ab 999 €", label: "Festpreis, vorher schriftlich" },
     { value: "Jede Woche", label: "neuer Stand auf deinem iPhone" },
     { value: "Bundesweit", label: "remote, aus Ulm" },
-    { value: "1 Projekt", label: "gleichzeitig, mit voller Aufmerksamkeit" },
+    { value: "26 Jahre", label: "Erfahrung mit Software" },
   ],
   platformsSection: {
     title: "Wofür ich Apps baue.",
@@ -179,7 +179,7 @@ const de: HireStrings = {
     { q: "Was muss ich selbst bezahlen?", a: "Die laufenden Kosten laufen auf deinen Namen: das Entwicklerkonto bei Apple sowie Domain und Webspace für die Website zur App. Ich richte das alles für dich ein und kümmere mich darum, bezahlt wird es von dir. So gehört dir später alles und du bist nicht von mir abhängig." },
     { q: "Für welche Geräte baust du Apps?", a: "Mein Schwerpunkt ist das Apple-Ökosystem: iPhone, iPad und Mac, mit Swift und SwiftUI. Eine Website zur App baue ich immer mit. Domain und Webspace dafür buchst du auf deinen Namen, die laufenden Kosten trägst du. Android geht auf Anfrage, den passenden Weg klären wir im ersten Gespräch." },
     { q: "Arbeitest du nur in Ulm?", a: "Nein, ich arbeite bundesweit. Das meiste läuft über Video und Mail. Wenn du in der Nähe von Ulm bist, können wir uns auch treffen." },
-    { q: "Wann kannst du anfangen?", a: "Das hängt davon ab, ob gerade ein anderes Projekt läuft. Ich arbeite immer nur an einem gleichzeitig und sage dir im ersten Gespräch, wann es losgehen kann." },
+    { q: "Wann kannst du anfangen?", a: "Das sage ich dir im ersten Gespräch. Den Zeitplan bekommst du mit dem Angebot." },
     { q: "Wie bekomme ich Feedback von meinen Nutzern?", a: "Wenn du möchtest, nutzt du Roadlight mit, ein Feedback-Board mit Abstimmung, öffentlicher Roadmap und Changelog. Ich habe es selbst gebaut und nutze es für meine eigenen Apps. Für meine Kunden ist es kostenlos, ohne extra Gebühr." },
     { q: "Wem gehört die App und der Code?", a: "Dir. Die App läuft in deinem App-Store-Konto, und du bekommst den Quellcode mit einer Beschreibung, wie alles zusammenhängt." },
     { q: "Welche Apps passen zu dir?", a: "Apps für den Alltag: Familie, Organisation, Gesundheit, Training. An diesen Themen arbeite ich auch bei meinen eigenen Apps." },
@@ -208,7 +208,7 @@ const en: HireStrings = {
   hero: {
     eyebrow: "App development · Ulm, Germany · remote",
     title: "Hire an app developer: for iPhone, iPad, Mac and web.",
-    lede: "I'm Ben Kohler, a developer based in Ulm, Germany. I build apps for clients, from the first sketch to the App Store, at a fixed price from €999. I only work on one project at a time, so you always have the same person to talk to.",
+    lede: "I'm Ben Kohler, a developer based in Ulm, Germany. I build apps for clients, from the first sketch to the App Store, at a fixed price from €999. You always have the same person to talk to: me.",
     cta: "Ask for a fixed price",
     secondary: "What I offer",
   },
@@ -216,7 +216,7 @@ const en: HireStrings = {
     { value: "from €999", label: "fixed price, in writing up front" },
     { value: "Every week", label: "a new build on your iPhone" },
     { value: "Remote", label: "across Germany, from Ulm" },
-    { value: "1 project", label: "at a time, with my full attention" },
+    { value: "26 years", label: "of software experience" },
   ],
   platformsSection: {
     title: "What I build apps for.",
@@ -333,7 +333,7 @@ const en: HireStrings = {
     { q: "What do I have to pay for myself?", a: "The running costs are registered in your name: the Apple developer account, plus domain and hosting for the app's website. I set it all up and take care of it, but you pay for it. That way you own everything later and don't depend on me." },
     { q: "Which devices do you build apps for?", a: "My focus is the Apple ecosystem: iPhone, iPad and Mac, with Swift and SwiftUI. I always build a website for the app as well. You register the domain and hosting in your name and pay the running costs. Android is possible on request; we'll work out the right approach in the first call." },
     { q: "Do you only work in Ulm?", a: "No, I work with clients across Germany. Most of it happens over video and email. If you are near Ulm, we can also meet in person." },
-    { q: "When can you start?", a: "That depends on whether another project is running at the moment. I only work on one at a time, and I'll tell you in the first call when I can begin." },
+    { q: "When can you start?", a: "I'll tell you in the first call. The schedule comes with the quote." },
     { q: "How do I get feedback from my users?", a: "If you like, you can use Roadlight, a feedback board with voting, a public roadmap and a changelog. I built it myself and use it for my own apps. For my clients it is free, with no extra fee." },
     { q: "Who owns the app and the code?", a: "You do. The app runs in your App Store account, and you get the source code with a description of how everything fits together." },
     { q: "Which apps suit you?", a: "Everyday apps: family, organization, health, training. These are the same topics I work on in my own apps." },
