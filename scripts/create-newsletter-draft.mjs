@@ -55,7 +55,7 @@ if (data.heroImage) {
   <img src="${siteUrl}${heroPath}" width="${shownWidth}" height="${shownHeight}" alt="${esc(data.heroImageAlt)}" style="display:block;width:100%;max-width:${shownWidth}px;height:auto;margin:0 0 ${data.heroImageCredit ? 8 : 28}px;border:0;border-radius:14px">`;
   if (data.heroImageCredit) {
     heroHtml += `
-  <p style="margin:0 0 24px;color:#5c685f;font-size:12px">${esc(data.heroImageCredit)}</p>`;
+  <p style="margin:0 0 24px;color:#5c5c61;font-size:12px">${esc(data.heroImageCredit)}</p>`;
   }
   console.log(`Titelbild für die Mail: public${heroPath} (mit dem Beitrag committen und vor dem Versand veröffentlichen)`);
 }
@@ -65,14 +65,14 @@ articleHtml = articleHtml
   .replaceAll('href="/', `href="${siteUrl}/`)
   .replaceAll('src="/', `src="${siteUrl}/`);
 
-const html = `<div style="max-width:680px;margin:0 auto;padding:30px 20px;font-family:Arial,sans-serif;color:#162019;font-size:17px;line-height:1.65">
-  <p style="margin:0 0 24px;color:#5c685f;font-size:13px">Ben Kohler · Neue Beiträge</p>${heroHtml}
+const html = `<div style="max-width:680px;margin:0 auto;padding:30px 20px;font-family:Arial,sans-serif;color:#1d1d1f;font-size:17px;line-height:1.65">
+  <p style="margin:0 0 24px;color:#5c5c61;font-size:13px">Ben Kohler · Neue Beiträge</p>${heroHtml}
   <h1 style="margin:0 0 18px;font-size:38px;line-height:1.12">${data.title}</h1>
-  <p style="margin:0 0 30px;color:#5c685f;font-size:19px">${data.description}</p>
+  <p style="margin:0 0 30px;color:#5c5c61;font-size:19px">${data.description}</p>
   <div>${articleHtml}</div>
-  <hr style="margin:38px 0;border:0;border-top:1px solid #cbd2c9">
-  <p><a href="${canonicalUrl}" style="color:#9f321a;font-weight:700">Beitrag auf benkohler.de lesen</a></p>
-  <p style="margin-top:34px;color:#5c685f;font-size:12px">Du erhältst diese E-Mail, weil du neue Beiträge abonniert hast. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#5c685f">Abmelden</a></p>
+  <hr style="margin:38px 0;border:0;border-top:1px solid #d2d2d7">
+  <p><a href="${canonicalUrl}" style="color:#0066cc;font-weight:700">Beitrag auf benkohler.de lesen</a></p>
+  <p style="margin-top:34px;color:#5c5c61;font-size:12px">Du erhältst diese E-Mail, weil du neue Beiträge abonniert hast. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#5c5c61">Abmelden</a></p>
 </div>`;
 const text = `${data.title}\n\n${content.trim()}\n\nBeitrag im Web: ${canonicalUrl}\n\nAbmelden: {{{RESEND_UNSUBSCRIBE_URL}}}`;
 
