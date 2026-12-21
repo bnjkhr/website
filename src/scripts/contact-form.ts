@@ -16,6 +16,8 @@ type Field = HTMLInputElement | HTMLTextAreaElement;
 
 const MIN_TOKEN_AGE_MS = 3_250; // der Server verlangt 3 s; der Puffer deckt Uhrenrundung ab
 const MAX_TOKEN_AGE_MS = 100 * 60 * 1000;
+// Gleiche Regel wie isValidEmail auf dem Server: type=email lässt auch „a@b“ durch.
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const turnstile = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile;
 
@@ -62,7 +64,8 @@ export function initContactForm(form: HTMLFormElement) {
     let first: Field | undefined;
     for (const field of fields) {
       clearError(field);
-      if (field.value.trim() && field.checkValidity()) continue;
+      const value = field.value.trim();
+      if (value && field.checkValidity() && (field.type !== "email" || EMAIL.test(value))) continue;
       const message = document.createElement("p");
       message.className = "field-error";
       message.id = errorId(field);
@@ -119,8 +122,9 @@ export function initContactForm(form: HTMLFormElement) {
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || form.dataset.msgError);
+      // Antwortet statt des Handlers die Plattform (z. B. 504 mit HTML), gilt die allgemeine Meldung.
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result) throw new Error(result?.message || form.dataset.msgError);
       status.textContent = "";
       delete status.dataset.state;
       if (done) {
@@ -135,7 +139,8 @@ export function initContactForm(form: HTMLFormElement) {
     } catch (error) {
       // Die Eingaben bleiben stehen.
       status.dataset.state = "error";
-      status.textContent = error instanceof Error ? error.message : (form.dataset.msgError ?? "");
+      // fetch meldet einen Netzfehler als TypeError mit technischem Text.
+      status.textContent = error instanceof Error && !(error instanceof TypeError) ? error.message : (form.dataset.msgError ?? "");
     } finally {
       formToken = null; // ein Form-Token wird nach dem Absenden nicht wiederverwendet
       void fetchFormToken();
