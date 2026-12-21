@@ -5,7 +5,7 @@ import "../styles/landing.css";
 import Footer from "../components/Footer.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import type { NavItem } from "../i18n/landing";
-import { OG_LOCALE, otherLang, pagePath, ui, type PageKey, type Lang } from "../i18n";
+import { OG_LOCALE, otherLang, pagePath, socialImagePath, ui, type PageKey, type Lang } from "../i18n";
 
 interface Props {
   title: string;
@@ -24,7 +24,7 @@ const t = ui[lang];
 const origin = "https://benkohler.de";
 const absolute = (path: string) => new URL(path, origin).href;
 const path = pagePath(page, lang);
-const socialImage = absolute("/images/og-default.png");
+const socialImage = absolute(socialImagePath(lang));
 const graph = { "@context": "https://schema.org", "@graph": structuredData };
 ---
 

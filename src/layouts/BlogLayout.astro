@@ -2,7 +2,7 @@
 import "../styles/blog.css";
 import Footer from "../components/Footer.astro";
 import LangSwitch from "../components/LangSwitch.astro";
-import { OG_LOCALE, otherLang, pagePath, ui, type Lang } from "../i18n";
+import { OG_LOCALE, otherLang, pagePath, socialImagePath, ui, type Lang } from "../i18n";
 
 interface Props {
   title: string;
@@ -49,7 +49,7 @@ const hreflangs = alternatePath && alternateIsTranslation
       ];
     })()
   : [];
-const socialImage = new URL(heroImage ?? "/images/og-default.png", Astro.site);
+const socialImage = new URL(heroImage ?? socialImagePath(lang), Astro.site);
 const pageTitle = title === t.blog.title ? "Blog · Ben Kohler" : `${title} · Ben Kohler`;
 ---
 

@@ -255,3 +255,6 @@ const en: UiStrings = {
 };
 
 export const ui: Record<Lang, UiStrings> = { de, en };
+
+/** Vorschaubild für geteilte Links, wenn die Seite kein eigenes Bild hat. */
+export const socialImagePath = (lang: Lang) => `/images/og-${lang}.png`;

@@ -2,7 +2,7 @@
 import BlogLayout from "../layouts/BlogLayout.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { hire } from "../i18n/hire";
-import { otherLang, pagePath, type Lang } from "../i18n";
+import { otherLang, pagePath, socialImagePath, type Lang } from "../i18n";
 
 interface Props {
     lang: Lang;
@@ -27,7 +27,7 @@ const structuredData = {
             "legalName": "Ben Kohler Digital Services",
             "logo": `${site}/logo/logo.svg`,
             "url": pageUrl,
-            "image": `${site}/images/og-default.png`,
+            "image": `${site}${socialImagePath(lang)}`,
             "priceRange": t.priceRange,
             "founder": { "@id": `${site}/#person` },
             "address": { "@type": "PostalAddress", "addressLocality": "Ulm", "postalCode": "89073", "addressCountry": "DE" },
