@@ -47,7 +47,7 @@ const de: CostCopy = {
   model: "Bei Abrechnung nach Aufwand steht der Preis erst am Ende fest. Das Risiko liegt bei dir, wenn etwas länger dauert. Beim Festpreis steht der Betrag vorher im Angebot, zusammen mit dem, was dafür gebaut wird. Dauert es länger, geht das auf meine Kosten. Dafür legen wir den Umfang vorher fest, und Änderungen besprechen wir, bevor ich sie baue.",
   chargeHeading: "Was ich berechne",
   charge: [
-    "Eine erste Version liegt meist zwischen <strong>15.000 und 25.000&nbsp;€</strong>, zuzüglich Umsatzsteuer. Mein Angebot richtet sich an Unternehmen. Je mehr die App können soll, desto höher das Angebot. Darin sind Konzept und Bau enthalten. Das Konzept kommt zuerst: ein klickbarer Entwurf, der Umfang der ersten Version und ein Festpreis für jede Etappe, schriftlich, bevor ich mit dem Bau anfange. <a href=\"{hire}\">So arbeite ich.</a>",
+    "Eine erste Version liegt meist zwischen <strong>15.000 und 25.000&nbsp;€</strong>. Mein Angebot richtet sich an Unternehmen. Je mehr die App können soll, desto höher das Angebot. Darin sind Konzept und Bau enthalten. Das Konzept kommt zuerst: ein klickbarer Entwurf, der Umfang der ersten Version und ein Festpreis für jede Etappe, schriftlich, bevor ich mit dem Bau anfange. <a href=\"{hire}\">So arbeite ich.</a>",
     "Enthalten ist, was zu einer App gehört, die du veröffentlichen kannst: die Entwicklung, jede Woche ein neuer Stand per TestFlight, der Bau der Website zur App mit Datenschutzerklärung und Support-Seite, die Veröffentlichung in deinem App-Store-Konto, die Übergabe des Quellcodes und vier Wochen Betreuung nach dem Start. Auf Wunsch kommt <a href=\"https://roadlight.pro\" rel=\"noopener\">Roadlight</a> dazu, mein Feedback-Board für Nutzerwünsche, ohne Aufpreis.",
   ],
   goodHeading: "Woran du ein gutes Angebot erkennst",
@@ -92,7 +92,7 @@ const en: CostCopy = {
   model: "When billing by effort, the price is only known at the end. The risk is yours if something takes longer. With a fixed price, the amount is in the proposal up front, together with what will be built for it. If it takes longer, that's on me. In return we agree the scope beforehand, and we discuss any changes before I build them.",
   chargeHeading: "What I charge",
   charge: [
-    "A first version usually costs between <strong>€15,000 and €25,000</strong>, plus VAT. I work for businesses. The more the app needs to do, the higher the quote. Concept and build are included. The concept comes first: a clickable prototype, the scope of the first version and a fixed price for each stage, in writing before I start building. <a href=\"{hire}\">This is how I work.</a>",
+    "A first version usually costs between <strong>€15,000 and €25,000</strong>. I work for businesses. The more the app needs to do, the higher the quote. Concept and build are included. The concept comes first: a clickable prototype, the scope of the first version and a fixed price for each stage, in writing before I start building. <a href=\"{hire}\">This is how I work.</a>",
     "It includes everything that goes with an app you can publish: the development, a new build every week through TestFlight, a website for the app with a privacy policy and a support page, the release in your own App Store account, the handover of the source code and four weeks of support after launch. On request, <a href=\"https://roadlight.pro\" rel=\"noopener\">Roadlight</a> comes with it at no extra charge, my feedback board for user requests.",
   ],
   goodHeading: "How to recognise a good proposal",
