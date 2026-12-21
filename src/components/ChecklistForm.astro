@@ -1,0 +1,81 @@
+---
+import { ui, type Lang } from "../i18n";
+import { cost } from "../i18n/cost";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = cost[lang].checklist;
+const form = ui[lang].newsletter;
+// Optional Cloudflare Turnstile, same as in NewsletterForm.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
+---
+
+<aside class="checklist" id="checkliste" aria-labelledby="checklist-title">
+  <div>
+    <h2 id="checklist-title">{t.heading}</h2>
+    <p>{t.text}</p>
+  </div>
+  <img src={`/images/checkliste-${lang}.webp`} alt="" width="400" height="565" loading="lazy" decoding="async" />
+  <form action="/api/newsletter-subscribe" method="post" data-newsletter-form data-lang={lang} data-msg-pending={t.pending} data-msg-error={t.error} data-turnstile-sitekey={turnstileSiteKey || undefined}>
+    <input type="hidden" name="lang" value={lang} />
+    <input type="hidden" name="checklist" value="1" />
+    <label class="checklist__label" for="checklist-email">{form.emailLabel}</label>
+    <div class="checklist__controls">
+      <input id="checklist-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder={form.placeholder} maxlength="254" required />
+      <button type="submit">{t.submit}</button>
+    </div>
+    <label class="checklist__option"><input name="newsletter" type="checkbox" value="1" />{t.newsletter}</label>
+    <div class="checklist__trap" aria-hidden="true">
+      <label>{form.honeypot} <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    {turnstileSiteKey && <div data-turnstile-container></div>}
+    <p class="checklist__legal">{t.legalBefore}<a href="/datenschutz.html">{form.legalLink}</a>{form.legalAfter}</p>
+    <p class="checklist__status" role="status" aria-live="polite" data-newsletter-status></p>
+  </form>
+</aside>
+
+<script>
+  import "../scripts/newsletter-form";
+</script>
+
+<style>
+  .checklist {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 168px;
+    gap: 20px 34px;
+    align-items: center;
+    margin: 56px 0 64px;
+    padding: 34px 36px;
+    border-radius: 28px;
+    background: #e9effd;
+    color: #14234d;
+  }
+  .checklist h2 { margin: 0; color: inherit; font-size: 1.8rem; line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; }
+  .checklist p { margin: 12px 0 0; color: #3d4c78; font-size: 1.05rem; line-height: 1.45; }
+  .checklist img { width: 168px; height: auto; margin: 0; border: 0; border-radius: 10px; box-shadow: 0 10px 26px rgba(20, 35, 77, .18); transform: rotate(2deg); }
+  .checklist form { grid-column: 1 / -1; min-width: 0; }
+  .checklist__label { display: block; margin-bottom: 8px; font-size: .95rem; font-weight: 600; }
+  .checklist__controls { display: flex; gap: 10px; }
+  .checklist input[type="email"] { flex: 1; min-width: 0; min-height: 50px; padding: 0 14px; border: 1px solid #6e6e73; border-radius: 12px; background: #fff; color: #1d1d1f; font: inherit; }
+  .checklist button { min-height: 50px; padding: 0 24px; border: 0; border-radius: 99px; background: #0071e3; color: #fff; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .checklist button:hover { background: #0062c4; }
+  .checklist button:disabled { cursor: wait; opacity: .65; }
+  .checklist__option { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; cursor: pointer; }
+  .checklist__option input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #0071e3; }
+  .checklist .checklist__legal { margin-top: 4px; font-size: .88rem; }
+  .checklist__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .checklist .checklist__status { font-size: 1rem; font-weight: 600; color: #14234d; }
+  .checklist .checklist__status:empty { display: none; }
+  .checklist .checklist__status[data-state="error"] { color: #a3230f; }
+  .checklist__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  @media (max-width: 600px) {
+    .checklist { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; }
+    .checklist img { width: 128px; }
+    .checklist__controls { flex-direction: column; }
+    .checklist input[type="email"] { flex: none; }
+  }
+</style>

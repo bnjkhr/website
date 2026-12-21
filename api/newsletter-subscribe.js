@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { Resend } from "resend";
 import {
   createConfirmationToken,
@@ -10,12 +11,64 @@ import {
   sendStatus,
   verifyFormToken,
 } from "../lib/newsletter.js";
-import { messages, requestLang } from "../lib/i18n.js";
+import { LANGS, messages, requestLang } from "../lib/i18n.js";
 
-// The idempotency key allows one confirmation mail per address per day. A repeated
-// signup carries a fresh token, so Resend rejects the reused key and the signup counts
-// as sent. The earlier mail's link only works if it has not been used yet.
+// The idempotency key allows one mail of each kind per address per day. A repeated signup
+// carries a fresh token, so Resend rejects the reused key and the signup counts as sent.
+// The earlier mail's link only works if it has not been used yet.
 const ONE_DAY_MS = 86_400_000;
+
+// Read at startup, so a deployment without the files fails visibly on the first request.
+// vercel.json bundles them (`includeFiles`); docs/checkliste/ holds the sources.
+const checklistPdf = Object.fromEntries(LANGS.map((lang) => [
+  lang,
+  readFileSync(new URL(`../lib/checklist/${lang}.pdf`, import.meta.url)).toString("base64"),
+]));
+
+async function deliver(resend, mail, kind, email) {
+  const { error } = await resend.emails.send(mail, {
+    idempotencyKey: `${kind}-${emailHash(email)}-${Math.floor(Date.now() / ONE_DAY_MS)}`,
+  });
+  const repeated = Boolean(error) && IDEMPOTENCY_KEY_TAKEN.has(error.name);
+  return { error: repeated ? null : error, repeated };
+}
+
+function confirmationMail(email, lang, from, confirmationUrl) {
+  const mail = messages[lang].subscribe.mail;
+  const safeUrl = escapeHtml(confirmationUrl.toString());
+  return {
+    from,
+    to: email,
+    replyTo: process.env.NEWSLETTER_REPLY_TO || undefined,
+    subject: mail.subject,
+    text: mail.text(confirmationUrl),
+    html: `<div lang="${lang}" style="max-width:620px;margin:0 auto;padding:32px 20px;font-family:Arial,sans-serif;color:#162019;line-height:1.6">
+      <h1 style="font-size:30px;line-height:1.15">${mail.heading}</h1>
+      <p>${mail.intro}</p>
+      <p style="margin:28px 0"><a href="${safeUrl}" style="display:inline-block;padding:13px 18px;border-radius:10px;background:#162019;color:#fff;text-decoration:none;font-weight:700">${mail.button}</a></p>
+      <p style="font-size:13px;color:#5c685f">${mail.footnote}</p>
+    </div>`,
+  };
+}
+
+// No links on purpose: Resend tracks clicks, and this mail has no consent for that.
+function checklistMail(email, lang, from) {
+  const mail = messages[lang].checklist;
+  const at = String.fromCharCode(64);
+  return {
+    from,
+    to: email,
+    replyTo: process.env.NEWSLETTER_REPLY_TO || process.env.CONTACT_TO || `mail${at}benkohler.de`,
+    subject: mail.subject,
+    text: [...mail.paragraphs, mail.signature.join("\n"), mail.footnote].join("\n\n"),
+    html: `<div lang="${lang}" style="max-width:620px;margin:0 auto;padding:32px 20px;font-family:Arial,sans-serif;font-size:16px;color:#1d1d1f;line-height:1.6">
+      ${mail.paragraphs.map((text) => `<p>${text}</p>`).join("")}
+      <p>${mail.signature.join("<br>")}</p>
+      <p style="margin-top:28px;font-size:13px;color:#5c5c61">${mail.footnote}</p>
+    </div>`,
+    attachments: [{ filename: mail.filename, content: checklistPdf[lang] }],
+  };
+}
 
 async function passesTurnstile(secret, response, req) {
   if (typeof response !== "string" || !response) return false;
@@ -109,36 +162,39 @@ export default async function handler(req, res) {
     return;
   }
 
+  const resend = new Resend(apiKey);
+  const wantsChecklist = body.checklist === "1";
+
+  if (wantsChecklist) {
+    const { error, repeated } = await deliver(resend, checklistMail(email, lang, from), "checklist", email);
+    if (error) {
+      logSignup("error", "checklist-failed", req, email);
+      console.error("Checklist email failed", { name: error.name, message: error.message });
+      reply(502, { message: t.checklist.sendFailed });
+      return;
+    }
+    logSignup("log", repeated ? "checklist-already-sent" : "checklist-sent", req, email);
+    if (body.newsletter !== "1") {
+      reply(200, { title: t.checklist.sentTitle, message: t.checklist.sent });
+      return;
+    }
+  }
+
   const token = createConfirmationToken(email, tokenSecret);
   const confirmationUrl = new URL("/api/newsletter-confirm", siteUrl);
   confirmationUrl.searchParams.set("token", token);
   confirmationUrl.searchParams.set("lang", lang);
-  const safeUrl = escapeHtml(confirmationUrl.toString());
-  const mail = t.subscribe.mail;
-  const resend = new Resend(apiKey);
-  const { error } = await resend.emails.send({
-    from,
-    to: email,
-    replyTo: process.env.NEWSLETTER_REPLY_TO || undefined,
-    subject: mail.subject,
-    text: mail.text(confirmationUrl),
-    html: `<div lang="${lang}" style="max-width:620px;margin:0 auto;padding:32px 20px;font-family:Arial,sans-serif;color:#162019;line-height:1.6">
-      <h1 style="font-size:30px;line-height:1.15">${mail.heading}</h1>
-      <p>${mail.intro}</p>
-      <p style="margin:28px 0"><a href="${safeUrl}" style="display:inline-block;padding:13px 18px;border-radius:10px;background:#162019;color:#fff;text-decoration:none;font-weight:700">${mail.button}</a></p>
-      <p style="font-size:13px;color:#5c685f">${mail.footnote}</p>
-    </div>`,
-  }, {
-    idempotencyKey: `newsletter-confirm-${emailHash(email)}-${Math.floor(Date.now() / ONE_DAY_MS)}`,
-  });
-
-  if (error && !IDEMPOTENCY_KEY_TAKEN.has(error.name)) {
+  const { error, repeated } = await deliver(resend, confirmationMail(email, lang, from, confirmationUrl), "newsletter-confirm", email);
+  if (error) {
     logSignup("error", "resend-failed", req, email);
     console.error("Newsletter confirmation email failed", { name: error.name, message: error.message });
-    reply(502, { message: t.subscribe.sendFailed });
+    // The checklist is already out, so the request as a whole did not fail.
+    if (wantsChecklist) reply(200, { title: t.checklist.sentTitle, message: t.checklist.sentWithoutNewsletter });
+    else reply(502, { message: t.subscribe.sendFailed });
     return;
   }
 
-  logSignup("log", error ? "already-sent" : "sent", req, email);
-  reply(200, { title: t.status.okTitle, message: t.subscribe.checkInbox });
+  logSignup("log", repeated ? "already-sent" : "sent", req, email);
+  if (wantsChecklist) reply(200, { title: t.checklist.sentTitle, message: t.checklist.sentAndConfirm });
+  else reply(200, { title: t.status.okTitle, message: t.subscribe.checkInbox });
 }

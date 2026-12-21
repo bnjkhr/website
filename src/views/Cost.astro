@@ -2,6 +2,7 @@
 import BlogLayout from "../layouts/BlogLayout.astro";
 import { otherLang, pagePath, socialImagePath, type Lang } from "../i18n";
 import { cost } from "../i18n/cost";
+import ChecklistForm from "../components/ChecklistForm.astro";
 import UrlaubText from "../components/UrlaubText.astro";
 
 interface Props {
@@ -72,6 +73,8 @@ const structuredData = {
         <ul>
             {t.goodItems.map((item) => <li set:html={item} />)}
         </ul>
+
+        <ChecklistForm lang={lang} />
 
         <h2>{t.runningHeading}</h2>
         <p>{t.running}</p>
