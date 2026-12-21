@@ -32,7 +32,7 @@ Heute ist Heiligabend, und ich möchte mich bei dir bedanken. Dafür, dass du Fa
 
 ## Danke
 
-1.778 Menschen haben inzwischen ein Konto bei FamilyManager, in mehr als 1.200 Haushalten. Das hätte ich im Februar nicht erwartet, und es fühlt sich jedes Mal ein bisschen unwirklich an, wenn ich das lese.
+Mehr als 1.800 Menschen sind inzwischen bei FamilyManager dabei, in mehr als 1.200 Haushalten. Das hätte ich im Februar nicht erwartet, und es fühlt sich jedes Mal ein bisschen unwirklich an, wenn ich das lese.
 
 Mein Dank gilt allen, die mir geschrieben haben, auch wenn die Nachricht mit „Das funktioniert nicht“ anfing. Er gilt denen, die neue Versionen früh getestet und mir genau gesagt haben, was nicht stimmt. Und allen, die FamilyManager weiterempfohlen haben, an die Schwester, den Nachbarn oder die Eltern aus der Kita.
 
