@@ -21,10 +21,7 @@ export interface HireStrings {
   offerSection: { title: string; before: string; linkText: string; after: string };
   offerLabels: { price: string; duration: string };
   offers: { name: string; claim: string; text: string; price: string; duration: string; featured?: boolean }[];
-  equity: { title: string; paragraphs: string[]; cta: string };
   roadlight: { title: string; before: string; linkText: string; after: string };
-  exampleSection: { title: string; text: string; included: string; excluded: string; note: string };
-  example: { name: string; pitch: string; included: string[]; excluded: string[] };
   proofSection: { title: string; before: string; linkText: string; after: string };
   proofs: { name: string; text: string; meta: string; href: string }[];
   stepsSection: { title: string };
@@ -46,20 +43,20 @@ export interface HireStrings {
 const de: HireStrings = {
   seo: {
     title: "App entwickeln lassen: iPhone, iPad, Mac und Web",
-    description: "App entwickeln lassen zum Festpreis ab 999 €: Ben Kohler aus Ulm baut Apps fürs Apple-Ökosystem, bundesweit, mit wöchentlichen Testständen.",
+    description: "App entwickeln lassen zum Festpreis: Ben Kohler aus Ulm baut Apps fürs Apple-Ökosystem, bundesweit, mit wöchentlichen Testständen.",
   },
   breadcrumb: { home: "Startseite", hire: "App entwickeln lassen" },
   areaServed: "Deutschland",
-  priceRange: "ab 999 €",
+  priceRange: "15.000 bis 25.000 €",
   hero: {
     eyebrow: "App-Entwicklung · Ulm · bundesweit",
     title: "App entwickeln lassen: für iPhone, iPad, Mac und Web.",
-    lede: "Ich bin Ben Kohler, Entwickler aus Ulm. Ich baue Apps im Auftrag, vom ersten Entwurf bis in den App Store, zum Festpreis ab 999 €. Du hast eine feste Ansprechperson: mich.",
+    lede: "Ich bin Ben Kohler, Entwickler aus Ulm. Ich baue Apps im Auftrag, vom ersten Entwurf bis in den App Store, zum Festpreis. Du hast eine feste Ansprechperson: mich.",
     cta: "Festpreis anfragen",
     secondary: "Was ich anbiete",
   },
   facts: [
-    { value: "ab 999 €", label: "Festpreis, vorher schriftlich" },
+    { value: "Festpreis", label: "schriftlich, bevor ich anfange" },
     { value: "Jede Woche", label: "neuer Stand auf deinem iPhone" },
     { value: "Bundesweit", label: "remote, aus Ulm" },
     { value: "26 Jahre", label: "Erfahrung mit Software" },
@@ -87,7 +84,7 @@ const de: HireStrings = {
   ],
   offerSection: {
     title: "Was ich anbiete.",
-    before: "Zwei Pakete. Bei der ersten Version bekommst du einen Festpreis ab 999 €. Den genauen Betrag nennt dir das Angebot nach dem ersten Gespräch, bevor irgendetwas losgeht. Wie sich der Preis zusammensetzt, steht im ",
+    before: "Zwei Pakete. Eine erste Version liegt meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Den Festpreis bekommst du schriftlich, bevor ich anfange. Mein Angebot richtet sich an Unternehmen. Wie sich der Preis zusammensetzt, steht im ",
     linkText: "Kostenratgeber",
     after: ".",
   },
@@ -95,9 +92,9 @@ const de: HireStrings = {
   offers: [
     {
       name: "Erste Version",
-      claim: "Das Starterpaket: für eine Idee, die noch keine App ist.",
+      claim: "Für eine Idee, die noch keine App ist.",
       text: "Wir legen zusammen fest, was in die erste Version muss und was warten kann. Dann baue ich sie. Jede Woche landet ein neuer Stand über TestFlight auf deinem iPhone.",
-      price: "Festpreis ab 999 €",
+      price: "Meist 15.000 bis 25.000 €",
       duration: "Termin steht im Angebot",
       featured: true,
     },
@@ -106,51 +103,14 @@ const de: HireStrings = {
       claim: "Für eine App, die schon im Store ist.",
       text: "Ich reserviere dir feste Tage im Monat. Darin baue ich neue Funktionen, passe die App an neue iOS-Versionen an und kümmere mich um das, was deine Nutzer melden.",
       price: "Nach Absprache",
-      duration: "monatlich kündbar",
+      duration: "3 Monate, dann monatlich kündbar",
     },
   ],
-  equity: {
-    title: "Überzeugt mich deine Idee, steige ich ein.",
-    paragraphs: [
-      "Nicht jede Idee ist nur ein Auftrag. Bei manchen glaube ich so sehr an das Produkt, dass ich es mit dir zusammen aufbauen möchte. Dann bleibt mein Grundpreis niedrig, ab 999 €, und ich bin dafür am Erfolg beteiligt.",
-      "Wie die Beteiligung aussieht, legen wir gemeinsam fest: Anteile an der Firma, eine Umsatzbeteiligung, ein Anteil am Verkaufserlös oder etwas anderes, das zu deiner Idee passt. Du zahlst weniger, bevor die App etwas verdient. Ich trage ein Stück vom Risiko mit und habe dasselbe Ziel wie du: dass die App wächst.",
-      "Ob ich einsteige, entscheide ich nach dem ersten Gespräch. Du bekommst alles schriftlich, bevor ich anfange.",
-    ],
-    cta: "Idee schildern",
-  },
   roadlight: {
     title: "Feedback deiner Nutzer, ohne Aufpreis.",
     before: "Wer bei mir eine App entwickeln lässt, kann ",
     linkText: "Roadlight",
     after: " kostenlos mitnutzen, wenn er möchte: ein Board, auf dem deine Nutzer Wünsche einreichen und darüber abstimmen, mit öffentlicher Roadmap und Changelog. Ich habe Roadlight selbst gebaut und sammle damit das Feedback zu meinen eigenen Apps. Für dich kostet es keine zusätzliche Gebühr.",
-  },
-  exampleSection: {
-    title: "Ein Beispiel für das Starterpaket.",
-    text: "Ab 999 € bekommst du eine kleine, klar umrissene App. So kann das aussehen. Das Beispiel ist ausgedacht und zeigt den Umfang, nicht ein fertiges Produkt.",
-    included: "Im Starterpaket",
-    excluded: "Nicht im Starterpaket",
-    note: "Brauchst du etwas davon, wird das Angebot größer. Wir besprechen es im ersten Gespräch, und du siehst den Preis, bevor ich anfange.",
-  },
-  example: {
-    name: "Gießplan",
-    pitch: "Eine App, die dich ans Gießen deiner Zimmerpflanzen erinnert.",
-    included: [
-      "Liste deiner Pflanzen mit Name, Foto und Gießrhythmus",
-      "Erinnerung per Mitteilung, wenn eine Pflanze Wasser braucht",
-      "Ein Tippen auf „gegossen“ setzt den Rhythmus neu",
-      "Drei Screens: Übersicht, Pflanze, Einstellungen",
-      "Daten bleiben auf dem Gerät, keine Anmeldung",
-      "Website mit Datenschutzerklärung und Support-Seite (Domain und Webspace laufen auf deinen Namen)",
-      "Auf Wunsch Roadlight für Nutzerfeedback, ohne Aufpreis",
-      "Veröffentlichung in deinem App-Store-Konto, Quellcode für dich",
-    ],
-    excluded: [
-      "Konto und Anmeldung",
-      "Abgleich zwischen mehreren Geräten oder Nutzern",
-      "Bezahlfunktion oder Abo",
-      "Eigene Server und Datenbank",
-      "Eine Version für Android",
-    ],
   },
   proofSection: {
     title: "Meine eigenen Apps.",
@@ -173,8 +133,7 @@ const de: HireStrings = {
   ],
   faqSection: { title: "Fragen und Antworten." },
   faqs: [
-    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Meine Festpreise beginnen bei 999 €. Was am Ende im Angebot steht, hängt vom Umfang ab: wie viele Screens, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Nach dem ersten Gespräch bekommst du den Preis schriftlich, bevor irgendetwas losgeht." },
-    { q: "Kannst du dich auch mit Anteilen bezahlen lassen?", a: "Ja, wenn mich deine Idee überzeugt. Dann bleibt mein Grundpreis niedrig, und ich werde am Erfolg beteiligt: über Anteile an der Firma, eine Umsatzbeteiligung oder einen Anteil am Verkaufserlös. Die Form legen wir im ersten Gespräch fest und halten sie schriftlich fest, bevor ich anfange." },
+    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Eine erste Version liegt meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Was am Ende im Angebot steht, hängt vom Umfang ab: wie viele Screens, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Nach dem ersten Gespräch bekommst du den Preis schriftlich, bevor irgendetwas losgeht." },
     { q: "Was bedeutet Festpreis?", a: "Du zahlst genau den Betrag aus dem Angebot, auch wenn die Entwicklung länger dauert als geplant. Änderungen am Umfang besprechen wir vorher und halten sie schriftlich fest." },
     { q: "Was muss ich selbst bezahlen?", a: "Die laufenden Kosten laufen auf deinen Namen: das Entwicklerkonto bei Apple sowie Domain und Webspace für die Website zur App. Ich richte das alles für dich ein und kümmere mich darum, bezahlt wird es von dir. So gehört dir später alles und du bist nicht von mir abhängig." },
     { q: "Für welche Geräte baust du Apps?", a: "Mein Schwerpunkt ist das Apple-Ökosystem: iPhone, iPad und Mac, mit Swift und SwiftUI. Eine Website zur App baue ich immer mit. Domain und Webspace dafür buchst du auf deinen Namen, die laufenden Kosten trägst du. Android geht auf Anfrage, den passenden Weg klären wir im ersten Gespräch." },
@@ -200,20 +159,20 @@ const de: HireStrings = {
 const en: HireStrings = {
   seo: {
     title: "Hire an app developer: iPhone, iPad, Mac and web",
-    description: "Hire an app developer at a fixed price from €999: Ben Kohler, based in Ulm, Germany, builds apps for the Apple ecosystem, working remotely, with weekly test builds.",
+    description: "Hire an app developer at a fixed price: Ben Kohler, based in Ulm, Germany, builds apps for the Apple ecosystem, working remotely, with weekly test builds.",
   },
   breadcrumb: { home: "Home", hire: "Hire an app developer" },
   areaServed: "Germany",
-  priceRange: "from €999",
+  priceRange: "€15,000 to €25,000",
   hero: {
     eyebrow: "App development · Ulm, Germany · remote",
     title: "Hire an app developer: for iPhone, iPad, Mac and web.",
-    lede: "I'm Ben Kohler, a developer based in Ulm, Germany. I build apps for clients, from the first sketch to the App Store, at a fixed price from €999. You always have the same person to talk to: me.",
+    lede: "I'm Ben Kohler, a developer based in Ulm, Germany. I build apps for clients, from the first sketch to the App Store, at a fixed price. You always have the same person to talk to: me.",
     cta: "Ask for a fixed price",
     secondary: "What I offer",
   },
   facts: [
-    { value: "from €999", label: "fixed price, in writing up front" },
+    { value: "Fixed price", label: "in writing before I start" },
     { value: "Every week", label: "a new build on your iPhone" },
     { value: "Remote", label: "across Germany, from Ulm" },
     { value: "26 years", label: "of software experience" },
@@ -241,7 +200,7 @@ const en: HireStrings = {
   ],
   offerSection: {
     title: "What I offer.",
-    before: "Two packages. For the first version you get a fixed price from €999. The exact amount comes in the quote after our first call, before anything starts. How the price is made up is explained in the ",
+    before: "Two packages. A first version usually costs between €15,000 and €25,000, plus VAT. You get the fixed price in writing before I start. I work for businesses. How the price is made up is explained in the ",
     linkText: "cost guide",
     after: ".",
   },
@@ -249,9 +208,9 @@ const en: HireStrings = {
   offers: [
     {
       name: "First version",
-      claim: "The starter package: for an idea that isn't an app yet.",
+      claim: "For an idea that isn't an app yet.",
       text: "Together we decide what has to be in the first version and what can wait. Then I build it. Every week a new build lands on your iPhone through TestFlight.",
-      price: "Fixed price from €999",
+      price: "Usually €15,000 to €25,000",
       duration: "Date stated in the quote",
       featured: true,
     },
@@ -260,51 +219,14 @@ const en: HireStrings = {
       claim: "For an app that is already in the store.",
       text: "I reserve set days each month for you. In that time I build new features, adapt the app to new iOS versions and deal with what your users report.",
       price: "By arrangement",
-      duration: "cancel monthly",
+      duration: "3 months, then cancel monthly",
     },
   ],
-  equity: {
-    title: "If your idea convinces me, I'll get on board.",
-    paragraphs: [
-      "Not every idea is just a commission. With some, I believe in the product so much that I want to build it with you. Then my base price stays low, from €999, and in return I share in the success.",
-      "What that share looks like, we decide together: equity in the company, a revenue share, a share of the proceeds from a sale, or something else that fits your idea. You pay less before the app earns anything. I carry part of the risk and want the same thing you do: for the app to grow.",
-      "Whether I come on board is something I decide after the first call. You get everything in writing before I start.",
-    ],
-    cta: "Tell me your idea",
-  },
   roadlight: {
     title: "Feedback from your users, at no extra cost.",
     before: "If you have me build your app, you can use ",
     linkText: "Roadlight",
     after: " for free if you like: a board where your users submit requests and vote on them, with a public roadmap and changelog. I built Roadlight myself and use it to collect feedback on my own apps. For you it costs no additional fee.",
-  },
-  exampleSection: {
-    title: "An example of the starter package.",
-    text: "From €999 you get a small, clearly defined app. This is what that can look like. The example is made up and shows the scope, not a finished product.",
-    included: "In the starter package",
-    excluded: "Not in the starter package",
-    note: "If you need any of these, the quote gets bigger. We'll talk it through in the first call, and you see the price before I start.",
-  },
-  example: {
-    name: "Watering Plan",
-    pitch: "An app that reminds you to water your houseplants.",
-    included: [
-      "List of your plants with name, photo and watering interval",
-      "Notification when a plant needs water",
-      "One tap on “watered” resets the interval",
-      "Three screens: overview, plant, settings",
-      "Data stays on the device, no sign-in",
-      "Website with privacy policy and support page (domain and hosting registered in your name)",
-      "Roadlight for user feedback on request, at no extra cost",
-      "Published in your App Store account, source code handed over to you",
-    ],
-    excluded: [
-      "Account and sign-in",
-      "Syncing between several devices or users",
-      "Payments or subscriptions",
-      "Your own servers and database",
-      "An Android version",
-    ],
   },
   proofSection: {
     title: "My own apps.",
@@ -327,8 +249,7 @@ const en: HireStrings = {
   ],
   faqSection: { title: "Questions and answers." },
   faqs: [
-    { q: "What does it cost to have an app developed?", a: "My fixed prices start at €999. What ends up in the quote depends on the scope: how many screens, whether the app needs an account and a database, and whether it talks to other services. After the first call you get the price in writing, before anything starts." },
-    { q: "Can you take equity instead of part of the fee?", a: "Yes, if your idea convinces me. Then my base price stays low and I share in the success: through equity in the company, a revenue share or a share of the proceeds from a sale. We agree on the form in the first call and put it in writing before I start." },
+    { q: "What does it cost to have an app developed?", a: "A first version usually costs between €15,000 and €25,000, plus VAT. What ends up in the quote depends on the scope: how many screens, whether the app needs an account and a database, and whether it talks to other services. After the first call you get the price in writing, before anything starts." },
     { q: "What does fixed price mean?", a: "You pay exactly the amount in the quote, even if development takes longer than planned. We discuss any change in scope beforehand and put it in writing." },
     { q: "What do I have to pay for myself?", a: "The running costs are registered in your name: the Apple developer account, plus domain and hosting for the app's website. I set it all up and take care of it, but you pay for it. That way you own everything later and don't depend on me." },
     { q: "Which devices do you build apps for?", a: "My focus is the Apple ecosystem: iPhone, iPad and Mac, with Swift and SwiftUI. I always build a website for the app as well. You register the domain and hosting in your name and pay the running costs. Android is possible on request; we'll work out the right approach in the first call." },

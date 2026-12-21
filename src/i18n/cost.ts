@@ -30,7 +30,7 @@ export interface CostCopy {
 const de: CostCopy = {
   title: "Was kostet es, eine App entwickeln zu lassen?",
   layoutTitle: "Was kostet eine App?",
-  description: "Was eine App kostet, hängt vom Umfang ab, nicht vom Stundensatz. Warum ich zum Festpreis ab 999 € arbeite und woran du ein gutes Angebot erkennst.",
+  description: "Was eine App kostet, hängt vom Umfang ab, nicht vom Stundensatz. Mit welcher Spanne du rechnen kannst, warum ich zum Festpreis arbeite und woran du ein gutes Angebot erkennst.",
   inLanguage: "de-DE",
   breadcrumbs: { home: "Startseite", hire: "App entwickeln lassen", current: "Kosten" },
   back: "← App entwickeln lassen",
@@ -47,7 +47,7 @@ const de: CostCopy = {
   model: "Bei Abrechnung nach Aufwand steht der Preis erst am Ende fest. Du trägst das Risiko, wenn etwas länger dauert. Beim Festpreis steht der Betrag vorher im Angebot, zusammen mit dem, was dafür gebaut wird. Dauert es länger, trage ich das. Dafür legen wir den Umfang vorher fest, und Änderungen besprechen wir, bevor ich sie baue.",
   chargeHeading: "Was ich berechne",
   charge: [
-    "Meine Festpreise für die erste Version einer App beginnen bei <strong>999&nbsp;€</strong>. Das ist das Starterpaket für klar umrissene Apps mit überschaubarem Umfang, zum Beispiel eine App ohne Anmeldung und ohne Server, mit drei Screens. <a href=\"{hire}#beispiel-title\">Hier siehst du ein Beispiel.</a> Je mehr die App können soll, desto höher das Angebot. Den genauen Betrag bekommst du nach einem ersten Gespräch schriftlich, bevor irgendetwas losgeht.",
+    "Eine erste Version liegt meist zwischen <strong>15.000 und 25.000&nbsp;€</strong>, zuzüglich Umsatzsteuer. Mein Angebot richtet sich an Unternehmen. Je mehr die App können soll, desto höher das Angebot. Den Festpreis bekommst du nach einem ersten Gespräch schriftlich, bevor ich anfange. <a href=\"{hire}\">So arbeite ich.</a>",
     "Enthalten ist, was zu einer App gehört, die du veröffentlichen kannst: die Entwicklung, jede Woche ein neuer Stand per TestFlight, der Bau der Website zur App mit Datenschutzerklärung und Support-Seite, die Veröffentlichung in deinem App-Store-Konto und die Übergabe des Quellcodes. Auf Wunsch kommt <a href=\"https://roadlight.pro\" rel=\"noopener\">Roadlight</a> dazu, mein Feedback-Board für Nutzerwünsche, ohne Aufpreis.",
   ],
   goodHeading: "Woran du ein gutes Angebot erkennst",
@@ -61,13 +61,13 @@ const de: CostCopy = {
   runningHeading: "Laufende Kosten, die bei dir liegen",
   running: "Drei Posten laufen auf deinen Namen und werden von dir bezahlt: das Entwicklerkonto bei Apple, die Domain und der Webspace für die Website zur App. Ich richte sie dir ein und kümmere mich darum, die Rechnungen gehen aber an dich. So gehört dir später alles.",
   afterHeading: "Was nach dem Start kostet",
-  after: "Eine App ist mit der Veröffentlichung nicht fertig. Apple bringt jedes Jahr ein neues iOS, Nutzer melden Fehler und wünschen sich Funktionen. Dafür gibt es bei mir die Weiterentwicklung: feste Tage im Monat, monatlich kündbar. Dazu kommen die laufenden Kosten von oben.",
+  after: "Eine App ist mit der Veröffentlichung nicht fertig. Apple bringt jedes Jahr ein neues iOS, Nutzer melden Fehler und wünschen sich Funktionen. Dafür gibt es bei mir die Weiterentwicklung: feste Tage im Monat, für mindestens drei Monate, danach monatlich kündbar. Dazu kommen die laufenden Kosten von oben.",
   findHeading: "So findest du heraus, was deine App kostet",
   find: "Schreib mir ein paar Sätze: was die App können soll, für wen sie ist und bis wann du sie brauchst. Wir telefonieren eine halbe Stunde, das kostet nichts. Danach bekommst du ein schriftliches Angebot mit Festpreis.",
   cta: {
     heading: "Festpreis für deine App anfragen.",
-    text: "Ab 999&nbsp;€. Ich antworte innerhalb von zwei Werktagen.",
-    textVacation: "Ab 999&nbsp;€. Ich bin im Urlaub und antworte ab 11. Januar.",
+    text: "Ich antworte innerhalb von zwei Werktagen.",
+    textVacation: "Ich bin im Urlaub und antworte ab 11. Januar.",
     button: "Projekt anfragen",
   },
 };
@@ -75,7 +75,7 @@ const de: CostCopy = {
 const en: CostCopy = {
   title: "What does it cost to have an app developed?",
   layoutTitle: "What does an app cost?",
-  description: "What an app costs depends on its scope, not on an hourly rate. Why I work at a fixed price from €999, and how to recognise a good proposal.",
+  description: "What an app costs depends on its scope, not on an hourly rate. What range to expect, why I work at a fixed price, and how to recognise a good proposal.",
   inLanguage: "en",
   breadcrumbs: { home: "Home", hire: "Hire an app developer", current: "Cost" },
   back: "← Hire an app developer",
@@ -92,7 +92,7 @@ const en: CostCopy = {
   model: "When billing by effort, the price is only known at the end. You carry the risk if something takes longer. With a fixed price, the amount is in the proposal up front, together with what will be built for it. If it takes longer, that's on me. In return we agree the scope beforehand, and we discuss any changes before I build them.",
   chargeHeading: "What I charge",
   charge: [
-    "My fixed prices for the first version of an app start at <strong>€999</strong>. That is the starter package for clearly defined apps of manageable scope, for example an app with three screens and no sign-in or server. <a href=\"{hire}#beispiel-title\">Here is an example.</a> The more the app needs to do, the higher the quote. You get the exact amount in writing after a first conversation, before anything begins.",
+    "A first version usually costs between <strong>€15,000 and €25,000</strong>, plus VAT. I work for businesses. The more the app needs to do, the higher the quote. You get the fixed price in writing after a first conversation, before I start. <a href=\"{hire}\">This is how I work.</a>",
     "It includes everything that goes with an app you can publish: the development, a new build every week through TestFlight, a website for the app with a privacy policy and a support page, the release in your own App Store account and the handover of the source code. On request, <a href=\"https://roadlight.pro\" rel=\"noopener\">Roadlight</a> comes with it at no extra charge, my feedback board for user requests.",
   ],
   goodHeading: "How to recognise a good proposal",
@@ -106,13 +106,13 @@ const en: CostCopy = {
   runningHeading: "Running costs that are yours",
   running: "Three items run in your name and are paid by you: the Apple developer account, the domain and the hosting for the app's website. I set them up for you and take care of them, but the invoices go to you. That way you own everything in the end.",
   afterHeading: "What costs money after launch",
-  after: "An app isn't finished once it's released. Apple ships a new iOS every year, and users report bugs and ask for features. For that I offer ongoing development: fixed days each month, cancellable monthly. On top of that come the running costs above.",
+  after: "An app isn't finished once it's released. Apple ships a new iOS every year, and users report bugs and ask for features. For that I offer ongoing development: fixed days each month, for at least three months, then cancellable monthly. On top of that come the running costs above.",
   findHeading: "How to find out what your app costs",
   find: "Send me a few sentences: what the app should do, who it's for and when you need it. We talk for half an hour, at no cost. After that you receive a written proposal with a fixed price.",
   cta: {
     heading: "Ask for a fixed price for your app.",
-    text: "From €999. I reply within two working days.",
-    textVacation: "From €999. I'm on vacation and will reply from 11 January.",
+    text: "I reply within two working days.",
+    textVacation: "I'm on vacation and will reply from 11 January.",
     button: "Start a project",
   },
 };
