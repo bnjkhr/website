@@ -31,7 +31,7 @@ const de: UlmCopy = {
   back: "← App entwickeln lassen",
   intro: "Ich bin Ben Kohler und arbeite von Ulm aus. Wenn du in Ulm, Neu-Ulm oder der Region eine App brauchst, ist der Weg zu mir kurz: Wir können uns zum ersten Gespräch persönlich treffen, statt zu telefonieren. Danach läuft das meiste über Video und Mail, so wie bei Kunden im ganzen Land.",
   buildHeading: "Was ich für dich baue",
-  build: "Apps für das Apple-Ökosystem: iPhone, iPad und Mac, nativ mit Swift und SwiftUI. Zu jeder App baue ich eine Website mit Datenschutzerklärung und Support-Seite. Domain und Webspace buchst du auf deinen Namen, ich richte sie ein. Android geht auf Anfrage. Die erste Version baue ich zum Festpreis, schriftlich vor dem Start. Meist liegt sie zwischen 15.000 und 25.000&nbsp;€, zuzüglich Umsatzsteuer. Mein Angebot richtet sich an Unternehmen. Wie sich der Preis zusammensetzt, steht im <a href=\"{cost}\">Kostenratgeber</a>.",
+  build: "Apps für das Apple-Ökosystem: iPhone, iPad und Mac, nativ mit Swift und SwiftUI. Zu jeder App baue ich eine Website mit Datenschutzerklärung und Support-Seite. Domain und Webspace buchst du auf deinen Namen, ich richte sie ein. Android geht auf Anfrage. Die erste Version baue ich zum Festpreis, schriftlich vor dem Start. Meist liegt sie zwischen 15.000 und 25.000&nbsp;€. Mein Angebot richtet sich an Unternehmen. Wie sich der Preis zusammensetzt, steht im <a href=\"{cost}\">Kostenratgeber</a>.",
   workHeading: "Wie die Zusammenarbeit läuft",
   steps: [
     "Ein erstes Gespräch von einer halben Stunde, kostenlos.",
@@ -61,7 +61,7 @@ const en: UlmCopy = {
   back: "← Hire an app developer",
   intro: "I'm Ben Kohler, and I work from Ulm in southern Germany. If you're in Ulm, Neu-Ulm or the surrounding region and need an app, I'm close by: we can meet in person for a first conversation instead of talking on the phone. After that, most of the work happens over video calls and email, as it does for clients across the country.",
   buildHeading: "What I build for you",
-  build: "Apps for the Apple ecosystem: iPhone, iPad and Mac, built natively with Swift and SwiftUI. For every app I also build a website with a privacy policy and a support page. You register the domain and hosting in your own name, and I set them up. Android is possible on request. I build the first version at a fixed price, in writing before we start. It usually costs between €15,000 and €25,000, plus VAT. I work for businesses. How the price comes together is explained in the <a href=\"{cost}\">cost guide</a>.",
+  build: "Apps for the Apple ecosystem: iPhone, iPad and Mac, built natively with Swift and SwiftUI. For every app I also build a website with a privacy policy and a support page. You register the domain and hosting in your own name, and I set them up. Android is possible on request. I build the first version at a fixed price, in writing before we start. It usually costs between €15,000 and €25,000. I work for businesses. How the price comes together is explained in the <a href=\"{cost}\">cost guide</a>.",
   workHeading: "How we work together",
   steps: [
     "A free first conversation of about half an hour.",

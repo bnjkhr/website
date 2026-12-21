@@ -54,4 +54,4 @@ Mein Rat für viele Ideen: erst für eine Plattform bauen, schauen, ob die App g
 
 ## Was das für den Preis heißt
 
-Eine App für eine Plattform ist günstiger als dieselbe App für mehrere. Bei mir liegt eine erste Version meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Wovon der Preis abhängt, steht im [Kostenratgeber](/app-entwicklung-kosten/). Wie ich arbeite, findest du auf der Seite [App entwickeln lassen](/app-entwickeln-lassen/). Wer bei mir eine App entwickeln lässt, kann außerdem [Roadlight](https://roadlight.pro) kostenlos mitnutzen, mein Feedback-Board für Nutzerwünsche.
+Eine App für eine Plattform ist günstiger als dieselbe App für mehrere. Bei mir liegt eine erste Version meist zwischen 15.000 und 25.000 €. Wovon der Preis abhängt, steht im [Kostenratgeber](/app-entwicklung-kosten/). Wie ich arbeite, findest du auf der Seite [App entwickeln lassen](/app-entwickeln-lassen/). Wer bei mir eine App entwickeln lässt, kann außerdem [Roadlight](https://roadlight.pro) kostenlos mitnutzen, mein Feedback-Board für Nutzerwünsche.

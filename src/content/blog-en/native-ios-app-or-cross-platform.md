@@ -55,4 +55,4 @@ My advice for many ideas: build for one platform first, see whether the app is n
 
 ## What this means for the price
 
-An app for one platform costs less than the same app for several. With me, a first version usually costs between €15,000 and €25,000, plus VAT. What the price depends on is explained in the [cost guide](/en/app-development-cost/). How I work can be found on the page [Hire an app developer](/en/hire-an-app-developer/). If you have an app built by me, you can also use [Roadlight](https://roadlight.pro) for free, my feedback board for user requests.
+An app for one platform costs less than the same app for several. With me, a first version usually costs between €15,000 and €25,000. What the price depends on is explained in the [cost guide](/en/app-development-cost/). How I work can be found on the page [Hire an app developer](/en/hire-an-app-developer/). If you have an app built by me, you can also use [Roadlight](https://roadlight.pro) for free, my feedback board for user requests.

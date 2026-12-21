@@ -85,7 +85,7 @@ const de: HireStrings = {
   ],
   offerSection: {
     title: "Was ich anbiete.",
-    before: "Zwei Pakete. Eine erste Version liegt meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Den Festpreis bekommst du schriftlich, bevor ich anfange. Mein Angebot richtet sich an Unternehmen. Wie sich der Preis zusammensetzt, steht im ",
+    before: "Zwei Pakete. Eine erste Version liegt meist zwischen 15.000 und 25.000 €. Den Festpreis bekommst du schriftlich, bevor ich anfange. Mein Angebot richtet sich an Unternehmen. Wie sich der Preis zusammensetzt, steht im ",
     linkText: "Kostenratgeber",
     after: ".",
   },
@@ -143,7 +143,7 @@ const de: HireStrings = {
   ],
   faqSection: { title: "Fragen und Antworten." },
   faqs: [
-    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Eine erste Version liegt meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Was es am Ende kostet, hängt vom Umfang ab: wie viele Screens, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Den Festpreis für jede Etappe bekommst du schriftlich im Konzept, bevor der Bau losgeht." },
+    { q: "Was kostet es, eine App entwickeln zu lassen?", a: "Eine erste Version liegt meist zwischen 15.000 und 25.000 €. Was es am Ende kostet, hängt vom Umfang ab: wie viele Screens, ob die App ein Konto und eine Datenbank braucht und ob sie mit anderen Diensten spricht. Den Festpreis für jede Etappe bekommst du schriftlich im Konzept, bevor der Bau losgeht." },
     { q: "Was bedeutet Festpreis?", a: "Du zahlst genau den Betrag aus dem Angebot, auch wenn die Entwicklung länger dauert als geplant. Änderungen am Umfang besprechen wir vorher und halten sie schriftlich fest." },
     { q: "Was muss ich selbst bezahlen?", a: "Die laufenden Kosten laufen auf deinen Namen: das Entwicklerkonto bei Apple sowie Domain und Webspace für die Website zur App. Ich richte das alles für dich ein und kümmere mich darum, bezahlt wird es von dir. So gehört dir später alles und du bist nicht von mir abhängig." },
     { q: "Für welche Geräte baust du Apps?", a: "Mein Schwerpunkt ist das Apple-Ökosystem: iPhone, iPad und Mac, mit Swift und SwiftUI. Eine Website zur App baue ich immer mit. Domain und Webspace dafür buchst du auf deinen Namen, die laufenden Kosten zahlst du. Android geht auf Anfrage, den passenden Weg klären wir im ersten Gespräch." },
@@ -210,7 +210,7 @@ const en: HireStrings = {
   ],
   offerSection: {
     title: "What I offer.",
-    before: "Two packages. A first version usually costs between €15,000 and €25,000, plus VAT. You get the fixed price in writing before I start. I work for businesses. How the price is made up is explained in the ",
+    before: "Two packages. A first version usually costs between €15,000 and €25,000. You get the fixed price in writing before I start. I work for businesses. How the price is made up is explained in the ",
     linkText: "cost guide",
     after: ".",
   },
@@ -268,7 +268,7 @@ const en: HireStrings = {
   ],
   faqSection: { title: "Questions and answers." },
   faqs: [
-    { q: "What does it cost to have an app developed?", a: "A first version usually costs between €15,000 and €25,000, plus VAT. What it costs in the end depends on the scope: how many screens, whether the app needs an account and a database, and whether it talks to other services. You get the fixed price for each stage in writing in the concept, before the build starts." },
+    { q: "What does it cost to have an app developed?", a: "A first version usually costs between €15,000 and €25,000. What it costs in the end depends on the scope: how many screens, whether the app needs an account and a database, and whether it talks to other services. You get the fixed price for each stage in writing in the concept, before the build starts." },
     { q: "What does fixed price mean?", a: "You pay exactly the amount in the quote, even if development takes longer than planned. We discuss any change in scope beforehand and put it in writing." },
     { q: "What do I have to pay for myself?", a: "The running costs are registered in your name: the Apple developer account, plus domain and hosting for the app's website. I set it all up and take care of it, but you pay for it. That way you own everything later and don't depend on me." },
     { q: "Which devices do you build apps for?", a: "My focus is the Apple ecosystem: iPhone, iPad and Mac, with Swift and SwiftUI. I always build a website for the app as well. You register the domain and hosting in your name and pay the running costs. Android is possible on request; we'll work out the right approach in the first call." },

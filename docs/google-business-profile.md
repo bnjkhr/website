@@ -24,7 +24,7 @@ Ben Kohler Digital Services, App-Entwickler aus Ulm. Ich baue Apps im Auftrag f�
 
 ## Leistungen
 
-1. **App entwickeln lassen (erste Version).** Von der Idee bis in den App Store, mit wöchentlichen Testständen über TestFlight. Festpreis, meist zwischen 15.000 und 25.000 € zuzüglich Umsatzsteuer.
+1. **App entwickeln lassen (erste Version).** Von der Idee bis in den App Store, mit wöchentlichen Testständen über TestFlight. Festpreis, meist zwischen 15.000 und 25.000 €.
 2. **App-Weiterentwicklung.** Feste Tage im Monat für neue Funktionen, Anpassungen an neue iOS-Versionen und Nutzerfeedback. Mindestens drei Monate, danach monatlich kündbar.
 3. **Mac-App entwickeln.** Native Apps für macOS mit SwiftUI.
 4. **Website zur App.** Landingpage, Datenschutzerklärung und Support-Seite für den App-Store-Eintrag. Domain und Webspace laufen auf den Namen des Kunden, laufende Kosten trägt er.
