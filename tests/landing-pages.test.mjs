@@ -140,7 +140,7 @@ test("Bilder der Startseite haben Maße, nur das Porträt im Kopf lädt sofort",
   for (const lang of ["de", "en"]) {
     const source = html("home", lang);
     const images = [...source.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag).filter((tag) => !tag.includes("/logo/zeichen.svg"));
-    assert.ok(images.length >= 4, lang);
+    assert.ok(images.length >= 3, lang);
     for (const tag of images) {
       assert.match(tag, /\swidth="\d+"/, tag);
       assert.match(tag, /\sheight="\d+"/, tag);

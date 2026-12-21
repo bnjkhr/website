@@ -53,7 +53,7 @@ const de: HireStrings = {
     eyebrow: "App-Entwicklung · Ulm · bundesweit",
     title: "App entwickeln lassen: für iPhone, iPad, Mac und Web.",
     lede: "Ich bin Ben Kohler, Entwickler aus Ulm. Ich baue Apps im Auftrag, vom ersten Entwurf bis in den App Store, zum Festpreis. Du hast eine feste Ansprechperson: mich.",
-    cta: "Festpreis anfragen",
+    cta: "Erstgespräch anfragen",
     secondary: "Was ich anbiete",
   },
   facts: [
@@ -178,7 +178,7 @@ const en: HireStrings = {
     eyebrow: "App development · Ulm, Germany · remote",
     title: "Hire an app developer: for iPhone, iPad, Mac and web.",
     lede: "I'm Ben Kohler, a developer based in Ulm, Germany. I build apps for clients, from the first sketch to the App Store, at a fixed price. You always have the same person to talk to: me.",
-    cta: "Ask for a fixed price",
+    cta: "Request an intro call",
     secondary: "What I offer",
   },
   facts: [

@@ -47,7 +47,7 @@ const de: UlmCopy = {
     heading: "Erzähl mir von deiner App.",
     text: "Schreib mir, was die App können soll. Ich antworte innerhalb von zwei Werktagen.",
     textVacation: "Schreib mir, was die App können soll. Ich bin im Urlaub und antworte ab 11. Januar.",
-    button: "Projekt anfragen",
+    button: "Erstgespräch anfragen",
   },
 };
 
@@ -77,7 +77,7 @@ const en: UlmCopy = {
     heading: "Tell me about your app.",
     text: "Write to me about what the app should do. I reply within two working days.",
     textVacation: "Write to me about what the app should do. I'm on vacation and will reply from 11 January.",
-    button: "Start a project",
+    button: "Request an intro call",
   },
 };
 
