@@ -74,7 +74,7 @@ main > section { padding-block: var(--pad); }
 .brand { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: .95rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
 .brand img { width: 22px; height: 22px; }
 .nav__links { display: flex; align-items: center; }
-.nav__links a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-2); font-size: .82rem; text-decoration: none; }
+.nav__links a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-2); font-size: .82rem; text-decoration: none; white-space: nowrap; }
 .nav__links .nav__cta { padding-right: 0; color: var(--link); font-weight: 600; }
 
 /* Knöpfe und Links */
@@ -175,7 +175,6 @@ h1 { font-size: clamp(2.35rem, 6vw, 5.3rem); letter-spacing: -.055em; line-heigh
 @media (max-width: 820px) {
   h1 { font-size: clamp(2.35rem, 12.4vw, 5.3rem); }
   .shell { width: calc(100% - 36px); }
-  .nav__links a:not(.nav__cta):not([data-lang]) { display: none; }
   .hero .shell, .inquiry__inner { grid-template-columns: 1fr; }
   .plan li { grid-template-columns: 1fr auto; padding: 26px 0; }
   .plan p { grid-column: 1 / -1; grid-row: 2; }

@@ -4,6 +4,7 @@
 import "../styles/landing.css";
 import Footer from "../components/Footer.astro";
 import LangSwitch from "../components/LangSwitch.astro";
+import NavMenu from "../components/NavMenu.astro";
 import type { NavItem } from "../i18n/landing";
 import { OG_LOCALE, otherLang, pagePath, socialImagePath, ui, type PageKey, type Lang } from "../i18n";
 
@@ -13,7 +14,7 @@ interface Props {
   lang: Lang;
   /** Schlüssel in PAGES: bestimmt canonical, hreflang und den Sprachumschalter. */
   page: PageKey;
-  /** Knöpfe der Navigation; der letzte ist die Hauptaktion und bleibt auch auf schmalen Bildschirmen sichtbar. */
+  /** Knöpfe der Navigation; der letzte ist die Hauptaktion und bleibt immer in der Leiste, die übrigen wandern bis 960 px ins Menü. */
   nav: NavItem[];
   /** Objekte für den @graph der strukturierten Daten. */
   structuredData: Record<string, unknown>[];
@@ -69,6 +70,7 @@ const graph = { "@context": "https://schema.org", "@graph": structuredData };
                 {nav.map((item, index) => <a class:list={{ nav__cta: index === nav.length - 1 }} href={item.href}>{item.label}</a>)}
                 <LangSwitch lang={lang} currentPath={path} alternatePath={pagePath(page, otherLang(lang))} />
             </div>
+            <NavMenu lang={lang} items={nav.slice(0, -1)} currentPath={path} alternatePath={pagePath(page, otherLang(lang))} />
         </div>
     </nav>
     <main id="main" tabindex="-1">
