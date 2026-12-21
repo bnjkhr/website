@@ -38,7 +38,7 @@ These are real advantages. If roughly half of your users are on Android, that's 
 
 ## Why I stick with the Apple ecosystem
 
-I build my own apps natively: FamilyManager, GymBo, Track4Kids and StarTune. That's where my experience with Swift and SwiftUI comes from, and I pass it on to clients. I deliberately stay with what I do well instead of offering a bit of everything.
+I build my own apps natively: FamilyManager, GymBo and StarTune. That's where my experience with Swift and SwiftUI comes from, and I pass it on to clients. I deliberately stay with what I do well instead of offering a bit of everything.
 
 That doesn't mean Android is ruled out. I build Android on request. Whether that makes sense in your case, and by which route, we'll talk through in the first conversation.
 

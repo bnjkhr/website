@@ -37,7 +37,7 @@ Das sind echte Vorteile. Wenn deine Nutzer ungefähr zur Hälfte Android haben, 
 
 ## Warum ich beim Apple-Ökosystem bleibe
 
-Ich baue meine eigenen Apps nativ: FamilyManager, GymBo, Track4Kids und StarTune. Daraus habe ich Erfahrung mit Swift und SwiftUI, und die gebe ich an Auftraggeber weiter. Ich bleibe bewusst bei dem, was ich gut kann, statt von allem ein bisschen anzubieten.
+Ich baue meine eigenen Apps nativ: FamilyManager, GymBo und StarTune. Daraus habe ich Erfahrung mit Swift und SwiftUI, und die gebe ich an Auftraggeber weiter. Ich bleibe bewusst bei dem, was ich gut kann, statt von allem ein bisschen anzubieten.
 
 Das heißt nicht, dass Android ausgeschlossen ist. Ich baue Android auf Anfrage. Ob das in deinem Fall sinnvoll ist und auf welchem Weg, besprechen wir im ersten Gespräch.
 
