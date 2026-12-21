@@ -16,7 +16,7 @@ translationOf: "mein-setup-claude-code"
 
 I actually come from development. I originally started GymBo to get back into SwiftUI: programming myself, trying new things, catching up with the current state of the art. Along the way I quickly noticed that agentic coding helps enormously when I want to keep the pace high. The learning project gradually turned into the way I work today.
 
-Today I develop several apps in parallel and on my own: FamilyManager, GymBo, Track4Kids and a few other projects. That only works because AI agents do a large part of the implementation. My role has shifted as a result: I decide, I review, and I step in when something goes wrong.
+Today I develop several apps in parallel and on my own: FamilyManager, GymBo and a few other projects. That only works because AI agents do a large part of the implementation. My role has shifted as a result: I decide, I review, and I step in when something goes wrong.
 
 I've expanded this post into a kind of tutorial. If you want to build apps with Claude yourself, here you get a look inside the engine room: how the setup is built, which safety nets I've put in place, how a piece of code gets from an idea onto the test devices, and how I tell that something is really done. And also where things got stuck. At the end you'll find a checklist you can use to build your own setup.
 

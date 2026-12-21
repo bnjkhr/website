@@ -60,7 +60,7 @@ If you have an app built by me, you can use Roadlight for free if you like, at n
 
 ## 8. It continues afterwards
 
-The app isn't finished with its release. Every year a new iOS comes out, users report bugs and ask for features. That's what ongoing development is for: fixed days each month, cancellable monthly.
+The app isn't finished with its release. Every year a new iOS comes out, users report bugs and ask for features. That's what ongoing development is for: fixed days each month, for at least three months, then cancellable monthly.
 
 ## What you need to get started
 

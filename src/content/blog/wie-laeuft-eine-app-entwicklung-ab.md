@@ -59,7 +59,7 @@ Wenn du bei mir eine App entwickeln lässt, kannst du Roadlight kostenlos mitnut
 
 ## 8. Danach geht es weiter
 
-Mit der Veröffentlichung ist die App nicht fertig. Jedes Jahr kommt ein neues iOS, Nutzer melden Fehler und wünschen sich Funktionen. Dafür gibt es die Weiterentwicklung: feste Tage im Monat, monatlich kündbar.
+Mit der Veröffentlichung ist die App nicht fertig. Jedes Jahr kommt ein neues iOS, Nutzer melden Fehler und wünschen sich Funktionen. Dafür gibt es die Weiterentwicklung: feste Tage im Monat, für mindestens drei Monate, danach monatlich kündbar.
 
 ## Was du für den Start brauchst
 

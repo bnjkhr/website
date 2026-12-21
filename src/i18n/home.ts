@@ -28,7 +28,6 @@ export interface HomeStrings {
     title: string;
     lede: string;
     steps: { title: string; text: string }[];
-    equity: { text: string; link: string };
     cta: string;
     costLink: string;
   };
@@ -63,7 +62,7 @@ const de: HomeStrings = {
   },
   hero: {
     title: "Apps für den Alltag.",
-    lede: "Ich bin Ben, iOS-Entwickler aus Ulm. Ich baue meine eigenen Apps und auf Anfrage deine, zum Festpreis ab 999 €.",
+    lede: "Ich bin Ben, iOS-Entwickler aus Ulm. Ich baue meine eigenen Apps und auf Anfrage deine, zum Festpreis.",
     cta: "Kostenloses Erstgespräch anfragen",
     ctaProjects: "Projekte ansehen",
     portraitAlt: "Ben Kohler, Produktentwickler aus Ulm",
@@ -100,11 +99,10 @@ const de: HomeStrings = {
     title: "Deine App. Von mir gebaut.",
     lede: "Ich baue Apps im Auftrag, vom ersten Entwurf bis in den App Store. Bei mir hast du eine feste Ansprechperson: mich.",
     steps: [
-      { title: "1 · Klären", text: "Wir sprechen über Idee und Umfang. Du bekommst ein schriftliches Festpreis-Angebot ab 999 €, bevor irgendetwas losgeht." },
+      { title: "1 · Klären", text: "Wir sprechen über Idee und Umfang. Du bekommst ein schriftliches Festpreis-Angebot, bevor irgendetwas losgeht." },
       { title: "2 · Bauen", text: "Ich baue die erste Version nativ fürs iPhone. Jede Woche landet ein neuer Stand über TestFlight auf deinem Gerät." },
       { title: "3 · Veröffentlichen", text: "Ich begleite den Weg in den App Store und bleibe danach Ansprechperson." },
     ],
-    equity: { text: "Überzeugt mich deine Idee, steige ich auch mit Anteilen ein.", link: "So funktioniert die Beteiligung" },
     cta: "App entwickeln lassen",
     costLink: "Was kostet eine App?",
   },
@@ -172,7 +170,7 @@ const en: HomeStrings = {
   },
   hero: {
     title: "Apps for everyday life.",
-    lede: "I'm Ben, an iOS developer from Ulm, Germany. I build my own apps and, on request, yours, at a fixed price from €999.",
+    lede: "I'm Ben, an iOS developer from Ulm, Germany. I build my own apps and, on request, yours, at a fixed price.",
     cta: "Request a free intro call",
     ctaProjects: "See the projects",
     portraitAlt: "Ben Kohler, product developer from Ulm, Germany",
@@ -209,11 +207,10 @@ const en: HomeStrings = {
     title: "Your app. Built by me.",
     lede: "I build apps on commission, from the first sketch to the App Store. With me you have one fixed point of contact: me.",
     steps: [
-      { title: "1 · Clarify", text: "We talk about your idea and scope. You get a written fixed-price quote from €999 before anything starts." },
+      { title: "1 · Clarify", text: "We talk about your idea and scope. You get a written fixed-price quote before anything starts." },
       { title: "2 · Build", text: "I build the first version natively for the iPhone. Every week a new build lands on your device through TestFlight." },
       { title: "3 · Launch", text: "I take you through the App Store release and stay your point of contact afterwards." },
     ],
-    equity: { text: "If your idea convinces me, I can also come on board for equity.", link: "How the equity option works" },
     cta: "Hire an app developer",
     costLink: "What does an app cost?",
   },

@@ -37,7 +37,7 @@ Das sind echte Vorteile. Wenn deine Nutzer ungefähr zur Hälfte Android haben, 
 
 ## Warum ich beim Apple-Ökosystem bleibe
 
-Ich baue meine eigenen Apps nativ: FamilyManager, GymBo, Track4Kids und StarTune. Daraus habe ich Erfahrung mit Swift und SwiftUI, und die gebe ich an Auftraggeber weiter. Ich bleibe bewusst bei dem, was ich gut kann, statt von allem ein bisschen anzubieten.
+Ich baue meine eigenen Apps nativ: FamilyManager, GymBo und StarTune. Daraus habe ich Erfahrung mit Swift und SwiftUI, und die gebe ich an Auftraggeber weiter. Ich bleibe bewusst bei dem, was ich gut kann, statt von allem ein bisschen anzubieten.
 
 Das heißt nicht, dass Android ausgeschlossen ist. Ich baue Android auf Anfrage. Ob das in deinem Fall sinnvoll ist und auf welchem Weg, besprechen wir im ersten Gespräch.
 
@@ -54,4 +54,4 @@ Mein Rat für viele Ideen: erst für eine Plattform bauen, schauen, ob die App g
 
 ## Was das für den Preis heißt
 
-Eine App für eine Plattform ist günstiger als dieselbe App für mehrere. Meine Festpreise für die erste Version beginnen bei 999 €. Wovon der Preis abhängt, steht im [Kostenratgeber](/app-entwicklung-kosten/). Wie ich arbeite und was das Starterpaket enthält, findest du auf der Seite [App entwickeln lassen](/app-entwickeln-lassen/). Wer bei mir eine App entwickeln lässt, kann außerdem [Roadlight](https://roadlight.pro) kostenlos mitnutzen, mein Feedback-Board für Nutzerwünsche.
+Eine App für eine Plattform ist günstiger als dieselbe App für mehrere. Bei mir liegt eine erste Version meist zwischen 15.000 und 25.000 €, zuzüglich Umsatzsteuer. Wovon der Preis abhängt, steht im [Kostenratgeber](/app-entwicklung-kosten/). Wie ich arbeite, findest du auf der Seite [App entwickeln lassen](/app-entwickeln-lassen/). Wer bei mir eine App entwickeln lässt, kann außerdem [Roadlight](https://roadlight.pro) kostenlos mitnutzen, mein Feedback-Board für Nutzerwünsche.
