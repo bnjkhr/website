@@ -112,7 +112,7 @@ h1, h2, h3 {
 .blog-hero h1 { max-width: 900px; margin: 0; font-size: clamp(2.8rem, 7vw, 5.4rem); letter-spacing: -.05em; line-height: 1.04; text-wrap: balance; }
 .blog-hero p { max-width: 560px; margin: 22px 0 0; color: var(--ink-2);  font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.4; text-wrap: balance; }
 .blog-hero__links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 26px; margin-top: 16px; }
-.blog-hero__offer { margin-top: 14px; }
+.blog-hero .blog-hero__offer { margin-top: 14px; }
 .blog-hero__offer a { color: var(--link); }
 .blog-hero__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); text-decoration: none; font-size: 1.05rem; }
 .blog-hero__links a::after { content: "›"; margin-left: .3em; font-size: 1.2em; line-height: 1; }

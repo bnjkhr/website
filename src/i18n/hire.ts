@@ -174,7 +174,7 @@ const de: HireStrings = {
 const en: HireStrings = {
   seo: {
     title: "Hire an app developer: iPhone, iPad, Mac and web",
-    description: "Hire an app developer at a fixed price: Ben Kohler, based in Ulm, Germany, builds apps for the Apple ecosystem, working remotely, with weekly test builds.",
+    description: "Hire an app developer at a fixed price: Ben Kohler, based in Ulm, Germany, builds apps for businesses, for iPhone, iPad and Mac, working remotely, with weekly test builds.",
   },
   breadcrumb: { home: "Home", hire: "Hire an app developer" },
   areaServed: "Germany",
