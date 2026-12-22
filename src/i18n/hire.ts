@@ -20,6 +20,10 @@ export interface HireStrings {
   platforms: { name: string; claim: string; text: string }[];
   offerSection: { title: string; before: string; linkText: string; after: string };
   offerLabels: { price: string; duration: string };
+  /** Zeile unter den Paketen mit dem Link zu „Prozesse automatisieren“. */
+  otherOffer: { text: string; link: string };
+  /** Überschrift des Fallbeispiels TheraBoard. */
+  theraboardTitle: string;
   offers: { name: string; claim: string; text: string; price: string; duration: string; featured?: boolean }[];
   roadlight: { title: string; before: string; linkText: string; after: string };
   proofSection: { title: string; before: string; linkText: string; after: string };
@@ -44,7 +48,7 @@ export interface HireStrings {
 const de: HireStrings = {
   seo: {
     title: "App entwickeln lassen: iPhone, iPad, Mac und Web",
-    description: "App entwickeln lassen zum Festpreis: Ben Kohler aus Ulm baut Apps fürs Apple-Ökosystem, bundesweit, mit wöchentlichen Testständen.",
+    description: "App entwickeln lassen zum Festpreis: Ben Kohler aus Ulm baut Apps für Unternehmen, für iPhone, iPad und Mac, bundesweit, mit wöchentlichen Testständen.",
   },
   breadcrumb: { home: "Startseite", hire: "App entwickeln lassen" },
   areaServed: "Deutschland",
@@ -52,7 +56,7 @@ const de: HireStrings = {
   hero: {
     eyebrow: "App-Entwicklung · Ulm · bundesweit",
     title: "App entwickeln lassen: für iPhone, iPad, Mac und Web.",
-    lede: "Ich bin Ben Kohler, Entwickler aus Ulm. Ich baue Apps im Auftrag, vom ersten Entwurf bis in den App Store, zum Festpreis. Du hast eine feste Ansprechperson: mich.",
+    lede: "Ich bin Ben Kohler, Entwickler aus Ulm. Ich baue Apps für Unternehmen, vom ersten Entwurf bis in den App Store, zum Festpreis. Du hast eine feste Ansprechperson: mich.",
     cta: "Erstgespräch anfragen",
     secondary: "Was ich anbiete",
   },
@@ -90,13 +94,15 @@ const de: HireStrings = {
     after: ".",
   },
   offerLabels: { price: "Preis", duration: "Dauer" },
+  otherOffer: { text: "Du brauchst keine App, sondern weniger Handarbeit? ", link: "Prozesse automatisieren" },
+  theraboardTitle: "TheraBoard: Monatsabschluss in der App statt in Excel.",
   offers: [
     {
       name: "Erste Version",
       claim: "Für eine Idee, die noch keine App ist.",
       text: "Wir legen zusammen fest, was in die erste Version muss und was warten kann. Dann baue ich sie. Jede Woche landet ein neuer Stand über TestFlight auf deinem iPhone.",
       price: "Meist 15.000 bis 25.000 €",
-      duration: "Zeitplan kommt mit dem Konzept",
+      duration: "Meist 4 bis 6 Wochen nach dem Konzept",
       featured: true,
     },
     {
@@ -122,11 +128,10 @@ const de: HireStrings = {
   proofs: [
     { name: "FamilyManager", text: "Termine, Aufgaben und Einkäufe für Familien, auch über mehrere Haushalte hinweg.", meta: "iPhone", href: "https://familymanager.pro/landing" },
     { name: "GymBo", text: "Trainingstagebuch fürs iPhone.", meta: "iPhone", href: "https://gymbo.benkohler.de/" },
-    { name: "TheraBoard", text: "Eine Praxis rechnete jeden Monat von Hand in einer Excel-Tabelle ab, und ganz gestimmt hat sie nie. Im Oktober lief die erste Version von TheraBoard dort auf dem iPad. Seitdem sind über 80 Versionen entstanden, jede aus dem Alltag der Praxis.", meta: "iPad · in Erprobung", href: "https://theraboard.de/" },
     { name: "StarTune", text: "Songs schneller favorisieren.", meta: "macOS · Live", href: "https://startune.benkohler.de/" },
   ],
   voices: {
-    title: "Was Nutzer sagen.",
+    title: "Das sagen Nutzer meiner Apps.",
     stars: "5 von 5 Sternen",
     source: "Bewertungen aus dem App Store",
     items: [
@@ -148,10 +153,10 @@ const de: HireStrings = {
     { q: "Was muss ich selbst bezahlen?", a: "Die laufenden Kosten laufen auf deinen Namen: das Entwicklerkonto bei Apple sowie Domain und Webspace für die Website zur App. Ich richte das alles für dich ein und kümmere mich darum, bezahlt wird es von dir. So gehört dir später alles und du bist nicht von mir abhängig." },
     { q: "Für welche Geräte baust du Apps?", a: "Mein Schwerpunkt ist das Apple-Ökosystem: iPhone, iPad und Mac, mit Swift und SwiftUI. Eine Website zur App baue ich immer mit. Domain und Webspace dafür buchst du auf deinen Namen, die laufenden Kosten zahlst du. Android geht auf Anfrage, den passenden Weg klären wir im ersten Gespräch." },
     { q: "Arbeitest du nur in Ulm?", a: "Nein, ich arbeite bundesweit. Das meiste läuft über Video und Mail. Wenn du in der Nähe von Ulm bist, können wir uns auch treffen." },
-    { q: "Wann kannst du anfangen?", a: "Das sage ich dir im ersten Gespräch. Den Zeitplan bekommst du mit dem Konzept." },
+    { q: "Wann kannst du anfangen?", a: "Das sage ich dir im ersten Gespräch. Den genauen Plan bekommst du mit dem Konzept, der Bau dauert danach meist 4 bis 6 Wochen." },
     { q: "Wie bekomme ich Feedback von meinen Nutzern?", a: "Wenn du möchtest, nutzt du Roadlight mit, ein Feedback-Board mit Abstimmung, öffentlicher Roadmap und Changelog. Ich habe es selbst gebaut und nutze es für meine eigenen Apps. Für meine Kunden ist es kostenlos, ohne extra Gebühr." },
     { q: "Wem gehört die App und der Code?", a: "Dir. Die App läuft in deinem App-Store-Konto, und du bekommst den Quellcode mit einer Beschreibung, wie alles zusammenhängt." },
-    { q: "Welche Apps passen zu dir?", a: "Apps für den Alltag: Familie, Organisation, Gesundheit, Training. An diesen Themen arbeite ich auch bei meinen eigenen Apps." },
+    { q: "Welche Apps passen zu dir?", a: "Apps, mit denen ein Unternehmen Arbeit spart oder seinen Kunden etwas anbietet. Ein Beispiel ist TheraBoard für Therapiepraxen." },
     { q: "Was machst du nicht?", a: "Spiele. Und Projekte, die in zwei Wochen fertig sein müssen." },
   ],
   contact: {
@@ -169,7 +174,7 @@ const de: HireStrings = {
 const en: HireStrings = {
   seo: {
     title: "Hire an app developer: iPhone, iPad, Mac and web",
-    description: "Hire an app developer at a fixed price: Ben Kohler, based in Ulm, Germany, builds apps for the Apple ecosystem, working remotely, with weekly test builds.",
+    description: "Hire an app developer at a fixed price: Ben Kohler, based in Ulm, Germany, builds apps for businesses, for iPhone, iPad and Mac, working remotely, with weekly test builds.",
   },
   breadcrumb: { home: "Home", hire: "Hire an app developer" },
   areaServed: "Germany",
@@ -177,7 +182,7 @@ const en: HireStrings = {
   hero: {
     eyebrow: "App development · Ulm, Germany · remote",
     title: "Hire an app developer: for iPhone, iPad, Mac and web.",
-    lede: "I'm Ben Kohler, a developer based in Ulm, Germany. I build apps for clients, from the first sketch to the App Store, at a fixed price. You always have the same person to talk to: me.",
+    lede: "I'm Ben Kohler, a developer based in Ulm, Germany. I build apps for businesses, from the first sketch to the App Store, at a fixed price. You always have the same person to talk to: me.",
     cta: "Request an intro call",
     secondary: "What I offer",
   },
@@ -215,13 +220,15 @@ const en: HireStrings = {
     after: ".",
   },
   offerLabels: { price: "Price", duration: "Duration" },
+  otherOffer: { text: "Do you need less manual work rather than an app? ", link: "Automate processes" },
+  theraboardTitle: "TheraBoard: closing the month in an app instead of Excel.",
   offers: [
     {
       name: "First version",
       claim: "For an idea that isn't an app yet.",
       text: "Together we decide what has to be in the first version and what can wait. Then I build it. Every week a new build lands on your iPhone through TestFlight.",
       price: "Usually €15,000 to €25,000",
-      duration: "Schedule comes with the concept",
+      duration: "Usually 4 to 6 weeks after the concept",
       featured: true,
     },
     {
@@ -247,11 +254,10 @@ const en: HireStrings = {
   proofs: [
     { name: "FamilyManager", text: "Appointments, tasks and shopping for families, across several households.", meta: "iPhone", href: "https://familymanager.pro/landing" },
     { name: "GymBo", text: "A workout log for iPhone.", meta: "iPhone", href: "https://gymbo.benkohler.de/" },
-    { name: "TheraBoard", text: "A practice did its monthly billing by hand in an Excel sheet, and it never quite added up. In October the first version of TheraBoard went live there on the iPad. Since then more than 80 versions have followed, each one built from the practice's daily routine.", meta: "iPad · pilot phase", href: "https://theraboard.de/" },
     { name: "StarTune", text: "Favorite songs faster.", meta: "macOS · Live", href: "https://startune.benkohler.de/" },
   ],
   voices: {
-    title: "What users say.",
+    title: "What users of my apps say.",
     stars: "5 out of 5 stars",
     source: "App Store reviews, translated from German",
     items: [
@@ -273,10 +279,10 @@ const en: HireStrings = {
     { q: "What do I have to pay for myself?", a: "The running costs are registered in your name: the Apple developer account, plus domain and hosting for the app's website. I set it all up and take care of it, but you pay for it. That way you own everything later and don't depend on me." },
     { q: "Which devices do you build apps for?", a: "My focus is the Apple ecosystem: iPhone, iPad and Mac, with Swift and SwiftUI. I always build a website for the app as well. You register the domain and hosting in your name and pay the running costs. Android is possible on request; we'll work out the right approach in the first call." },
     { q: "Do you only work in Ulm?", a: "No, I work with clients across Germany. Most of it happens over video and email. If you are near Ulm, we can also meet in person." },
-    { q: "When can you start?", a: "I'll tell you in the first call. The schedule comes with the concept." },
+    { q: "When can you start?", a: "I'll tell you in the first call. The detailed plan comes with the concept; the build then usually takes 4 to 6 weeks." },
     { q: "How do I get feedback from my users?", a: "If you like, you can use Roadlight, a feedback board with voting, a public roadmap and a changelog. I built it myself and use it for my own apps. For my clients it is free, with no extra fee." },
     { q: "Who owns the app and the code?", a: "You do. The app runs in your App Store account, and you get the source code with a description of how everything fits together." },
-    { q: "Which apps suit you?", a: "Everyday apps: family, organization, health, training. These are the same topics I work on in my own apps." },
+    { q: "Which apps suit you?", a: "Apps that save a business work or offer something to its customers. One example is TheraBoard for therapy practices." },
     { q: "What don't you do?", a: "Games. And projects that have to be finished in two weeks." },
   ],
   contact: {

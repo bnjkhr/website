@@ -1,6 +1,7 @@
 ---
 import BlogLayout from "../layouts/BlogLayout.astro";
 import ContactForm from "../components/ContactForm.astro";
+import TheraBoardCase from "../components/TheraBoardCase.astro";
 import { hire } from "../i18n/hire";
 import { otherLang, pagePath, socialImagePath, type Lang } from "../i18n";
 
@@ -26,7 +27,7 @@ const structuredData = {
             "name": "Ben Kohler Digital Services",
             "legalName": "Ben Kohler Digital Services",
             "logo": `${site}/logo/logo.svg`,
-            "url": pageUrl,
+            "url": `${site}${pagePath("home", lang)}`,
             "image": `${site}${socialImagePath(lang)}`,
             "priceRange": t.priceRange,
             "founder": { "@id": `${site}/#person` },
@@ -38,7 +39,7 @@ const structuredData = {
                 "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": offer.name, "description": offer.text },
                 ...(index === 0 && {
-                    "priceSpecification": { "@type": "PriceSpecification", "minPrice": 15000, "maxPrice": 25000, "priceCurrency": "EUR", "valueAddedTaxIncluded": false },
+                    "priceSpecification": { "@type": "PriceSpecification", "minPrice": 15000, "maxPrice": 25000, "priceCurrency": "EUR" },
                 }),
             })),
         },
@@ -126,8 +127,11 @@ const structuredData = {
                     </article>
                 ))}
             </div>
+            <p class="offers__other">{t.otherOffer.text}<a href={pagePath("processes", lang)}>{t.otherOffer.link} ›</a></p>
         </div>
     </section>
+
+    <TheraBoardCase lang={lang} title={t.theraboardTitle} />
 
     <div class="voices" role="region" aria-labelledby="voices-title">
         <div class="shell">
@@ -249,7 +253,10 @@ const structuredData = {
     .offer__facts dd { margin: 0; font-weight: 650; text-align: right; }
 
 
-    .proofs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .offers__other { margin: 28px 0 0; color: var(--ink-2); font-size: 1.05rem; }
+    .offers__other a { color: var(--link); }
+
+    .proofs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .proof { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 28px; border-radius: var(--radius); background: var(--card); text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
     .proof:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -22px rgba(0, 0, 0, .22); }
     .proof__name { grid-column: 1; font-size: 1.5rem; font-weight: 700; letter-spacing: -.035em; }
@@ -296,5 +303,7 @@ const structuredData = {
 
     @media (max-width: 480px) {
         .facts { grid-template-columns: 1fr; }
+        /* „Weiterentwicklung“ muss bei 320 px in die Karte passen. */
+        .offer h3 { font-size: clamp(1.5rem, 7.6vw, 1.9rem); }
     }
 </style>

@@ -91,6 +91,8 @@ test("normalizes and validates email addresses", () => {
   assert.equal(normalizeEmail("  Ben@Example.DE "), "ben@example.de");
   assert.equal(isValidEmail("ben@example.de"), true);
   assert.equal(isValidEmail("not-an-email"), false);
+  for (const email of ["x<ben@example.de>", "ben@example.de,x@example.de", "\"x\"@example.de", "ben@[example.de]"]) assert.equal(isValidEmail(email), false);
+  assert.equal(isValidEmail("ben+test@mail.example.de"), true);
 });
 
 test("confirmation token round-trips and expires", () => {
@@ -519,7 +521,7 @@ test("contact form sends the message to the owner with the visitor as reply-to",
     const [mail] = emailsSent(calls);
     assert.equal(mail.body.to, "owner@example.com");
     assert.equal(mail.body.reply_to, email);
-    assert.match(mail.body.subject, /App-Projekt anfragen: Erika Muster/);
+    assert.match(mail.body.subject, /Projektanfrage: Erika Muster/);
     assert.match(mail.body.text, /ich brauche eine App/);
   });
 });
@@ -730,7 +732,7 @@ test("contact form answers in the requested language but mails the owner in Germ
     assert.equal(sent.statusCode, 200);
     assert.equal(JSON.parse(sent.body).title, "Thank you!");
     const [mail] = emailsSent(calls);
-    assert.match(mail.body.subject, /App-Projekt anfragen: Erika Muster/);
+    assert.match(mail.body.subject, /Projektanfrage: Erika Muster/);
     assert.match(mail.body.html, /Neue Nachricht über das Kontaktformular/);
 
     const missing = await callHandler(contactHandler, contactRequest(contactBody({ lang: "en", message: "" })));

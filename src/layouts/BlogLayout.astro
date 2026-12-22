@@ -51,9 +51,12 @@ const hreflangs = alternatePath && alternateIsTranslation
     })()
   : [];
 const socialImage = new URL(heroImage ?? socialImagePath(lang), Astro.site);
+// Der Blog steht nur auf den Blogseiten selbst in der Navigation, sonst in der Fußzeile.
+const showBlog = Boolean(current(pagePath("blog", lang)));
+const inquiryUrl = current(pagePath("hire", lang)) ? "#anfrage" : `${home}#anfrage`;
 const menu = [
   { href: `${home}#projekte`, label: t.nav.projects },
-  ...(["hire", "processes", "blog", "contact"] as const).map((key) => ({ href: pagePath(key, lang), label: t.nav[key], current: Boolean(current(pagePath(key, lang))) })),
+  ...(["hire", "processes", ...(showBlog ? ["blog"] as const : []), "contact"] as const).map((key) => ({ href: pagePath(key, lang), label: t.nav[key], current: Boolean(current(pagePath(key, lang))) })),
 ];
 const pageTitle = title === t.blog.title ? "Blog · Ben Kohler" : `${title} · Ben Kohler`;
 ---
@@ -96,10 +99,10 @@ const pageTitle = title === t.blog.title ? "Blog · Ben Kohler" : `${title} · B
         <a class="brand" href={home}><span class="brand__mark" aria-hidden="true"></span><span>Ben Kohler<span class="brand__sub"> | Digital Services</span></span></a>
         <div class="nav__links">
           <a href={`${home}#projekte`}>{t.nav.projects}</a>
-          <a class="nav__hire" href={current(pagePath("hire", lang)) ? "#anfrage" : pagePath("hire", lang)} aria-current={current(pagePath("hire", lang))}><span class="nav__long">{t.nav.hire}</span><span class="nav__short">{t.nav.hireShort}</span></a>
+          <a href={pagePath("hire", lang)} aria-current={current(pagePath("hire", lang))}>{t.nav.hire}</a>
           <a href={pagePath("processes", lang)} aria-current={current(pagePath("processes", lang))}>{t.nav.processes}</a>
-          <a href={pagePath("blog", lang)} aria-current={current(pagePath("blog", lang))}>{t.nav.blog}</a>
-          <a class="nav__mail" href={pagePath("contact", lang)} aria-current={current(pagePath("contact", lang))}>{t.nav.contact}</a>
+          {showBlog && <a href={pagePath("blog", lang)} aria-current="page">{t.nav.blog}</a>}
+          <a class="nav__cta" href={inquiryUrl}>{t.nav.inquiry}</a>
           <LangSwitch lang={lang} currentPath={canonicalPath} alternatePath={alternatePath} />
         </div>
         <NavMenu lang={lang} items={menu} currentPath={canonicalPath} alternatePath={alternatePath} />

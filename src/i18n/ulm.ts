@@ -6,6 +6,8 @@ export interface UlmCopy {
   title: string;
   layoutTitle: string;
   description: string;
+  /** Einstieg unter der Überschrift, in der Ich-Form. */
+  lede: string;
   pageName: string;
   breadcrumbs: { home: string; hire: string; current: string };
   inLanguage: string;
@@ -24,7 +26,8 @@ export interface UlmCopy {
 const de: UlmCopy = {
   title: "App-Entwickler in Ulm und Neu-Ulm",
   layoutTitle: "App-Entwickler Ulm",
-  description: "Ben Kohler baut iPhone-, iPad- und Mac-Apps für Kunden in Ulm, Neu-Ulm und Umgebung. Festpreis, persönliche Treffen möglich.",
+  description: "App-Entwickler in Ulm: Ben Kohler baut Apps für Unternehmen in Ulm, Neu-Ulm und Umgebung. Festpreis, persönliche Treffen möglich.",
+  lede: "Ich baue Apps für Unternehmen in Ulm, Neu-Ulm und der Region und automatisiere Abläufe, die Zeit kosten. Zum Festpreis, und zum ersten Gespräch können wir uns treffen.",
   pageName: "App-Entwickler Ulm",
   breadcrumbs: { home: "Startseite", hire: "App entwickeln lassen", current: "App-Entwickler Ulm" },
   inLanguage: "de-DE",
@@ -54,7 +57,8 @@ const de: UlmCopy = {
 const en: UlmCopy = {
   title: "App developer in Ulm, Germany",
   layoutTitle: "App developer in Ulm",
-  description: "Ben Kohler builds iPhone, iPad and Mac apps for clients in Ulm, Neu-Ulm and the surrounding region of southern Germany. Fixed price, in-person meetings possible.",
+  description: "App developer in Ulm: Ben Kohler builds apps for businesses in Ulm, Neu-Ulm and the surrounding region. Fixed price, in-person meetings possible.",
+  lede: "I build apps for businesses in Ulm, Neu-Ulm and the region, and I automate processes that cost time. At a fixed price, and we can meet in person for the first conversation.",
   pageName: "App developer in Ulm, Germany",
   breadcrumbs: { home: "Home", hire: "Hire an app developer", current: "App developer in Ulm" },
   inLanguage: "en",

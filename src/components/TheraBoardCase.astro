@@ -42,9 +42,11 @@ const t = theraboardStrings[lang];
 </section>
 
 <style>
-  .tb { background: #e9effd; color: #14234d; }
+  /* Vollständig hier, weil „App entwickeln lassen“ landing.css nicht lädt. */
+  .tb { padding-block: clamp(72px, 9vw, 128px); background: #e9effd; color: #14234d; }
+  .tb h2 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -.045em; line-height: 1.06; }
   .tb .shell { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(20px, 3vw, 36px) clamp(32px, 6vw, 88px); align-items: start; }
-  .tb .sub { color: #3d4c78; }
+  .tb .sub { max-width: 52ch; margin: 18px 0 0; color: #3d4c78; font-size: 1.15rem; text-wrap: pretty; }
   .tb .shell > figure { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
   .tb img { display: block; width: 100%; height: auto; border: 9px solid #131315; border-radius: 26px; }
   .tb .shell > figure figcaption { margin-top: 12px; color: #3d4c78; font-size: .9rem; }
@@ -61,7 +63,7 @@ const t = theraboardStrings[lang];
   .tb__quote blockquote { margin: 0; font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; }
   .tb__quote figcaption { margin-top: 16px; color: #3d4c78; font-size: .95rem; }
   .tb__quote figcaption strong { display: block; color: #14234d; font-weight: 600; }
-  .tb .link { justify-self: start; color: #14234d; text-decoration: underline; text-underline-offset: .25em; }
+  .tb .link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.05rem; justify-self: start; color: #14234d; text-decoration: underline; text-underline-offset: .25em; }
 
   @media (max-width: 820px) {
     .tb .shell { grid-template-columns: 1fr; }
