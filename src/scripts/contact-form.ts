@@ -17,7 +17,7 @@ type Field = HTMLInputElement | HTMLTextAreaElement;
 const MIN_TOKEN_AGE_MS = 3_250; // der Server verlangt 3 s; der Puffer deckt Uhrenrundung ab
 const MAX_TOKEN_AGE_MS = 100 * 60 * 1000;
 // Gleiche Regel wie isValidEmail auf dem Server: type=email lässt auch „a@b“ durch.
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@<>()[\],;:"\\]+@[^\s@<>()[\],;:"\\]+\.[^\s@<>()[\],;:"\\]+$/;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const turnstile = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile;
 

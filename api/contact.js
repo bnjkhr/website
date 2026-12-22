@@ -12,7 +12,7 @@ import { BUDGETS, cleanChoice, cleanSource, contactMail, FREQUENCIES, inquiryCon
 import { messages, requestLang } from "../lib/i18n.js";
 
 const TOPICS = {
-  projekt: "App-Projekt anfragen",
+  projekt: "Projektanfrage",
   prozesse: "Prozesse automatisieren",
   feedback: "Frage oder Feedback zu einer App",
   sonstiges: "Sonstiges",
@@ -27,6 +27,7 @@ const MAX_MESSAGE = 5000;
 const HOURLY_LIMIT = 3;
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
+const CONFIRMATION_TIMEOUT_MS = 5000;
 
 async function sendWithinLimit(resend, mail) {
   const hour = Math.floor(Date.now() / HOUR_MS);
@@ -38,14 +39,20 @@ async function sendWithinLimit(resend, mail) {
   return { limited: true, retryAfterSeconds: Math.ceil(((hour + 1) * HOUR_MS - Date.now()) / 1000) };
 }
 
-// Höchstens eine Bestätigung je Adresse und Tag. Scheitert sie, ist die Anfrage trotzdem angekommen: nur protokollieren.
+// Höchstens eine Bestätigung je Adresse und Tag. Scheitert oder hängt sie, ist die Anfrage trotzdem angekommen: nur protokollieren.
 async function sendConfirmation(resend, mail, email) {
+  let timer;
   try {
     const idempotencyKey = `contact-confirm-${process.env.VERCEL_ENV || "local"}-${emailHash(email)}-${Math.floor(Date.now() / DAY_MS)}`;
-    const { error } = await resend.emails.send(mail, { idempotencyKey });
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("timeout")), CONFIRMATION_TIMEOUT_MS);
+    });
+    const { error } = await Promise.race([resend.emails.send(mail, { idempotencyKey }), timeout]);
     if (error && !IDEMPOTENCY_KEY_TAKEN.has(error.name)) console.error("Contact confirmation failed", { name: error.name, message: error.message });
   } catch (error) {
     console.error("Contact confirmation failed", { message: error.message });
+  } finally {
+    clearTimeout(timer);
   }
 }
 
