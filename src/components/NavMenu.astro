@@ -47,7 +47,7 @@ const { lang, items, currentPath, alternatePath } = Astro.props;
 
   @media (max-width: 960px) {
     .nav__links { margin-left: auto; }
-    .nav__links > a:not(.nav__cta):not(.nav__hire), .nav__links .nav__lang { display: none; }
+    .nav__links > a:not(.nav__cta), .nav__links .nav__lang { display: none; }
 
     .menu { display: block; margin-right: -10px; }
     .menu__button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; list-style: none; cursor: pointer; }

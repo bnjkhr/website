@@ -8,15 +8,17 @@ import {
   sendStatus,
   verifyFormToken,
 } from "../lib/newsletter.js";
-import { BUDGETS, cleanChoice, cleanSource, contactMail, FREQUENCIES, singleLine } from "../lib/contact.js";
+import { BUDGETS, cleanChoice, cleanSource, contactMail, FREQUENCIES, inquiryConfirmationMail, singleLine } from "../lib/contact.js";
 import { messages, requestLang } from "../lib/i18n.js";
 
 const TOPICS = {
-  projekt: "App-Projekt anfragen",
+  projekt: "Projektanfrage",
   prozesse: "Prozesse automatisieren",
   feedback: "Frage oder Feedback zu einer App",
   sonstiges: "Sonstiges",
 };
+// Nur diese Themen sind Anfragen und bekommen eine Bestätigung per E-Mail.
+const INQUIRY_TOPICS = new Set(["projekt", "prozesse"]);
 const MAX_NAME = 100;
 const MAX_MESSAGE = 5000;
 // Across all senders and function instances: Resend accepts each idempotency key for one
@@ -24,6 +26,8 @@ const MAX_MESSAGE = 5000;
 // newsletter confirmations share.
 const HOURLY_LIMIT = 3;
 const HOUR_MS = 3_600_000;
+const DAY_MS = 24 * HOUR_MS;
+const CONFIRMATION_TIMEOUT_MS = 5000;
 
 async function sendWithinLimit(resend, mail) {
   const hour = Math.floor(Date.now() / HOUR_MS);
@@ -33,6 +37,23 @@ async function sendWithinLimit(resend, mail) {
     if (!IDEMPOTENCY_KEY_TAKEN.has(error?.name)) return { error };
   }
   return { limited: true, retryAfterSeconds: Math.ceil(((hour + 1) * HOUR_MS - Date.now()) / 1000) };
+}
+
+// Höchstens eine Bestätigung je Adresse und Tag. Scheitert oder hängt sie, ist die Anfrage trotzdem angekommen: nur protokollieren.
+async function sendConfirmation(resend, mail, email) {
+  let timer;
+  try {
+    const idempotencyKey = `contact-confirm-${process.env.VERCEL_ENV || "local"}-${emailHash(email)}-${Math.floor(Date.now() / DAY_MS)}`;
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("timeout")), CONFIRMATION_TIMEOUT_MS);
+    });
+    const { error } = await Promise.race([resend.emails.send(mail, { idempotencyKey }), timeout]);
+    if (error && !IDEMPOTENCY_KEY_TAKEN.has(error.name)) console.error("Contact confirmation failed", { name: error.name, message: error.message });
+  } catch (error) {
+    console.error("Contact confirmation failed", { message: error.message });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function passesTurnstile(secret, response, req) {
@@ -164,5 +185,11 @@ export default async function handler(req, res) {
   }
 
   logContact("log", "sent", req, email);
+  if (INQUIRY_TOPICS.has(topic)) {
+    const confirmationFrom = process.env.CONTACT_FROM || `Ben Kohler <website${at}benkohler.de>`;
+    await sendConfirmation(resend, inquiryConfirmationMail({ from: confirmationFrom, replyTo: to, email, lang }), email);
+    reply(200, { title: t.contact.doneTitle, message: t.contact.inquiryDoneMessage });
+    return;
+  }
   reply(200, { title: t.contact.doneTitle, message: t.contact.doneMessage });
 }
