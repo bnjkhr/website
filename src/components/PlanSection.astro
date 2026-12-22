@@ -29,5 +29,6 @@ const { id, copy, gray = false, extraId } = Astro.props;
       <b>{copy.total.amount}</b>
       <p>{copy.total.note}</p>
     </div>
+    <slot />
   </div>
 </section>

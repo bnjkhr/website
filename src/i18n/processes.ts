@@ -40,7 +40,7 @@ const de: ProcessesStrings = {
   jsonLd: { serviceName: "Prozesse automatisieren", breadcrumbHome: "Startseite", inLanguage: "de-DE" },
   nav: { plan: "Ablauf und Preise", faq: "Fragen", apps: "App entwickeln", inquiry: "Erstgespräch" },
   hero: {
-    title: "Weniger Handarbeit im Büro.",
+    title: "Prozesse automatisieren: weniger Handarbeit im Büro.",
     lede: "Ich schaue mir an, wie ihr arbeitet, und automatisiere, was sich lohnt. Mit KI, wo sie hilft, und ohne, wo es einfacher geht.",
     cta: "Erstgespräch anfragen",
     secondary: "Ablauf und Preise",
@@ -145,7 +145,7 @@ const en: ProcessesStrings = {
   jsonLd: { serviceName: "Process automation", breadcrumbHome: "Home", inLanguage: "en" },
   nav: { plan: "Process and pricing", faq: "Questions", apps: "Build an app", inquiry: "Intro call" },
   hero: {
-    title: "Less manual work in the office.",
+    title: "Automate processes: less manual work in the office.",
     lede: "I look at how you work and automate what's worth it. With AI where it helps, and without where something simpler does the job.",
     cta: "Request an intro call",
     secondary: "Process and pricing",
