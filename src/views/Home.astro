@@ -163,7 +163,8 @@ const nav = [
 <style>
     /* „Automatisierung“ ist lang: kleiner als die übrigen Überschriften, damit das Wort auch bei 320 px in eine Zeile passt. */
     .hero__title { font-size: clamp(2rem, 5.1vw, 4.1rem); line-height: 1.02; }
-    .plan__checklist { margin-top: 18px; }
+    /* Fließend statt flex: Der Pfeil bleibt beim Umbruch am letzten Wort. */
+    .plan__checklist { display: inline-block; margin-top: 18px; padding: 10px 0; }
 
     .stats { padding-block: 0 var(--pad); }
     .stats ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
