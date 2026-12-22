@@ -25,6 +25,7 @@ const t = ui[lang].blog;
       <h1>{t.heroTitle}</h1>
       <div>
         <p>{t.heroText}</p>
+        <p class="blog-hero__offer">{t.offerText}<a href={pagePath("home", lang)}>{t.offerLink} ›</a></p>
         <div class="blog-hero__links">
           <a href="#newsletter">{t.subscribe}</a>
           <a href={pagePath("rss", lang)}>{t.rssFeed}</a>

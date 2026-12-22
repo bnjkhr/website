@@ -54,10 +54,10 @@ test("jede Landingpage trägt den vollständigen Kopf der alten Startseite", () 
 test("strukturierte Daten: Startseite mit WebSite, Person und FAQ, Prozessseite mit Service, FAQ und Breadcrumb", () => {
   for (const lang of ["de", "en"]) {
     const home = graphOf(html("home", lang));
-    assert.deepEqual(home.map((node) => node["@type"]), ["WebSite", "Person", "FAQPage"]);
+    assert.deepEqual(home.map((node) => node["@type"]), ["WebSite", "Person", "ProfessionalService", "FAQPage"]);
     assert.equal(home[0]["@id"], "https://benkohler.de/#website");
     assert.equal(home[1]["@id"], "https://benkohler.de/#person");
-    assert.equal(home[2].mainEntity.length, homeStrings[lang].faq.items.length);
+    assert.equal(home[3].mainEntity.length, homeStrings[lang].faq.items.length);
 
     const processes = graphOf(html("processes", lang));
     assert.deepEqual(processes.map((node) => node["@type"]), ["Service", "FAQPage", "BreadcrumbList"]);

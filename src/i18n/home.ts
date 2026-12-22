@@ -5,7 +5,7 @@ import type { FaqCopy, InquiryCopy, PlanCopy } from "./landing";
 
 export interface HomeStrings {
   seo: { title: string; description: string };
-  jsonLd: { jobTitle: string; knowsAbout: string[]; inLanguage: string };
+  jsonLd: { jobTitle: string; knowsAbout: string[]; inLanguage: string; areaServed: string; services: string[] };
   nav: { plan: string; processes: string; projects: string; faq: string; inquiry: string };
   hero: { titleLines: string[]; lede: string; cta: string; secondary: string; portraitAlt: string };
   stats: { label: string; items: { value: string; label: string }[] };
@@ -20,6 +20,8 @@ export interface HomeStrings {
     afterVacation: string;
   };
   plan: PlanCopy;
+  /** Link unter der Preisspanne zur Checkliste auf der Kostenseite. */
+  checklist: string;
   other: { title: string; text: string; link: string };
   familymanager: {
     title: string;
@@ -41,39 +43,41 @@ export interface HomeStrings {
 
 const de: HomeStrings = {
   seo: {
-    title: "Ben Kohler · App-Entwickler aus Ulm",
-    description: "Ben Kohler aus Ulm baut Apps für iPhone, iPad und Mac, vom ersten Entwurf bis in den App Store. Erst das Konzept, dann die App. Das Erstgespräch kostet nichts.",
+    title: "Apps und Automatisierung für Unternehmen · Ben Kohler, Ulm",
+    description: "Ben Kohler aus Ulm baut Apps für Unternehmen und automatisiert wiederkehrende Abläufe, mit KI, wo sie hilft. Zum Festpreis, das Erstgespräch kostet nichts.",
   },
   jsonLd: {
-    jobTitle: "iOS-Entwickler",
-    knowsAbout: ["iOS-App-Entwicklung", "Swift", "SwiftUI", "App Store", "TestFlight"],
+    jobTitle: "Entwickler für Apps und Automatisierung",
+    areaServed: "Deutschland",
+    services: ["App-Entwicklung für iPhone, iPad und Mac", "Prozesse automatisieren"],
+    knowsAbout: ["iOS-App-Entwicklung", "Prozessautomatisierung", "Swift", "SwiftUI", "App Store", "TestFlight"],
     inLanguage: "de-DE",
   },
   nav: { plan: "Ablauf und Preise", processes: "Prozesse automatisieren", projects: "Projekte", faq: "Fragen", inquiry: "Erstgespräch" },
   hero: {
-    titleLines: ["Deine App.", "Von mir gebaut."],
-    lede: "Ich bin Ben aus Ulm und baue Apps für iPhone, iPad und Mac. Du bekommst einen Festpreis, jede Woche einen neuen Stand zum Testen und am Ende den Code.",
+    titleLines: ["Apps und Automatisierung", "für dein Unternehmen."],
+    lede: "Ich bin Ben aus Ulm. Ich baue Apps für iPhone, iPad und Mac und automatisiere Abläufe, die in deinem Betrieb jede Woche Zeit kosten. Den Festpreis kennst du, bevor ich anfange.",
     cta: "Erstgespräch anfragen",
-    secondary: "Ablauf und Preise",
-    portraitAlt: "Ben Kohler, App-Entwickler aus Ulm",
+    secondary: "Prozesse automatisieren",
+    portraitAlt: "Ben Kohler, Entwickler aus Ulm",
   },
   stats: {
     label: "Ben Kohler in Zahlen",
     items: [
+      { value: "4 Std. → 30 Min.", label: "Monatsabschluss einer Praxis mit meiner App TheraBoard, vom Inhaber geschätzt" },
       { value: "26 Jahre", label: "Erfahrung, seit September 2000 entwickle ich Software" },
-      { value: "40+", label: "App-Updates in den letzten 12 Monaten" },
       { value: "1.700+", label: "Konten in meiner App FamilyManager" },
     ],
   },
   fit: {
     title: "Passen wir zusammen?",
     yesLead: "Richtig bin ich für dich, wenn",
-    yes: "du gründest oder eine kleine Firma führst, weißt, welches Problem deine App löst und für wen, und Zeit und Budget für eine erste Version eingeplant hast.",
+    yes: "du ein Unternehmen führst oder gründest, weißt, welches Problem gelöst werden soll, und Zeit und Budget dafür eingeplant hast.",
     noLead: "Nicht richtig bin ich, wenn",
-    no: "du den günstigsten Anbieter suchst, ein Spiel willst oder die App in zwei Wochen fertig sein muss.",
+    no: "du den günstigsten Anbieter suchst, ein Spiel willst oder alles in zwei Wochen fertig sein muss.",
     cta: "Erstgespräch anfragen",
     after: "30 Minuten, kostenlos. Danach bekommst du innerhalb von zwei Werktagen ein schriftliches Angebot.",
-    afterVacation: "30 Minuten, kostenlos. Ich bin im Urlaub und antworte ab 11. Januar. Nach dem Gespräch bekommst du ein schriftliches Angebot.",
+    afterVacation: "30 Minuten, kostenlos. Nach dem Gespräch bekommst du ein schriftliches Angebot.",
   },
   plan: {
     title: "Erst das Konzept, dann die App.",
@@ -89,6 +93,7 @@ const de: HomeStrings = {
       note: "Darin sind Konzept und Bau enthalten. Den Festpreis bekommst du schriftlich, bevor ich anfange. Mein Angebot richtet sich an Unternehmen.",
     },
   },
+  checklist: "Noch nicht so weit? Nimm die Checkliste „Was kostet meine App?“ mit",
   other: {
     title: "Du brauchst keine App, sondern weniger Handarbeit?",
     text: "Ich automatisiere auch wiederkehrende Abläufe in Unternehmen, zum Beispiel Berichte.",
@@ -109,7 +114,7 @@ const de: HomeStrings = {
   theraboardTitle: "TheraBoard: Monatsabschluss in der App statt in Excel.",
   more: { text: "Auch von mir: ", link: "GymBo, ein Trainingstagebuch fürs iPhone" },
   quotes: {
-    title: "Das sagen andere.",
+    title: "Das sagen Nutzer meiner Apps.",
     items: [
       { quote: "„[…] der Entwickler ist jederzeit erreichbar und setzt Wünsche von Anwender in Windeseile um.“", author: "Freddy221 über FamilyManager, App Store" },
       { quote: "„Wir finden die Umsetzung Klasse und vor allem intuitiv.“", author: "Fam.A.Felix über FamilyManager, App Store" },
@@ -132,11 +137,11 @@ const de: HomeStrings = {
     ],
   },
   inquiry: {
-    title: "Erzähl mir von deiner App.",
+    title: "Erzähl mir von deinem Vorhaben.",
     lead: "Ich melde mich innerhalb von zwei Werktagen mit einem Termin für unser Gespräch. Es dauert 30 Minuten und kostet nichts.",
-    leadVacation: "Ich bin im Urlaub und melde mich ab 11. Januar mit einem Termin für unser Gespräch. Es dauert 30 Minuten und kostet nichts.",
-    messageLabel: "Was soll die App können, und für wen ist sie?",
-    messageError: "Schreib mir ein, zwei Sätze zu deiner App.",
+    leadVacation: "Schreib mir jetzt schon. Ich bin im Urlaub und melde mich ab 11. Januar mit Terminvorschlägen für unser Gespräch. Es dauert 30 Minuten und kostet nichts.",
+    messageLabel: "Was soll die App können, oder welcher Ablauf kostet dich Zeit?",
+    messageError: "Schreib mir ein, zwei Sätze zu deinem Vorhaben.",
     choiceLegend: "Welches Budget hast du eingeplant?",
     choices: [
       { value: "unter-15000", label: "unter 15.000\u00a0€" },
@@ -154,39 +159,41 @@ const de: HomeStrings = {
 
 const en: HomeStrings = {
   seo: {
-    title: "Ben Kohler · App developer from Ulm, Germany",
-    description: "Ben Kohler from Ulm, Germany, builds apps for iPhone, iPad and Mac, from the first sketch to the App Store. First the concept, then the app. The intro call costs nothing.",
+    title: "Apps and automation for businesses · Ben Kohler, Ulm",
+    description: "Ben Kohler from Ulm, Germany, builds apps for businesses and automates recurring processes, with AI where it helps. At a fixed price, and the intro call costs nothing.",
   },
   jsonLd: {
-    jobTitle: "iOS developer",
-    knowsAbout: ["iOS app development", "Swift", "SwiftUI", "App Store", "TestFlight"],
+    jobTitle: "Developer for apps and automation",
+    areaServed: "Germany",
+    services: ["App development for iPhone, iPad and Mac", "Process automation"],
+    knowsAbout: ["iOS app development", "Process automation", "Swift", "SwiftUI", "App Store", "TestFlight"],
     inLanguage: "en",
   },
   nav: { plan: "Process and pricing", processes: "Automate processes", projects: "Projects", faq: "Questions", inquiry: "Intro call" },
   hero: {
-    titleLines: ["Your app.", "Built by me."],
-    lede: "I'm Ben from Ulm, Germany, and I build apps for iPhone, iPad and Mac. You get a fixed price, a new build to test every week, and the code at the end.",
+    titleLines: ["Apps and automation", "for your business."],
+    lede: "I'm Ben from Ulm, Germany. I build apps for iPhone, iPad and Mac and automate the processes that cost your business time every week. You know the fixed price before I start.",
     cta: "Request an intro call",
-    secondary: "Process and pricing",
-    portraitAlt: "Ben Kohler, app developer from Ulm, Germany",
+    secondary: "Automate processes",
+    portraitAlt: "Ben Kohler, developer from Ulm, Germany",
   },
   stats: {
     label: "Ben Kohler in numbers",
     items: [
+      { value: "4 hrs → 30 min", label: "to close the month at a practice with my app TheraBoard, as estimated by its owner" },
       { value: "26 years", label: "of experience, I've been developing software since September 2000" },
-      { value: "40+", label: "app updates in the last 12 months" },
       { value: "1,700+", label: "accounts in my app FamilyManager" },
     ],
   },
   fit: {
     title: "Are we a good fit?",
     yesLead: "I'm the right person for you if",
-    yes: "you're founding a company or running a small one, know which problem your app solves and for whom, and have set aside time and budget for a first version.",
+    yes: "you run a business or are starting one, know which problem needs solving, and have set aside time and budget for it.",
     noLead: "I'm not the right person if",
-    no: "you're looking for the cheapest provider, want a game, or need the app finished in two weeks.",
+    no: "you're looking for the cheapest provider, want a game, or need everything finished in two weeks.",
     cta: "Request an intro call",
     after: "30 minutes, free of charge. After that you get a written proposal within two working days.",
-    afterVacation: "30 minutes, free of charge. I'm on vacation and will reply from 11 January. After the call you get a written proposal.",
+    afterVacation: "30 minutes, free of charge. After the call you get a written proposal.",
   },
   plan: {
     title: "First the concept, then the app.",
@@ -202,6 +209,7 @@ const en: HomeStrings = {
       note: "Concept and build are included. You get the fixed price in writing before I start. My offer is aimed at businesses.",
     },
   },
+  checklist: "Not there yet? Take the checklist “What will my app cost?” with you",
   other: {
     title: "Do you need less manual work rather than an app?",
     text: "I also automate recurring processes in companies, for example reports.",
@@ -222,7 +230,7 @@ const en: HomeStrings = {
   theraboardTitle: "TheraBoard: closing the month in an app instead of Excel.",
   more: { text: "Also by me: ", link: "GymBo, a workout log for iPhone" },
   quotes: {
-    title: "What others say.",
+    title: "What users of my apps say.",
     items: [
       { quote: "“[…] the developer is always reachable and implements users' wishes in no time.”", author: "Freddy221 on FamilyManager, App Store, translated from German" },
       { quote: "“We think it's well done and, above all, intuitive.”", author: "Fam.A.Felix on FamilyManager, App Store, translated from German" },
@@ -245,11 +253,11 @@ const en: HomeStrings = {
     ],
   },
   inquiry: {
-    title: "Tell me about your app.",
+    title: "Tell me about your project.",
     lead: "I'll get back to you within two working days with a time for our call. It takes 30 minutes and costs nothing.",
-    leadVacation: "I'm on vacation and will reply from 11 January with a time for our call. It takes 30 minutes and costs nothing.",
-    messageLabel: "What should the app do, and who is it for?",
-    messageError: "Write me a sentence or two about your app.",
+    leadVacation: "Write to me now. I'm on vacation and will reply from 11 January with suggested times for our call. It takes 30 minutes and costs nothing.",
+    messageLabel: "What should the app do, or which process costs you time?",
+    messageError: "Write me a sentence or two about your project.",
     choiceLegend: "What budget have you set aside?",
     choices: [
       { value: "unter-15000", label: "under €15,000" },

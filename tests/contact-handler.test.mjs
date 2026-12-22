@@ -3,11 +3,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import handler from "../api/contact.js";
+import { inquiryConfirmationMail } from "../lib/contact.js";
 import { createFormToken } from "../lib/newsletter.js";
+
+// Grenzen aus public/js/urlaub.js: 21.12.2026 und 11.01.2027, je 00:00 in Berlin.
+const VON = Date.UTC(2026, 11, 20, 23);
+const BIS = Date.UTC(2027, 0, 10, 23);
 
 const secret = "test-".repeat(8);
 
-async function send(fields) {
+async function send(fields, { failFrom = Infinity } = {}) {
   const mails = [];
   const realFetch = globalThis.fetch;
   const env = { ...process.env };
@@ -16,6 +21,7 @@ async function send(fields) {
   delete process.env.TURNSTILE_SECRET_KEY;
   globalThis.fetch = async (_url, options) => {
     mails.push(JSON.parse(options.body));
+    if (mails.length >= failFrom) return new Response(JSON.stringify({ name: "application_error", message: "kaputt" }), { status: 500 });
     return new Response(JSON.stringify({ id: "test" }), { status: 200, headers: { "Content-Type": "application/json" } });
   };
   const res = { headers: {}, setHeader(key, value) { this.headers[key] = value; }, status(code) { this.code = code; return this; }, json() { return this; }, send() { return this; }, end() { return this; } };
@@ -35,7 +41,7 @@ async function send(fields) {
 test("Budget und Häufigkeit stehen mit deutscher Beschriftung in der Mail", async () => {
   const app = await send({ topic: "projekt", budget: "15000-25000" });
   assert.equal(app.code, 200);
-  assert.equal(app.mails.length, 1);
+  assert.equal(app.mails.length, 2);
   assert.match(app.mails[0].text, /Budget: 15\.000 bis 25\.000/);
   const prozess = await send({ topic: "prozesse", frequency: "woechentlich" });
   assert.match(prozess.mails[0].subject, /^Prozesse automatisieren: Anna/);
@@ -55,4 +61,39 @@ test("ungültige Adresse und fehlendes Token senden nichts", async () => {
     assert.equal(code, 400);
     assert.equal(mails.length, 0);
   }
+});
+
+test("eine Anfrage bekommt genau eine Bestätigung, ohne Text aus dem Formular", async () => {
+  for (const [topic, lang, subject] of [["projekt", "de", "Deine Anfrage ist angekommen"], ["prozesse", "en", "Your request has arrived"]]) {
+    const { code, mails } = await send({ topic, lang, name: "Werbung kaufen", message: "http://spam.example" });
+    assert.equal(code, 200);
+    assert.equal(mails.length, 2);
+    const [toBen, confirmation] = mails;
+    assert.match(toBen.text, /spam\.example/);
+    assert.equal(confirmation.to, "anna@example.test");
+    assert.equal(confirmation.subject, subject);
+    assert.doesNotMatch(confirmation.text + confirmation.html, /Werbung kaufen|spam\.example|href=/);
+  }
+});
+
+test("Feedback und Sonstiges bekommen keine Bestätigung", async () => {
+  for (const topic of ["feedback", "sonstiges"]) assert.equal((await send({ topic })).mails.length, 1);
+});
+
+test("scheitert die Bestätigung, gilt die Anfrage trotzdem als angekommen", async () => {
+  const { code, mails } = await send({ topic: "projekt" }, { failFrom: 2 });
+  assert.equal(code, 200);
+  assert.equal(mails.length, 2);
+});
+
+test("scheitert die Mail an Ben, geht keine Bestätigung raus", async () => {
+  const { code, mails } = await send({ topic: "projekt" }, { failFrom: 1 });
+  assert.equal(code, 502);
+  assert.equal(mails.length, 1);
+});
+
+test("die Bestätigung nennt im Urlaub den 11. Januar, davor und danach zwei Werktage", () => {
+  const text = (now) => inquiryConfirmationMail({ from: "a", replyTo: "b", email: "c", lang: "de", now }).text;
+  for (const now of [VON, BIS - 1]) assert.match(text(now), /ab 11\. Januar/);
+  for (const now of [VON - 1, BIS]) assert.match(text(now), /zwei Werktagen/);
 });

@@ -24,10 +24,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
   <div class="shell contact__inner">
     <div class="contact__copy">
       <Heading class="contact__title" id="contact-title">{project ? p.title : t.heading}</Heading>
-      <p>{project ? p.intro : t.intro}</p>
+      {project && <p>{p.intro}</p>}
       {project
         ? <p class="contact__hire">{p.ulmBefore}<a href={pagePath("ulm", lang)}>{p.ulmLink}</a></p>
-        : <p class="contact__hire">{t.hireBefore}<a href={pagePath("hire", lang)}>{t.hireLink}</a></p>}
+        : <>
+            <p class="contact__hire">{t.hireBefore}<a href={`${pagePath("home", lang)}#anfrage`}>{t.hireLink}</a></p>
+            <p>{t.intro}</p>
+            <p class="contact__hire"><a href="https://www.linkedin.com/in/benkohler" rel="me noopener">{t.linkedin}</a></p>
+          </>}
     </div>
     <form class="contact__form" action="/api/contact" method="post" data-contact-form data-lang={lang} data-msg-pending={t.pending} data-msg-unavailable={t.unavailable} data-msg-error={t.error} data-turnstile-sitekey={turnstileSiteKey || undefined}>
       <input type="hidden" name="lang" value={lang} />
@@ -39,6 +43,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
             <select id="contact-topic" name="topic">
               <option value="feedback">{t.topicFeedback}</option>
               <option value="projekt">{t.topicProject}</option>
+              <option value="prozesse">{t.topicProcesses}</option>
               <option value="sonstiges">{t.topicOther}</option>
             </select>
           </div>
