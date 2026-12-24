@@ -5,7 +5,7 @@ publishedAt: 2026-12-24
 tags:
   - FamilyManager
   - Hinter den Kulissen
-draft: true
+draft: false
 heroImage: "/images/blog/hero-weihnachten.webp"
 heroImageAlt: "Kleiner beleuchteter Weihnachtsbaum am Fenster, daneben eine Tasse auf der Fensterbank"
 heroImageCredit: "Foto: Sam Jotham Sutharson · Unsplash"
@@ -18,10 +18,11 @@ Heute ist Heiligabend, und ich möchte mich bei dir bedanken. Dafür, dass du Fa
 
 - **3. Februar:** Die ersten Zeilen Code. Die Idee dahinter war einfach: Eine App, in der eine Familie Aufgaben, Termine, Einkauf und Dokumente an einem Ort hat, ohne fünf verschiedene Apps und ohne Dauerchat.
 - **Sommer:** Version 2 und, am 16. Juli, Version 2.1 im App Store. Danach ging es in kurzen Abständen weiter, bis zu den Versionen 2.2.x im Spätsommer.
-- **Juli:** Ich habe herausgefunden, dass viele meiner E-Mails bei einem Teil der Nutzer gar nicht ankamen, und das behoben. Darüber schreibe ich im Dezember noch ausführlicher.
+- **Juli:** Ich habe herausgefunden, dass viele meiner E-Mails bei einem Teil der Nutzer gar nicht ankamen, und das behoben.
 - **Herbst:** Neue Navigation, eine Suche für alles, der Wechselplan direkt im Kalender, dazu viele kleine Dinge, die sich im Alltag bemerkbar machen.
 - **1. November:** Version 3.0 ist im App Store. Mit neuem Auftritt, der auf dem iPhone aussieht wie eine Apple-App, und mit den Struktur-Hilfen für Menschen, denen Planen schwerfällt.
-- **November:** Ab jetzt gibt es jeden Mittwoch ein Update, und im Dezember öffnete sich Tür für Tür der Adventskalender.
+- **November:** Seitdem gibt es fast jeden Mittwoch ein Update.
+- **Dezember:** Die App startet jetzt mit „Für dich“: erst das, was dich betrifft, dann die ganze Familie. Und im Adventskalender ging Tür für Tür auf. Heute ist die letzte dran.
 
 ## Was ich gelernt habe
 
@@ -31,7 +32,7 @@ Heute ist Heiligabend, und ich möchte mich bei dir bedanken. Dafür, dass du Fa
 
 ## Danke
 
-Mehr als 2000 Menschen haben inzwischen ein Konto bei FamilyManager, in über 1200 Haushalten. Das hätte ich im Februar nicht erwartet, und es fühlt sich jedes Mal ein bisschen unwirklich an, wenn ich das lese.
+Mehr als 1.800 Menschen sind inzwischen bei FamilyManager dabei, in mehr als 1.200 Haushalten. Das hätte ich im Februar nicht erwartet, und es fühlt sich jedes Mal ein bisschen unwirklich an, wenn ich das lese.
 
 Mein Dank gilt allen, die mir geschrieben haben, auch wenn die Nachricht mit „Das funktioniert nicht“ anfing. Er gilt denen, die neue Versionen früh getestet und mir genau gesagt haben, was nicht stimmt. Und allen, die FamilyManager weiterempfohlen haben, an die Schwester, den Nachbarn oder die Eltern aus der Kita.
 
@@ -39,7 +40,7 @@ Ich baue FamilyManager allein. Jede Rückmeldung hilft mir, die richtigen Dinge 
 
 ## Wie es weitergeht
 
-Über Weihnachten und Neujahr pausiere ich. Das letzte Update vor der Pause kam am 16. Dezember, das nächste kommt am **13. Januar**. Danach geht es mit dem Mittwochs-Takt weiter.
+Über Weihnachten und Neujahr mache ich Pause. Das letzte Update vor der Pause kam am 16. Dezember, ab dem **11. Januar** baue ich weiter. Was ich mir für das neue Jahr vorgenommen habe, steht in [Fokus 2027: Weniger Projekte, mehr Zeit für dich](/blog/fokus-2027-weniger-projekte/).
 
 Bis dahin: Mach die Aufgabenliste zu, lass den Kalender liegen und genieße die Tage.
 
